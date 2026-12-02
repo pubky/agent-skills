@@ -2,15 +2,15 @@
   "path": "skills/pubky/references/nexus-api.md",
   "role": "normal",
   "accept": true,
-  "generatedAt": "2026-11-12T08:25:14.580Z",
+  "generatedAt": "2026-12-02T15:16:35.688Z",
   "sourcesUsed": [
     {
       "repo": "nexus-swagger",
-      "sha": "b0434269cbdd5122baf5190e0400900f8c3c5ed2"
+      "sha": "9a69379ec72c72da5d31513008c0333872e167dc"
     },
     {
       "repo": "pubky-nexus",
-      "sha": "b0434269cbdd5122baf5190e0400900f8c3c5ed2"
+      "sha": "9a69379ec72c72da5d31513008c0333872e167dc"
     },
     {
       "repo": "pubky-ai-kit",
@@ -19,130 +19,208 @@
   ],
   "provenance": [
     {
-      "anchor": "nexus-read-api-v0",
+      "anchor": "nexus-read-api-v1-and-v0",
       "repo": "pubky/pubky-nexus",
       "path": "README.md",
-      "sha": "fc03062118e16a2ff3bdc21985a4498240082db8",
-      "url": "https://github.com/pubky/pubky-nexus/blob/main/README.md"
+      "sha": "9a69379ec72c72da5d31513008c0333872e167dc",
+      "url": "https://github.com/pubky/pubky-nexus/blob/9a69379ec72c72da5d31513008c0333872e167dc/README.md#L18-L28"
+    },
+    {
+      "anchor": "nexus-read-api-v1-and-v0",
+      "repo": "pubky/nexus-scout",
+      "path": "README.md",
+      "sha": "main",
+      "url": "https://github.com/pubky/nexus-scout/blob/main/README.md"
     },
     {
       "anchor": "base-urls-and-source-of-truth",
       "repo": "pubky/pubky-nexus",
-      "path": "README.md",
-      "sha": "fc03062118e16a2ff3bdc21985a4498240082db8",
-      "url": "https://nexus.pubky.app/api-docs/v0/openapi.json"
+      "path": "nexus-webapi/src/routes/mod.rs",
+      "sha": "2e0b09bd42c3245f61271e870c50368fc37a56c8",
+      "url": "https://github.com/pubky/pubky-nexus/blob/2e0b09bd42c3245f61271e870c50368fc37a56c8/nexus-webapi/src/routes/mod.rs"
     },
     {
       "anchor": "base-urls-and-source-of-truth",
       "repo": "pubky/pubky-ai-kit",
       "path": "pubky-dev-context.md",
-      "sha": "unpinned"
+      "sha": "5654d0d272189aee00cd8e11c1ecb45dcc09a04a",
+      "url": "https://github.com/pubky/pubky-ai-kit/blob/5654d0d272189aee00cd8e11c1ecb45dcc09a04a/pubky-dev-context.md#L863-L878"
+    },
+    {
+      "anchor": "base-urls-and-source-of-truth",
+      "repo": "pubky/pubky-nexus",
+      "path": "live:https://nexus.pubky.app/api-docs/v1/openapi.json (deployed build)",
+      "sha": "2e0b09bd42c3245f61271e870c50368fc37a56c8",
+      "url": "https://nexus.pubky.app/api-docs/v1/openapi.json"
+    },
+    {
+      "anchor": "v1-vs-v0",
+      "repo": "pubky/pubky-nexus",
+      "path": "nexus-common/src/models/post/kind.rs",
+      "sha": "2e0b09bd42c3245f61271e870c50368fc37a56c8",
+      "url": "https://github.com/pubky/pubky-nexus/blob/2e0b09bd42c3245f61271e870c50368fc37a56c8/nexus-common/src/models/post/kind.rs"
+    },
+    {
+      "anchor": "v1-vs-v0",
+      "repo": "pubky/pubky-nexus",
+      "path": "nexus-webapi/src/models/v1/tag.rs",
+      "sha": "2e0b09bd42c3245f61271e870c50368fc37a56c8",
+      "url": "https://github.com/pubky/pubky-nexus/blob/2e0b09bd42c3245f61271e870c50368fc37a56c8/nexus-webapi/src/models/v1/tag.rs"
+    },
+    {
+      "anchor": "v1-vs-v0",
+      "repo": "pubky/pubky-nexus",
+      "path": "nexus-webapi/src/routes/v0/version.rs",
+      "sha": "2e0b09bd42c3245f61271e870c50368fc37a56c8",
+      "url": "https://github.com/pubky/pubky-nexus/blob/2e0b09bd42c3245f61271e870c50368fc37a56c8/nexus-webapi/src/routes/v0/version.rs"
+    },
+    {
+      "anchor": "in-upstream-main-not-deployed",
+      "repo": "pubky/pubky-nexus",
+      "path": "compare 2e0b09bd...9a69379e",
+      "sha": "9a69379ec72c72da5d31513008c0333872e167dc",
+      "url": "https://github.com/pubky/pubky-nexus/compare/2e0b09bd42c3245f61271e870c50368fc37a56c8...9a69379ec72c72da5d31513008c0333872e167dc"
+    },
+    {
+      "anchor": "addresses-come-in-two-layouts",
+      "repo": "pubky/pubky-nexus",
+      "path": "docs/adr/0003-per-user-migration-to-social-v1.md",
+      "sha": "9a69379ec72c72da5d31513008c0333872e167dc",
+      "url": "https://github.com/pubky/pubky-nexus/blob/9a69379ec72c72da5d31513008c0333872e167dc/docs/adr/0003-per-user-migration-to-social-v1.md"
+    },
+    {
+      "anchor": "addresses-come-in-two-layouts",
+      "repo": "pubky/pubky-nexus",
+      "path": "nexus-watcher/src/events/v0_to_v1/tags.rs",
+      "sha": "2e0b09bd42c3245f61271e870c50368fc37a56c8",
+      "url": "https://github.com/pubky/pubky-nexus/blob/2e0b09bd42c3245f61271e870c50368fc37a56c8/nexus-watcher/src/events/v0_to_v1/tags.rs"
+    },
+    {
+      "anchor": "addresses-come-in-two-layouts",
+      "repo": "pubky/pubky-nexus",
+      "path": "nexus-watcher/src/events/handlers/post.rs",
+      "sha": "2e0b09bd42c3245f61271e870c50368fc37a56c8",
+      "url": "https://github.com/pubky/pubky-nexus/blob/2e0b09bd42c3245f61271e870c50368fc37a56c8/nexus-watcher/src/events/handlers/post.rs#L195-L203"
+    },
+    {
+      "anchor": "addresses-come-in-two-layouts",
+      "repo": "pubky/nexus-scout",
+      "path": "llms.txt (live gateway)",
+      "sha": "main",
+      "url": "https://nexus-scout.pubky.app/llms.txt"
     },
     {
       "anchor": "id-formats-a-common-source-of-400s",
       "repo": "pubky/pubky-nexus",
-      "path": "nexus-webapi/src/routes/v0",
-      "sha": "fc03062118e16a2ff3bdc21985a4498240082db8",
-      "url": "https://nexus.pubky.app/api-docs/v0/openapi.json"
+      "path": "live:https://nexus.pubky.app/swagger-ui/ (deployed build)",
+      "sha": "2e0b09bd42c3245f61271e870c50368fc37a56c8",
+      "url": "https://nexus.pubky.app/swagger-ui/"
     },
     {
       "anchor": "endpoint-map",
-      "repo": "pubky/pubky-nexus",
-      "path": "nexus-webapi/src/routes/v0",
-      "sha": "fc03062118e16a2ff3bdc21985a4498240082db8",
-      "url": "https://nexus.pubky.app/api-docs/v0/openapi.json"
+      "repo": "pubky/pubky-ai-kit",
+      "path": "pubky-dev-context.md",
+      "sha": "5654d0d272189aee00cd8e11c1ecb45dcc09a04a",
+      "url": "https://github.com/pubky/pubky-ai-kit/blob/5654d0d272189aee00cd8e11c1ecb45dcc09a04a/pubky-dev-context.md#L863-L1004"
     },
     {
-      "anchor": "post-streams-get-v0streamposts",
+      "anchor": "post-streams-get-streamposts",
       "repo": "pubky/pubky-knowledge-base-v2",
       "path": "snippets/js/src/developer-guide.ts",
-      "sha": "unpinned"
+      "sha": "9b6ee9de312d4c47efc350af37a95195964817e4",
+      "url": "https://github.com/pubky/pubky-knowledge-base-v2/blob/9b6ee9de312d4c47efc350af37a95195964817e4/snippets/js/src/developer-guide.ts#L78-L85"
     },
     {
-      "anchor": "post-streams-get-v0streamposts",
+      "anchor": "post-streams-get-streamposts",
       "repo": "pubky/pubky-nexus",
-      "path": "nexusd/default.config.toml",
-      "sha": "b17cb35d20014e6181ecdd9192f0baf96375b2dd",
-      "url": "https://github.com/pubky/pubky-nexus/commit/b17cb35d20014e6181ecdd9192f0baf96375b2dd"
+      "path": "live:https://nexus.pubky.app/api-docs/v1/openapi.json (deployed build)",
+      "sha": "2e0b09bd42c3245f61271e870c50368fc37a56c8",
+      "url": "https://nexus.pubky.app/api-docs/v1/openapi.json"
     },
     {
       "anchor": "locked-posts-locked",
       "repo": "pubky/pubky-nexus",
-      "path": "nexus-webapi/src/routes/v0/stream/posts.rs",
+      "path": "commit 1e61c276 (#1207)",
       "sha": "1e61c2768aa23fc0dcd1501aa7ac31f98de74ee1",
       "url": "https://github.com/pubky/pubky-nexus/commit/1e61c2768aa23fc0dcd1501aa7ac31f98de74ee1"
     },
     {
-      "anchor": "user-streams-get-v0streamusers",
-      "repo": "pubky/pubky-nexus",
-      "path": "nexusd/src/jobs/catalog/most_followed.rs",
-      "sha": "fc03062118e16a2ff3bdc21985a4498240082db8",
-      "url": "https://github.com/pubky/pubky-nexus/blob/main/nexusd/src/jobs/catalog/most_followed.rs"
-    },
-    {
       "anchor": "search",
       "repo": "pubky/pubky-nexus",
-      "path": "nexus-webapi/src/routes/v0/search",
-      "sha": "fc03062118e16a2ff3bdc21985a4498240082db8",
-      "url": "https://nexus.pubky.app/api-docs/v0/openapi.json"
-    },
-    {
-      "anchor": "users-posts-tags-notifications",
-      "repo": "pubky/pubky-nexus",
-      "path": "nexus-webapi/src/routes/v0/user",
-      "sha": "fc03062118e16a2ff3bdc21985a4498240082db8",
-      "url": "https://nexus.pubky.app/api-docs/v0/openapi.json"
+      "path": "live:https://nexus.pubky.app/api-docs/v1/openapi.json (deployed build)",
+      "sha": "2e0b09bd42c3245f61271e870c50368fc37a56c8",
+      "url": "https://nexus.pubky.app/api-docs/v1/openapi.json"
     },
     {
       "anchor": "response-shapes-summaries-check-the-swagger-schemas",
       "repo": "pubky/pubky-nexus",
-      "path": "nexus-webapi",
-      "sha": "fc03062118e16a2ff3bdc21985a4498240082db8",
-      "url": "https://nexus.pubky.app/api-docs/v0/openapi.json"
+      "path": "nexus-common/src/models/user/details.rs",
+      "sha": "2e0b09bd42c3245f61271e870c50368fc37a56c8",
+      "url": "https://github.com/pubky/pubky-nexus/blob/2e0b09bd42c3245f61271e870c50368fc37a56c8/nexus-common/src/models/user/details.rs"
+    },
+    {
+      "anchor": "deleted-posts-and-users-check-deleted-not-a-string",
+      "repo": "pubky/pubky-nexus",
+      "path": "nexus-watcher/tests/event_processor/posts/collected_edges.rs",
+      "sha": "2e0b09bd42c3245f61271e870c50368fc37a56c8",
+      "url": "https://github.com/pubky/pubky-nexus/blob/2e0b09bd42c3245f61271e870c50368fc37a56c8/nexus-watcher/tests/event_processor/posts/collected_edges.rs"
     },
     {
       "anchor": "pagination-and-errors",
       "repo": "pubky/pubky-nexus",
-      "path": "nexus-webapi/src/routes/middlewares/rate_limit.rs",
-      "sha": "fc03062118e16a2ff3bdc21985a4498240082db8",
-      "url": "https://github.com/pubky/pubky-nexus/blob/main/nexus-webapi/src/routes/middlewares/rate_limit.rs"
+      "path": "nexus-webapi/src/routes/v0/mod.rs",
+      "sha": "2e0b09bd42c3245f61271e870c50368fc37a56c8",
+      "url": "https://github.com/pubky/pubky-nexus/blob/2e0b09bd42c3245f61271e870c50368fc37a56c8/nexus-webapi/src/routes/v0/mod.rs"
     },
     {
       "anchor": "files-and-media",
-      "repo": "pubky/pubky-app",
-      "path": "src/core/application/file/file.ts",
-      "sha": "unpinned",
-      "url": "https://nexus.pubky.app/api-docs/static/openapi.json"
+      "repo": "pubky/pubky-nexus",
+      "path": "nexus-webapi/src/models/file_ref.rs",
+      "sha": "9a69379ec72c72da5d31513008c0333872e167dc",
+      "url": "https://github.com/pubky/pubky-nexus/blob/9a69379ec72c72da5d31513008c0333872e167dc/nexus-webapi/src/models/file_ref.rs"
+    },
+    {
+      "anchor": "files-and-media",
+      "repo": "pubky/pubky-nexus",
+      "path": "live:https://nexus.pubky.app/api-docs/v0/openapi.json (deployed build)",
+      "sha": "2e0b09bd42c3245f61271e870c50368fc37a56c8",
+      "url": "https://nexus.pubky.app/api-docs/v0/openapi.json"
     },
     {
       "anchor": "events-feed-plain-text",
       "repo": "pubky/pubky-nexus",
-      "path": "nexus-webapi/src/routes/v0",
-      "sha": "fc03062118e16a2ff3bdc21985a4498240082db8",
-      "url": "https://nexus.pubky.app/api-docs/v0/openapi.json"
+      "path": "live:https://nexus.pubky.app/api-docs/v1/openapi.json (deployed build)",
+      "sha": "2e0b09bd42c3245f61271e870c50368fc37a56c8",
+      "url": "https://nexus.pubky.app/api-docs/v1/openapi.json"
     },
     {
       "anchor": "upstream-references",
-      "repo": "pubky/agent-skills",
-      "path": "skills/pubky/references/nexus-api.md",
-      "sha": "038f17cf708cf6e488e4b02c5b53a941375de41c"
+      "repo": "pubky/pubky-nexus",
+      "path": "README.md",
+      "sha": "9a69379ec72c72da5d31513008c0333872e167dc",
+      "url": "https://github.com/pubky/pubky-nexus/blob/9a69379ec72c72da5d31513008c0333872e167dc/README.md"
     }
   ],
   "snippet": {
-    "total": 8,
-    "pass": 8,
+    "total": 11,
+    "pass": 11,
     "fail": 0,
     "unverifiable": 0,
     "failing": []
   },
   "factCheck": {
-    "supported": 12,
-    "refuted": 2,
-    "caveated": 1,
+    "supported": 38,
+    "refuted": 0,
+    "caveated": 3,
     "unsupported": 0
   },
-  "guardrailViolations": [],
-  "wordCount": 4624,
+  "guardrailViolations": [
+    "Soft /priv caveat gap: 'Addresses come in two layouts' introduces `pubky-social-specs` as `/{pub|priv}/social/v1/...` with no adjacent alpha caveat. The only '/priv is alpha, not for production, not encrypted from the operator' wording is in the earlier bookmarks bullet. Either drop `priv` from that sentence or add a short pointer to ./shipped-vs-planned.md#priv-private-storage-alpha.",
+    "Stale stability guardrail (not a draft defect, but it blocks consistency): the authoritative guardrail text and the on-disk shipped-vs-planned.md#everything-is-v0 still say 'the Nexus /v0 REST API is unstable' and quote the README warning that upstream deleted in 2e0b09bd. The draft's wording ('/v0 frozen, /v1 current, neither is a stability promise') is the accurate one and does carry an instability caveat; the guardrail file needs the matching update.",
+    "Unsourced/incorrect inherited sentence in 'Deleted posts and users': 'A deleted post that still has relationships (tags, replies, bookmarks, Collection membership) stays as a tombstone'. No claim in the list covers it, and upstream contradicts the Collection part (see mustFix).",
+    "Mirrored drift-prone detail (CLAUDE.md §4): the 'In upstream main, not deployed' list enumerates 7 unshipped routes plus shapes/params. It is correctly labelled as unavailable, so it is not a planned-as-shipped violation, but it will go stale on the next deploy; prefer one sentence plus the upstream compare link. The notification-types sentence also still carries the old date 'As of 2026-11-12' (the 12 types do match the live enum on 2026-12-01; update the date)."
+  ],
+  "wordCount": 6624,
   "substance": {
     "ok": true,
     "reasons": []

@@ -2,11 +2,11 @@
   "path": "skills/pubky-infra/references/signup-gating.md",
   "role": "normal",
   "accept": true,
-  "generatedAt": "2026-11-12T08:25:14.580Z",
+  "generatedAt": "2026-12-02T15:16:35.688Z",
   "sourcesUsed": [
     {
       "repo": "homegate",
-      "sha": "9418e87f2bfb7036d7a72c2e95958a6a41f211fa"
+      "sha": "5b9b9a1b8012086a7555993f6d8d3f72625ed8e4"
     }
   ],
   "provenance": [
@@ -14,136 +14,189 @@
       "anchor": "#signup-gating-homegate",
       "repo": "pubky/homegate",
       "path": "README.md",
-      "sha": "9418e87f2bfb7036d7a72c2e95958a6a41f211fa",
-      "url": "https://github.com/pubky/homegate/blob/9418e87f2bfb7036d7a72c2e95958a6a41f211fa/README.md"
+      "sha": "5b9b9a1b8012086a7555993f6d8d3f72625ed8e4",
+      "url": "https://github.com/pubky/homegate/blob/5b9b9a1b8012086a7555993f6d8d3f72625ed8e4/README.md"
+    },
+    {
+      "anchor": "#signup-gating-homegate",
+      "repo": "pubky/agent-skills",
+      "path": "skills/pubky/references/auth.md",
+      "sha": "3977f41675cac8a2e24a0d311de45db0a8352ec6"
     },
     {
       "anchor": "#routes-are-opt-in-per-config-section",
       "repo": "pubky/homegate",
       "path": "src/infrastructure/http/server.rs",
-      "sha": "ea838a80b6463124906b8837f8c47e0b0731ecc8",
-      "url": "https://github.com/pubky/homegate/blob/ea838a80b6463124906b8837f8c47e0b0731ecc8/src/infrastructure/http/server.rs#L40-L60"
+      "sha": "5b9b9a1b8012086a7555993f6d8d3f72625ed8e4",
+      "url": "https://github.com/pubky/homegate/blob/5b9b9a1b8012086a7555993f6d8d3f72625ed8e4/src/infrastructure/http/server.rs#L58-L120"
     },
     {
       "anchor": "#startup-and-configuration",
       "repo": "pubky/homegate",
-      "path": "config.toml.example",
-      "sha": "ea838a80b6463124906b8837f8c47e0b0731ecc8",
-      "url": "https://github.com/pubky/homegate/blob/ea838a80b6463124906b8837f8c47e0b0731ecc8/config.toml.example"
+      "path": "src/infrastructure/config.rs",
+      "sha": "5b9b9a1b8012086a7555993f6d8d3f72625ed8e4",
+      "url": "https://github.com/pubky/homegate/blob/5b9b9a1b8012086a7555993f6d8d3f72625ed8e4/src/infrastructure/config.rs#L12-L33"
+    },
+    {
+      "anchor": "#startup-and-configuration",
+      "repo": "pubky/homegate",
+      "path": "src/main.rs",
+      "sha": "5b9b9a1b8012086a7555993f6d8d3f72625ed8e4",
+      "url": "https://github.com/pubky/homegate/blob/5b9b9a1b8012086a7555993f6d8d3f72625ed8e4/src/main.rs#L25-L46"
     },
     {
       "anchor": "#postgresql-backing",
       "repo": "pubky/homegate",
       "path": "src/infrastructure/sql",
-      "sha": "ea838a80b6463124906b8837f8c47e0b0731ecc8",
-      "url": "https://github.com/pubky/homegate/tree/ea838a80b6463124906b8837f8c47e0b0731ecc8/src/infrastructure/sql"
+      "sha": "5b9b9a1b8012086a7555993f6d8d3f72625ed8e4",
+      "url": "https://github.com/pubky/homegate/tree/5b9b9a1b8012086a7555993f6d8d3f72625ed8e4/src/infrastructure/sql"
+    },
+    {
+      "anchor": "#postgresql-backing",
+      "repo": "pubky/homegate",
+      "path": "README.md",
+      "sha": "5b9b9a1b8012086a7555993f6d8d3f72625ed8e4",
+      "url": "https://github.com/pubky/homegate/blob/5b9b9a1b8012086a7555993f6d8d3f72625ed8e4/README.md#L114-L124"
     },
     {
       "anchor": "#the-pepper-secret",
       "repo": "pubky/homegate",
       "path": "src/shared/hasher_argon2id.rs",
-      "sha": "ea838a80b6463124906b8837f8c47e0b0731ecc8",
-      "url": "https://github.com/pubky/homegate/blob/ea838a80b6463124906b8837f8c47e0b0731ecc8/src/shared/hasher_argon2id.rs#L27-L35"
+      "sha": "5b9b9a1b8012086a7555993f6d8d3f72625ed8e4",
+      "url": "https://github.com/pubky/homegate/blob/5b9b9a1b8012086a7555993f6d8d3f72625ed8e4/src/shared/hasher_argon2id.rs#L58-L66"
     },
     {
       "anchor": "#token-minting",
       "repo": "pubky/homegate",
-      "path": "src/infrastructure/http/server.rs",
-      "sha": "9418e87f2bfb7036d7a72c2e95958a6a41f211fa",
-      "url": "https://github.com/pubky/homegate/blob/9418e87f2bfb7036d7a72c2e95958a6a41f211fa/src/shared/mod.rs#L8-L14"
+      "path": "src/shared/homeserver_admin_api.rs",
+      "sha": "5b9b9a1b8012086a7555993f6d8d3f72625ed8e4",
+      "url": "https://github.com/pubky/homegate/blob/5b9b9a1b8012086a7555993f6d8d3f72625ed8e4/src/shared/homeserver_admin_api.rs#L43-L111"
+    },
+    {
+      "anchor": "#token-minting",
+      "repo": "pubky/agent-skills",
+      "path": "skills/pubky-infra/references/homeserver.md",
+      "sha": "3977f41675cac8a2e24a0d311de45db0a8352ec6"
+    },
+    {
+      "anchor": "#token-minting",
+      "repo": "pubky/agent-skills",
+      "path": "skills/pubky/references/concepts.md",
+      "sha": "3977f41675cac8a2e24a0d311de45db0a8352ec6"
+    },
+    {
+      "anchor": "#overload-protection-and-timeouts",
+      "repo": "pubky/homegate",
+      "path": "src/shared/mod.rs",
+      "sha": "5b9b9a1b8012086a7555993f6d8d3f72625ed8e4",
+      "url": "https://github.com/pubky/homegate/blob/5b9b9a1b8012086a7555993f6d8d3f72625ed8e4/src/shared/mod.rs#L9-L14"
     },
     {
       "anchor": "#http-api",
       "repo": "pubky/homegate",
       "path": "openapi.yaml",
-      "sha": "ea838a80b6463124906b8837f8c47e0b0731ecc8",
-      "url": "https://github.com/pubky/homegate/blob/ea838a80b6463124906b8837f8c47e0b0731ecc8/openapi.yaml"
+      "sha": "5b9b9a1b8012086a7555993f6d8d3f72625ed8e4",
+      "url": "https://github.com/pubky/homegate/blob/5b9b9a1b8012086a7555993f6d8d3f72625ed8e4/openapi.yaml"
     },
     {
       "anchor": "#sms-prelude",
       "repo": "pubky/homegate",
-      "path": "src/sms_verification/types.rs",
-      "sha": "ea838a80b6463124906b8837f8c47e0b0731ecc8",
-      "url": "https://github.com/pubky/homegate/blob/ea838a80b6463124906b8837f8c47e0b0731ecc8/src/sms_verification/types.rs#L28-L40"
+      "path": "src/sms_verification/service.rs",
+      "sha": "5b9b9a1b8012086a7555993f6d8d3f72625ed8e4",
+      "url": "https://github.com/pubky/homegate/blob/5b9b9a1b8012086a7555993f6d8d3f72625ed8e4/src/sms_verification/service.rs#L108-L264"
     },
     {
       "anchor": "#lightning-phoenixd",
       "repo": "pubky/homegate",
-      "path": "src/ln_verification/http.rs",
-      "sha": "ea838a80b6463124906b8837f8c47e0b0731ecc8",
-      "url": "https://github.com/pubky/homegate/blob/ea838a80b6463124906b8837f8c47e0b0731ecc8/src/ln_verification/http.rs#L21-L25"
+      "path": "src/ln_verification/service.rs",
+      "sha": "5b9b9a1b8012086a7555993f6d8d3f72625ed8e4",
+      "url": "https://github.com/pubky/homegate/blob/5b9b9a1b8012086a7555993f6d8d3f72625ed8e4/src/ln_verification/service.rs#L246-L270"
+    },
+    {
+      "anchor": "#ip",
+      "repo": "pubky/homegate",
+      "path": "src/ip_verification/service.rs",
+      "sha": "5b9b9a1b8012086a7555993f6d8d3f72625ed8e4",
+      "url": "https://github.com/pubky/homegate/blob/5b9b9a1b8012086a7555993f6d8d3f72625ed8e4/src/ip_verification/service.rs#L62-L79"
+    },
+    {
+      "anchor": "#signup-quota-ip-only",
+      "repo": "pubky/agent-skills",
+      "path": "skills/pubky/references/shipped-vs-planned.md",
+      "sha": "3977f41675cac8a2e24a0d311de45db0a8352ec6"
     },
     {
       "anchor": "#client-ip-and-proxies",
       "repo": "pubky/homegate",
       "path": "src/infrastructure/http/extractors/request_origin.rs",
-      "sha": "ea838a80b6463124906b8837f8c47e0b0731ecc8",
-      "url": "https://github.com/pubky/homegate/blob/ea838a80b6463124906b8837f8c47e0b0731ecc8/src/infrastructure/http/extractors/request_origin.rs#L31-L65"
+      "sha": "5b9b9a1b8012086a7555993f6d8d3f72625ed8e4",
+      "url": "https://github.com/pubky/homegate/blob/5b9b9a1b8012086a7555993f6d8d3f72625ed8e4/src/infrastructure/http/extractors/request_origin.rs#L31-L65"
+    },
+    {
+      "anchor": "#google",
+      "repo": "pubky/homegate",
+      "path": "src/google_verification/google_id_token_verifier.rs",
+      "sha": "5b9b9a1b8012086a7555993f6d8d3f72625ed8e4",
+      "url": "https://github.com/pubky/homegate/blob/5b9b9a1b8012086a7555993f6d8d3f72625ed8e4/src/google_verification/google_id_token_verifier.rs#L56-L101"
+    },
+    {
+      "anchor": "#apple",
+      "repo": "pubky/homegate",
+      "path": "src/apple_verification/apple_id_token_verifier.rs",
+      "sha": "5b9b9a1b8012086a7555993f6d8d3f72625ed8e4",
+      "url": "https://github.com/pubky/homegate/blob/5b9b9a1b8012086a7555993f6d8d3f72625ed8e4/src/apple_verification/apple_id_token_verifier.rs#L84-L100"
+    },
+    {
+      "anchor": "#jwks-cache-google-and-apple",
+      "repo": "pubky/homegate",
+      "path": "src/shared/jwks_cache.rs",
+      "sha": "5b9b9a1b8012086a7555993f6d8d3f72625ed8e4",
+      "url": "https://github.com/pubky/homegate/blob/5b9b9a1b8012086a7555993f6d8d3f72625ed8e4/src/shared/jwks_cache.rs#L204-L217"
     },
     {
       "anchor": "#rate-limit-semantics",
       "repo": "pubky/homegate",
       "path": "src/shared/rate_limited_signup_issuer.rs",
-      "sha": "9418e87f2bfb7036d7a72c2e95958a6a41f211fa",
-      "url": "https://github.com/pubky/homegate/blob/9418e87f2bfb7036d7a72c2e95958a6a41f211fa/src/shared/rate_limited_signup_issuer.rs#L1-L38"
-    },
-    {
-      "anchor": "#deploy",
-      "repo": "pubky/homegate",
-      "path": "Dockerfile",
-      "sha": "ea838a80b6463124906b8837f8c47e0b0731ecc8",
-      "url": "https://github.com/pubky/homegate/blob/ea838a80b6463124906b8837f8c47e0b0731ecc8/Dockerfile"
-    },
-    {
-      "anchor": "#apple-verification",
-      "repo": "pubky/homegate",
-      "path": "src/apple_verification/apple_id_token_verifier.rs",
-      "sha": "9418e87f2bfb7036d7a72c2e95958a6a41f211fa",
-      "url": "https://github.com/pubky/homegate/blob/9418e87f2bfb7036d7a72c2e95958a6a41f211fa/src/apple_verification/apple_id_token_verifier.rs#L84-L100"
-    },
-    {
-      "anchor": "#overload-protection-and-timeouts",
-      "repo": "pubky/homegate",
-      "path": "src/shared/hasher_argon2id.rs",
-      "sha": "9418e87f2bfb7036d7a72c2e95958a6a41f211fa",
-      "url": "https://github.com/pubky/homegate/blob/9418e87f2bfb7036d7a72c2e95958a6a41f211fa/src/shared/hasher_argon2id.rs#L108-L117"
+      "sha": "5b9b9a1b8012086a7555993f6d8d3f72625ed8e4",
+      "url": "https://github.com/pubky/homegate/blob/5b9b9a1b8012086a7555993f6d8d3f72625ed8e4/src/shared/rate_limited_signup_issuer.rs#L129-L167"
     },
     {
       "anchor": "#metrics",
       "repo": "pubky/homegate",
       "path": "src/shared/metrics.rs",
-      "sha": "9418e87f2bfb7036d7a72c2e95958a6a41f211fa",
-      "url": "https://github.com/pubky/homegate/blob/9418e87f2bfb7036d7a72c2e95958a6a41f211fa/src/shared/metrics.rs#L91-L131"
+      "sha": "5b9b9a1b8012086a7555993f6d8d3f72625ed8e4",
+      "url": "https://github.com/pubky/homegate/blob/5b9b9a1b8012086a7555993f6d8d3f72625ed8e4/src/shared/metrics.rs#L91-L131"
     },
     {
-      "anchor": "#release-process",
+      "anchor": "#deploy",
+      "repo": "pubky/homegate",
+      "path": "Dockerfile",
+      "sha": "5b9b9a1b8012086a7555993f6d8d3f72625ed8e4",
+      "url": "https://github.com/pubky/homegate/blob/5b9b9a1b8012086a7555993f6d8d3f72625ed8e4/Dockerfile"
+    },
+    {
+      "anchor": "#releases-and-upgrading",
       "repo": "pubky/homegate",
       "path": "RELEASING.md",
-      "sha": "9418e87f2bfb7036d7a72c2e95958a6a41f211fa",
-      "url": "https://github.com/pubky/homegate/blob/9418e87f2bfb7036d7a72c2e95958a6a41f211fa/RELEASING.md"
-    },
-    {
-      "anchor": "#link-dont-restate",
-      "repo": "pubky/agent-skills",
-      "path": "skills/pubky-infra/references/homeserver.md",
-      "sha": "038f17cf708cf6e488e4b02c5b53a941375de41c"
+      "sha": "5b9b9a1b8012086a7555993f6d8d3f72625ed8e4",
+      "url": "https://github.com/pubky/homegate/blob/5b9b9a1b8012086a7555993f6d8d3f72625ed8e4/RELEASING.md#L53-L65"
     }
   ],
   "snippet": {
-    "total": 10,
-    "pass": 10,
+    "total": 11,
+    "pass": 11,
     "fail": 0,
     "unverifiable": 0,
     "failing": []
   },
   "factCheck": {
-    "supported": 28,
+    "supported": 55,
     "refuted": 0,
-    "caveated": 2,
+    "caveated": 3,
     "unsupported": 0
   },
   "guardrailViolations": [],
-  "wordCount": 6041,
+  "wordCount": 6780,
   "substance": {
     "ok": true,
     "reasons": []

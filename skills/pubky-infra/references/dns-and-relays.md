@@ -3,7 +3,7 @@
 Run the services that face the DHT: **pkdns** (DNS + DoH resolver for public-key domains),
 **pkarr-relay** (HTTP gateway to the DHT), and the **mainline** DHT node underneath both.
 
-**Protocol background is canonical. Don't restate it here.**
+**Protocol background is canonical; don't restate it here.**
 [`concepts.md` → PKARR resolution](../../pubky/references/concepts.md#pkarr-resolution) covers the
 `SignedPacket` layout (1104 bytes max), ephemeral DHT records and ~hourly republishing, why
 browsers / UDP-less hosts / AWS-GCP-Azure need relays, and the `_pubky` discovery chain. For `z32`
@@ -12,16 +12,18 @@ vs `pubky<z32>`, see
 
 > **"Relay" means two unrelated services.** `pkarr-relay` (this file) bridges HTTP and the
 > Mainline DHT for PKARR publish/resolve. The Pubky **`http-relay`** is store-and-forward for
-> `pubkyauth` and inbox flows. See [`http-relay.md`](http-relay.md).
+> `pubkyauth` and inbox flows: see [`http-relay.md`](http-relay.md).
 
 Homeserver-side `[pkdns]` settings (`user_keys_republisher_interval`, `dht_relay_nodes`) and how
 the homeserver republishes: [`homeserver.md` → config.toml](homeserver.md#configtoml) and
 [`homeserver.md` → PKARR republishing](homeserver.md#pkarr-republishing).
 
-**Versions (checked 2026-11-12):** pkdns **0.7.1** (Docker image: 0.7.0; **dev/experimentation
+**Versions (checked 2026-12-01):** pkdns **0.7.1** (Docker image: 0.7.0; **dev/experimentation
 only**), pkarr **9.0.0** / pkarr-relay **3.0.0** (both from GitHub release v9.0.0, 2026-11-09,
-together with `@synonymdev/pkarr` 9.0.0), and mainline **8.0.1** (2026-09-30). The Pubky
-homeserver stack is still on **pkarr 8.1** (see [Pointing clients at relays](#pointing-clients-at-relays)).
+with `@synonymdev/pkarr` 9.0.0), mainline **8.0.1** (2026-09-30). No newer tags exist. pkarr `main`
+carries an **unreleased breaking relay config change** ([Release vs main](#release-vs-main)). The
+published `pubky` SDK (0.18.0) is still on **pkarr 8.1**
+([Pointing clients at relays](#pointing-clients-at-relays)).
 
 ## pkdns resolver
 
@@ -30,10 +32,9 @@ homeserver stack is still on **pkarr 8.1** (see [Pointing clients at relays](#po
 > production use. Do not rely on it for production or mission-critical DNS
 > services.
 
-That is the upstream README warning (added in #129; no pkdns code changed with it). It names pkdns
-only, and the README still suggests the hosted servers for trying pkdns out. Our inference: the
-public servers in `servers.txt` and the public DoH endpoint run pkdns, so **treat them as dev/test
-targets too, and don't build production name resolution on pkdns.**
+That is the upstream README warning; it names pkdns only. Our inference: the public servers in
+`servers.txt` and the public DoH endpoint run pkdns, so **treat them as dev/test targets too, and
+don't build production name resolution on pkdns.**
 
 [`pkdns`](https://github.com/pubky/pkdns) resolves public-key domains from PKARR records on the DHT
 and forwards ICANN names to a fallback resolver.
@@ -43,7 +44,7 @@ and forwards ICANN names to a fallback resolver.
   `pkdns-v0.7.1-{linux-amd64,linux-arm64,osx-amd64,osx-arm64,windows-amd64}.tar.gz`.
 - **Docker:** `synonymsoft/pkdns`. Its `latest` tag is **0.7.0**, not 0.7.1 (see [Docker](#docker)).
 
-> **Released and `master` behave differently.** `master` has **unreleased** commits ahead of
+> **Released and `master` behave differently.** `master` is 11 **unreleased** commits ahead of
 > v0.7.1 (#115 pkarr relays, #117 config refactor, #119 hex seeds, …). Operators run the v0.7.1
 > binary or the 0.7.0 image, so this section describes **v0.7.1** (links pinned to the tag) and
 > marks `master`-only behavior. Don't apply the `master` README or source to a release build, or
@@ -73,18 +74,25 @@ only from `<pkdns-dir>/config.toml`.
 > **File name depends on the build.** v0.7.1 and the 0.7.0 image read **`<pkdns-dir>/pkdns.toml`**
 > (or the `-c` path)
 > ([`config_file.rs@v0.7.1`](https://github.com/pubky/pkdns/blob/v0.7.1/server/src/config/config_file.rs)).
-> **`master`** builds read **`config.toml`**. Each silently ignores the other name and runs on a
-> freshly created template, so match the file to the binary.
+> **`master`** builds read **`config.toml`**. Each silently ignores the other name and creates a
+> fresh template instead (with the first-run DoH side effect below on v0.7.1), so match the file to
+> the binary.
 
-If the file is missing, v0.7.1 writes a template with the `[general]`, `[dns]` and `[dht]` headers
-uncommented and every value commented out, so code defaults apply. Keys and code defaults (same in
-v0.7.1 and `master`):
+> **First run without a config file turns DoH on (v0.7.1 and the 0.7.0 image).** When the file is
+> missing, v0.7.1 writes a template with the `[general]`, `[dns]` and `[dht]` headers uncommented
+> and every value commented out. But the config it **uses for that run** is the in-memory one with
+> `dns_over_http_socket = 127.0.0.1:3000` set, so the run that creates the template **serves DoH on
+> `127.0.0.1:3000`**, and fails to start if that port is taken. Later runs read the commented file:
+> code defaults apply and DoH is off. `master` writes the sample and re-reads it, so DoH stays off
+> there. To control this, create the config file yourself before the first start.
+
+Keys and code defaults (same in v0.7.1 and `master`):
 
 ```toml
 [general]
 socket = "0.0.0.0:53"
 forward = "8.8.8.8:53"
-# dns_over_http_socket = "127.0.0.1:3000"   # unset by default = DoH off
+# dns_over_http_socket = "127.0.0.1:3000"   # unset = DoH off (except the first run, see above)
 verbose = false
 
 [dns]
@@ -106,8 +114,8 @@ top_level_domain = "key"
 - **v0.7.1: keep all three tables.** Keys have serde defaults; the tables don't. Omitting
   `[general]`, `[dns]` or `[dht]` (even an empty one) fails to parse, and startup panics with
   `Failed to read valid config file`. Only `master` defaults whole tables.
-- **DoH is off unless `dns_over_http_socket` is set.** Uncomment the template's `127.0.0.1:3000`
-  line to turn it on.
+- **DoH:** set `dns_over_http_socket` to enable it. With a config file present, it is off when
+  unset.
 - **Unknown keys and typos are silently ignored** (no `deny_unknown_fields`).
 - **Rate limits:** a *rate* of `0` disables that limiter. A *burst* of `0` does **not**: pkdns falls
   back to burst = rate (governor's default), not to 200.
@@ -133,7 +141,9 @@ top_level_domain = "key"
 ### DNS-over-HTTPS
 
 [`docs/dns-over-https.md`](https://github.com/pubky/pkdns/blob/v0.7.1/docs/dns-over-https.md)
-(RFC 8484). **Experimental, off by default.** Same behavior in v0.7.1 and `master`.
+(RFC 8484). **Experimental.** Off unless `dns_over_http_socket` is set, except on the first v0.7.1
+run that creates the config file (see [Config](#config-pkdns-dirpkdnstoml)). Routes and headers are
+the same in v0.7.1 and `master`.
 
 - **Enable:** under `[general]`, set `dns_over_http_socket = "127.0.0.1:3000"`. pkdns serves
   **plain HTTP** (no TLS) and logs
@@ -162,7 +172,7 @@ location / {
 Test against the public endpoint (dev/test target only):
 
 ```bash
-# RFC 8484's www.example.com A query; expect 200 (verified 2026-11-12; 400 without the Accept header)
+# RFC 8484's www.example.com A query; expect 200 (verified 2026-12-01; 400 without the Accept header)
 curl -s -o /dev/null -w '%{http_code}\n' \
   -H 'accept: application/dns-message' \
   'https://pkdns.pubky.org/dns-query?dns=AAABAAABAAAAAAAAA3d3dwdleGFtcGxlA2NvbQAAAQAB'
@@ -178,7 +188,7 @@ services:
   pkdns:
     image: "synonymsoft/pkdns:latest"
     container_name: pkdns
-    ports: 
+    ports:
       - "53:53/udp"
     restart: unless-stopped
     command: ["pkdns"]
@@ -187,15 +197,20 @@ services:
 ```
 
 > **The Docker image is pkdns 0.7.0.** `synonymsoft/pkdns:latest` and `:0.7.0` share one digest
-> (pushed 2025-07-11); there is no `0.7.1` tag (still true on 2026-11-12). v0.7.1 fixed only the
+> (pushed 2025-07-11); there is no `0.7.1` tag (still true on 2026-12-01). v0.7.1 fixed only the
 > pkdns-cli TXT-quote bug (#113) and a build-version issue (#111), so the image's `pkdns-cli` still
 > writes TXT records with extra quotes. **Publish TXT records with the 0.7.1 release binary.** The
-> image otherwise has released behavior: `pkdns.toml`, `-c/--config`, z-base-32 seeds.
+> image otherwise has released behavior: `pkdns.toml`, `-c/--config`, z-base-32 seeds, and DoH on
+> during the first run without a config file. Without a mounted config, every new container is a
+> first run.
 
 **"Address already in use" on port 53:** Docker Desktop (macOS) or `systemd-resolved` (Ubuntu)
 usually holds the port. Free it first.
 
 ### Verify and log
+
+Syntax checked with real `nslookup`; not run against a live pkdns (both public servers timed out
+on 2026-12-01):
 
 ```bash
 nslookup 7fmjpcuuzf54hw18bsgi3zihzyh4awseeuq5tmojefaezjbd64cy. PKDNS_SERVER_IP
@@ -205,19 +220,22 @@ nslookup example.com PKDNS_SERVER_IP
 - **Add the trailing dot** to the key, or nslookup can append your OS search domain. The upstream
   README leaves it out.
 - **In a browser address bar,** use `http://<key>./`.
-- **If ICANN names fail,** fix the fallback: `pkdns -f 8.8.8.8:53`. The README's `pkdns -f 8.8.8.8`
-  is rejected (no port).
+- **The `forward` server must work at startup.** Pass a port (`pkdns -f 8.8.8.8:53`; the README's
+  `pkdns -f 8.8.8.8` is rejected). v0.7.1 resolves the DHT bootstrap hostnames through `forward`
+  and panics with `Resolving bootstrap nodes failed` if it can't, so a bad fallback breaks
+  startup, not only ICANN answers.
 - **Public servers are not reliable test targets.** Upstream
-  [`servers.txt`](https://github.com/pubky/pkdns/blob/master/servers.txt) lists `34.65.109.99`,
-  `66.78.40.76` and DoH `https://pkdns.pubky.org/dns-query`. Their answers for a published key flip
-  between checks: on 2026-10-26 `34.65.109.99` and DoH resolved it and `66.78.40.76` timed out; on
-  2026-11-12 `66.78.40.76` resolved it and `34.65.109.99` returned NXDOMAIN. **Verify against your
-  own pkdns,** and don't assume a public server is either up or down.
+  [`servers.txt`](https://github.com/pubky/pkdns/blob/master/servers.txt) now lists only
+  `34.65.109.99` and DoH `https://pkdns.pubky.org/dns-query` (`66.78.40.76` was removed in #130,
+  2026-11-23; don't use it). On 2026-12-01, `34.65.109.99` timed out on UDP/53 for both an ICANN
+  name and a published key. The DoH endpoint answered ICANN queries but returned **NXDOMAIN** for a
+  key that `https://pkarr.pubky.org/<key>` served at the same time. **Verify against your own
+  pkdns,** and don't assume a public server is either up or down.
 - **Record types:** the README's "A, AAAA, TXT, CNAME and MX only" limit applies to `pkdns-cli` zone
-  authoring and display (display also handles NS). The resolver returns any record type in the
-  PKARR packet that matches the query type. On 2026-10-26, `34.65.109.99` answered an
-  **HTTPS (TYPE65)** query for a homeserver key with two HTTPS records, so the `_pubky` HTTPS/SVCB
-  chain can resolve through pkdns. Test it on your own instance.
+  authoring and display (display also handles NS). The resolver returns records from the PKARR
+  packet that match the query type. Historical, not reproducible on 2026-12-01: on 2026-10-26,
+  `34.65.109.99` answered an **HTTPS (TYPE65)** query for a homeserver key with two HTTPS records.
+  Test the `_pubky` HTTPS/SVCB chain on your own instance before relying on it.
 - **Logging** ([`docs/logging.md`](https://github.com/pubky/pkdns/blob/v0.7.1/docs/logging.md)):
   with `RUST_LOG` unset, the filter is `pkdns=INFO,mainline=WARN`, so startup lines do print (the
   doc's "stays silent" is wrong); `--verbose` raises it to `pkdns=DEBUG`. **When `RUST_LOG` is set,
@@ -277,14 +295,41 @@ text   IN    TXT    hero=satoshi2
 [`pkarr-relay`](https://github.com/pubky/pkarr/blob/main/relay/README.md) is an HTTP gateway and
 cache for PKARR publish/resolve over the Mainline DHT, for clients that can't use UDP: browsers,
 VMs, containers and firewalled networks. Spec:
-[`design/relays.md`](https://github.com/pubky/pkarr/blob/main/design/relays.md). Current crate:
-**3.0.0**, from pkarr release **v9.0.0** (2026-11-09). MSRV 1.85.
+[`design/relays.md`](https://github.com/pubky/pkarr/blob/main/design/relays.md). Latest release:
+crate **3.0.0**, from pkarr release
+[**v9.0.0**](https://github.com/pubky/pkarr/releases/tag/v9.0.0) (2026-11-09). MSRV 1.85.
 
-> **3.0.0 has no operator-facing breaking changes.** The major bump comes from the pkarr 9
-> dependency and its `Timestamp` API. From v8.1.0 to v9.0.0, `relay/` changed only `Cargo.toml`,
-> `LICENSE` (added) and `src/response.rs` (HTTP dates). CLI flags, config keys and defaults,
-> rate-limiter semantics, routes and status codes below are the same as in 2.1.0. v9.0.0 also
-> resolved rustls advisories and moved the Docker build to Alpine 3.24.
+> **3.0.0 vs 2.1.0: no operator-facing breaking changes.** The major bump comes from the pkarr 9
+> dependency and its `Timestamp` API. CLI flags, config keys and defaults, rate-limiter semantics,
+> routes and status codes are the same as in 2.1.0.
+
+### Release vs main
+
+pkarr `main` has **unreleased, breaking** relay changes (not on crates.io, not in any release asset
+or Docker tag). Upstream's README, `docs/` and example config on `main` already describe them
+without naming a version. **This file describes release 3.0.0 and marks `main`-only behavior.**
+
+| | Release **3.0.0** | `main` (unreleased) |
+| :-- | :-- | :-- |
+| You have it if you used | crates.io, a release asset, image `v9.0.0` / `latest` | a git checkout, or `docker compose` with `build: .` on `main` |
+| Reverse-proxy switch | `[rate_limiter] behind_proxy` (**required** in that table) | `[http] client_identity`; `behind_proxy` is **rejected** ([#356](https://github.com/pubky/pkarr/commit/0612fbd)) |
+| Proxy allowlist | none | `trusted_proxies` (header mode) |
+| Matching example config | [`config.example.toml@v9.0.0`](https://github.com/pubky/pkarr/blob/v9.0.0/relay/src/config.example.toml) | [`config.example.toml@main`](https://github.com/pubky/pkarr/blob/main/relay/src/config.example.toml) |
+| `run_test` / `--testnet` HTTP bind | `0.0.0.0` | `127.0.0.1` (#366) |
+| Custom `DhtConfig::request_filter` with rate limiting on | silently overwritten | preserved, runs first (#365) |
+
+- **The version string can't tell them apart.** A `main` build still prints `pkarr-relay 3.0.0`
+  (`--version` and the `GET /` status page), because `relay/Cargo.toml` hasn't been bumped. Go by
+  install source.
+- **A config written for one fails, or is silently wrong, on the other:**
+  - `main` config on 3.0.0: a `[rate_limiter]` table without `behind_proxy` fails to load with
+    `missing field behind_proxy` (observed with the `main` example config on a 3.0.0 binary), and
+    `[http] client_identity` is **silently ignored**, so you get **no trusted-proxy enforcement** and
+    no error (inferred from the v9.0.0 structs and serde semantics, not executed).
+  - 3.0.0 config on `main`: any `behind_proxy` key, `true` or `false`, fails to load with
+    ``unknown field `behind_proxy` ``.
+- [docs.rs/pkarr-relay](https://docs.rs/pkarr-relay) shows the 3.0.0 API
+  (`RateLimiterConfig.behind_proxy: bool`, no `ClientIdentityConfig`).
 
 ### Install and run
 
@@ -294,9 +339,10 @@ VMs, containers and firewalled networks. Spec:
   `pkarr-relay-v3.0.0-*.tar.gz`. Linux builds are static musl binaries.
 - **Docker:** `synonymsoft/pkarr-relay` (linux/amd64, linux/arm64). **Tags follow the pkarr repo
   tag** (`v9.0.0`, `v8.1.0`, …, plus commit SHAs and `latest`), not the relay crate version
-  (`3.0.0`). `latest` and `v9.0.0` are the same image. The image runs
+  (`3.0.0`). Images are built only on `v*.*.*` tag pushes, so `latest` is the last tagged release
+  (same digest as `v9.0.0`), never a `main` build. The image runs
   `pkarr-relay --config=/config.toml`, so **mount a config at `/config.toml`**.
-- **From source** (commands verified with pkarr-relay 3.0.0):
+- **From source** (release 3.0.0 from crates.io; each command executed with pkarr-relay 3.0.0):
 
 ```bash
 cargo install pkarr-relay
@@ -308,7 +354,8 @@ pkarr-relay --config ./config.toml
 pkarr-relay --tracing-env-filter pkarr_relay=debug,tower_http=debug
 ```
 
-Flags ([`relay/src/main.rs`](https://github.com/pubky/pkarr/blob/main/relay/src/main.rs)):
+Flags ([`relay/src/main.rs`](https://github.com/pubky/pkarr/blob/main/relay/src/main.rs); same in
+3.0.0 and `main`):
 
 - **`-c, --config <PATH>`**.
 - **`-t, --tracing-env-filter <FILTER>`**, default `pkarr_relay=info,tower_http=debug`.
@@ -317,7 +364,10 @@ Flags ([`relay/src/main.rs`](https://github.com/pubky/pkarr/blob/main/relay/src/
   `testnet` feature. A plain `cargo install pkarr-relay` doesn't have it.
 
 > **The HTTP server binds `0.0.0.0:<http.port>`** (default 6881) on all IPv4 interfaces. On a
-> network-reachable host, restrict it with a firewall or a reverse proxy.
+> network-reachable host, restrict it with a firewall or a reverse proxy. **In 3.0.0 this includes
+> `Relay::run_test` and `--testnet`**, so a 3.0.0 test relay is reachable from other hosts. Only
+> `main` moves those two to `127.0.0.1` (`run_test` on an ephemeral port: read it from
+> `relay.relay_address()` / `local_url()`).
 
 > **The example config pins `[mainline] port = 6881`.** If another process (a local testnet,
 > another DHT node) already holds UDP 6881, `--config` startup fails with
@@ -325,9 +375,10 @@ Flags ([`relay/src/main.rs`](https://github.com/pubky/pkarr/blob/main/relay/src/
 
 ### Config
 
-Commented source:
-[`relay/src/config.example.toml`](https://github.com/pubky/pkarr/blob/main/relay/src/config.example.toml).
-Key values (unchanged from 2.1.0 to 3.0.0):
+Commented source for **3.0.0**:
+[`relay/src/config.example.toml@v9.0.0`](https://github.com/pubky/pkarr/blob/v9.0.0/relay/src/config.example.toml).
+Don't copy the `main` file onto a 3.0.0 binary ([Release vs main](#release-vs-main)). Key values
+for 3.0.0:
 
 ```toml
 [http]
@@ -345,7 +396,7 @@ minimum_ttl =  300
 maximum_ttl =  86400
 
 [rate_limiter]
-behind_proxy = false
+behind_proxy = false   # required in 3.0.0; delete this line on a main build
 quota = "2r/s"
 burst = 10
 dht_quota = "2r/s"
@@ -361,9 +412,9 @@ user_dht_burst = 10
 - **`[http]`** also accepts `max_connections` (default 1024, > 0) and `max_connection_age_seconds`
   (default 300, > 0).
 - **Typos are ignored in every table except `[rate_limiter]`.** `[http]`, `[mainline]` and
-  `[cache]` accept unknown keys silently.
+  `[cache]` accept unknown keys silently. (On `main`, `client_identity` is also strict.)
 
-**Rate limiter semantics:**
+**Rate limiter semantics** (same in 3.0.0 and `main`):
 
 - **`quota` / `burst`:** per-IP HTTP limit on **every** request: GET, PUT, the index page, cache
   hits and `CacheOnly`.
@@ -376,13 +427,16 @@ user_dht_burst = 10
 >   not 10.
 > - **With `--config`, omitting `[rate_limiter]` disables rate limiting entirely** (the relay logs
 >   `rate_limiter: None`).
-> - **A partial `[rate_limiter]` table fails to load.** It has `deny_unknown_fields`, and
->   `behind_proxy`, `quota`, `dht_quota` and `user_dht_quota` are all required.
-> - **`burst = 0` is a parse error** (bursts are `NonZeroU32`). Leave the key out for the default.
+> - **A partial `[rate_limiter]` table fails to load.** It has `deny_unknown_fields`. Required in
+>   3.0.0: `behind_proxy`, `quota`, `dht_quota`, `user_dht_quota`. Required on `main`: the three
+>   quotas only.
+> - **`burst = 0` is a parse error** (bursts are `NonZeroU32`). Leave the key out for burst = rate.
 
-> **Set `behind_proxy = true` only when the relay is reachable solely through the proxy.** It reads
-> the client IP from `X-Forwarded-For` and similar headers. If clients can also reach the relay
-> directly, they can spoof the header and bypass every IP rate limit.
+> **3.0.0: set `behind_proxy = true` only when the relay is reachable solely through the proxy.**
+> `true` reads the client IP from common proxy headers (`X-Forwarded-For`, `X-Real-IP`,
+> `Forwarded`) and falls back to the peer IP; `false` uses the TCP peer. **3.0.0 has no proxy
+> allowlist**: any client that can reach the relay directly can spoof the header and evade every IP
+> rate limit. Firewall the relay port so only the proxy can connect.
 
 > **Set `cache.path`.** Without it, every start uses a fresh temporary cache and logs
 > `Cache path is not configured, running ephemeral Relay`.
@@ -391,17 +445,89 @@ user_dht_burst = 10
 > - Data goes in a `pkarr-cache` subdirectory. The storage format is unchanged in 3.0.0, so an
 >   existing 2.x cache directory carries over.
 > - Since pkarr 9.0.0 (#333), a stored packet with truncated data or an invalid public key returns
->   a deserialization error (`InsufficientData` / `InvalidDnsPacket`) instead of panicking. A packet
->   with an invalid signature still deserializes; the relay rejects it on verification.
-> - Opening the LMDB cache is `unsafe` (`Relay::run*` are `unsafe fn`s). **Never share one cache
->   directory between relays.**
+>   a deserialization error (`InsufficientData` / `InvalidDnsPacket`) instead of panicking.
+> - Opening the LMDB cache is `unsafe`: `Relay::run` (the builder's), `run_with_config_file` and
+>   `run_testnet` are `unsafe fn`s (`run_test` is safe). **Never share one cache directory between
+>   relays, and never let an untrusted process write to it.** Upstream's `Cache` docs (on `main`)
+>   state that cached packets are trusted without rechecking signatures, so the cache directory is
+>   part of the security boundary.
+
+### Trusted proxy on main
+
+> **Unreleased.** Everything in this section needs a build from pkarr `main` (#356, merged
+> 2026-11-16). On 3.0.0 these keys are silently ignored; use `behind_proxy` there.
+
+Upstream guide (link, don't mirror):
+[`docs/relay-deployment.md`](https://github.com/pubky/pkarr/blob/main/docs/relay-deployment.md).
+`[http] client_identity` picks the client IP for the HTTP quota and `user_dht_quota`. `dht_quota`
+always uses the DHT peer's address. Adapted from the `main` example config:
+
+```toml
+# main builds only.
+[http]
+port = 6881
+# Default (also what you get by omitting the key): use the TCP peer address.
+# client_identity = { mode = "direct" }
+
+# Behind a reverse proxy: remove the inline client_identity above and add this
+# table AFTER the other [http] keys (TOML can't define a key both inline and as a table).
+[http.client_identity]
+mode = "http_header"
+header = "X-Real-IP"                  # Cloudflare Tunnel: "CF-Connecting-IP"
+trusted_proxies = ["127.0.0.1/32"]    # the immediate proxy's TCP source address or network
+```
+
+- **`direct` (default)** ignores every forwarding header (`X-Real-IP`, `X-Forwarded-For`,
+  `Forwarded`, `CF-Connecting-IP`). Behind a proxy in direct mode, all visitors share the proxy's
+  bucket.
+- **`http_header`: untrusted peers are dropped.** A TCP peer outside `trusted_proxies` is
+  disconnected right after accept, before HTTP parsing, with no HTTP response (debug log
+  `HTTP connection refused from untrusted header proxy`). An allowed proxy can claim any client IP,
+  so list only the immediate proxy. `127.0.0.1/32` also matches an IPv4-mapped `::ffff:127.0.0.1`
+  peer.
+- **`http_header`: every request needs exactly one header value**, a bare IPv4 or IPv6 address.
+  Missing, empty, duplicate, list (`a, b`), with-port (`198.51.100.1:80`) or bracketed
+  (`[2001:db8::1]`) values get **`400` on every route**: `GET /`, `/{key}`, unknown paths and CORS
+  preflight `OPTIONS`, **even with rate limiting disabled**. No fallback to other headers or the
+  peer address; `X-Forwarded-For` chains are unsupported. Make the proxy **overwrite** the header
+  (nginx: `proxy_set_header X-Real-IP $remote_addr;`).
+- **Identity is resolved per request**, including on shared HTTP/1 keep-alive connections and
+  HTTP/2 sessions. IPv4-mapped IPv6 values share a bucket with their IPv4 form.
+- **This table is strict** (unlike the rest of `[http]`): unknown keys, an unknown mode (there is
+  no `proxy_protocol`), `header` / `trusted_proxies` under `direct`, a missing `header` or
+  `trusted_proxies` under `http_header`, and non-CIDR entries are parse errors. At startup, an
+  empty `trusted_proxies` fails with `http.client_identity.trusted_proxies must not be empty`, and
+  a bad name with `http.client_identity.header must be a valid HTTP header name`.
+- **Health checks must come from a trusted address and send the header.** The upstream compose
+  healthcheck (`wget … http://localhost:6881/`) sends none, so in header mode it would get `400` or
+  a dropped connection and mark the container unhealthy (our inference, not executed). Add the
+  header to the probe.
+- **Restart the relay** after changing the config.
+
+**Migrating from `behind_proxy`** (moving from 3.0.0 to a build containing #356):
+
+| 3.0.0 config | On the new build |
+| :-- | :-- |
+| `behind_proxy = false` | Delete the key. Direct mode is the default |
+| `behind_proxy = true` | Delete the key, add `[http.client_identity]` in `http_header` mode, and make the proxy overwrite the chosen header with one client IP |
+
+**Rust embedders (`main` only):** remove `behind_proxy` from `RateLimiterConfig` and call
+`RelayBuilder::client_identity(&mut self, identity: ClientIdentityConfig) -> &mut Self` with
+`ClientIdentityConfig::HttpHeader { header: String, trusted_proxies: Vec<IpNet> }`.
+`pkarr_relay::{ClientIdentityConfig, IpNet}` are re-exported; the enum is `#[non_exhaustive]`.
+Omitting the call keeps direct mode. Invalid settings fail at startup.
+
+The homeserver has a similar but separate setting, with different modes:
+[`homeserver.md` → Client identity and rate limits](homeserver.md#client-identity-and-rate-limits).
 
 ### HTTP API
 
 Full status and header semantics:
-[`design/relays.md`](https://github.com/pubky/pkarr/blob/main/design/relays.md). Operator points:
+[`design/relays.md`](https://github.com/pubky/pkarr/blob/main/design/relays.md). The HTTP surface
+is the same in 3.0.0 and `main` (apart from header-mode `400`s above). Operator points:
 
-- **Routes:** `GET /` (HTML status page), `GET /{key}`, `PUT /{key}`.
+- **Routes:** `GET /` (HTML status page), `GET /{key}`, `PUT /{key}`. CORS is fully permissive and
+  exposes `Pkarr-Invalid-Signed-Packet-Seq` and `Pkarr-Dht-Stored-Nodes`.
 - **`{key}` is raw z-base-32** (`publicKey.z32()`), **not** `pubky<z32>`; a `pubky`-prefixed key
   returns `400`.
 - **`GET ?policy=`** takes `CacheFirst` (default), `CacheOnly` or `NetworkOnly`. `CacheOnly` never
@@ -411,9 +537,13 @@ Full status and header semantics:
   implementation's limit is 1104.
 - **PUT status codes:** `204` stored (with `Pkarr-Dht-Stored-Nodes`); `400` bad payload or
   signature; `409` `NotMostRecent`; `413` body over 1104 bytes; `429` rate-limited (HTTP quota or
-  `user_dht_quota`); `500` DHT failure.
-- **GET status codes:** `200`, `304`, `400`, `404`, `429`, and `503` (no DHT nodes queried or no
+  `user_dht_quota`); `500` DHT failure (timeout, no closest nodes, error response).
+- **GET status codes:** `200`, `304`, `400`, `404` (not found, or an invalid signed packet, then
+  with a `Pkarr-Invalid-Signed-Packet-Seq` header), `429`, and `503` (no DHT nodes queried or no
   usable answer). A freshly started relay can return `404` until its DHT node has bootstrapped.
+- **Connection limits:** first request headers within 30 s; HTTP/1 header buffer 16 KiB (`431`
+  beyond it); at most 100 concurrent HTTP/2 streams; connections beyond `max_connections` are
+  dropped immediately.
 - **BEP44 mapping** ([`design/base.md`](https://github.com/pubky/pkarr/blob/main/design/base.md)):
   `k` = public key, `seq` = timestamp (µs), `sig` = signature, `v` = DNS packet, `salt` is
   ignored. Signed bytes: `3:seqi<seq>e1:v<len>:<v>`. The relay verifies `sig` before the DHT put.
@@ -424,12 +554,15 @@ Full status and header semantics:
 > `Memento-Datetime` is when the relay last saw the packet (its own clock), not the packet
 > timestamp, and is formatted with saturation. Clients still check that a returned packet is newer
 > than the requested timestamp, and ignore future `Memento-Datetime` values. **The public relays
-> don't run 3.0.0** (see [Public relays](#public-relays)), so don't assume this behavior there.
+> don't run 3.0.0** ([Public relays](#public-relays)), so don't assume this behavior there.
 
 > **pkarr 9 clients don't log your error bodies (#344).** On an HTTP error status, a pkarr 9.0.0
 > client neither reads nor logs the response body on PUT or GET. It derives the error from the
 > status (and protocol headers) and logs only relay origin, operation and status. Debug from the
 > status code and the relay's own logs, not client-side error text.
+
+Executed 2026-12-01 against `pkarr.pubky.org` and a local pkarr-relay 3.0.0 (an unpublished key
+gives `NOT on DHT` / `404`; a `pubky`-prefixed key gives `400`):
 
 ```bash
 KEY=7fmjpcuuzf54hw18bsgi3zihzyh4awseeuq5tmojefaezjbd64cy   # raw z-base-32, no "pubky" prefix
@@ -447,12 +580,12 @@ builds from source:
 services:
   pkarr-relay:
     build: .
-    
+
     # need both TCP and UDP
     ports:
       - "6881:6881/tcp"
       - "6881:6881/udp"
-    
+
     volumes:
       # config file
       - ./relay/src/config.example.toml:/config.toml:ro
@@ -470,25 +603,45 @@ volumes:
   pkarr-cache:
 ```
 
+- **`build: .` builds whatever is checked out.** On a `main` checkout that is the **unreleased**
+  relay with `main`'s example config. To run the release, `git checkout v9.0.0` first.
+- **To skip the source build,** replace `build: .` with `image: synonymsoft/pkarr-relay:v9.0.0`
+  (pkarr-relay 3.0.0). Pin the tag. **Mount the v9.0.0 example config with it**, not the file from
+  a `main` checkout: that one has no `behind_proxy`, so 3.0.0 fails to load it
+  ([Release vs main](#release-vs-main)). This substitution is ours, not upstream's.
 - **Open both** TCP 6881 (HTTP) and UDP 6881 (DHT).
 - `/cache` works because `./cache` resolves relative to `/config.toml`.
-- **To skip the source build,** replace `build: .` with `image: synonymsoft/pkarr-relay:v9.0.0`
-  (pkarr-relay 3.0.0). Pin the tag, not `latest`. This substitution is ours, not upstream's.
 - **`GET /`** shows the version, cache size/capacity/utilization, node port, firewalled flag and
-  DHT size estimate. Use it for liveness probes.
+  DHT size estimate. Use it for liveness probes. On `main` in header mode the probe must also send
+  the identity header ([Trusted proxy on main](#trusted-proxy-on-main)).
+
+### Security contract
+
+Upstream publishes
+[`SECURITY_CONTRACT.md`](https://github.com/pubky/pkarr/blob/main/SECURITY_CONTRACT.md): intended
+guarantees, **not a completed audit**. Read it before running a public relay. What it puts on you
+as the operator:
+
+- Relay limits constrain hostile requests but can't prevent every denial of service. **You own
+  capacity, host and transport protection, and the proxy trust boundary.**
+- Records are public, with no confidentiality, durable storage or availability guarantee.
+  Publishers must republish; consumers must tolerate withheld records and outages.
+- Peers, relays and publishers may be hostile. The signer chooses the timestamp, so a signature
+  doesn't prove publication time, and a relay can misreport unsigned metadata such as
+  `Memento-Datetime`.
 
 ### Public relays
 
 [`relays.txt`](https://github.com/pubky/pkarr/blob/main/relays.txt) lists `https://pkarr.pubky.app`,
 `https://pkarr.pubky.org` and `https://relay.pkarr.org`. `pkarr::DEFAULT_RELAYS` holds only the
-first two (unchanged in 9.0.0).
+first two (unchanged in 9.0.0 and on `main`).
 
-> **A public relay doesn't behave like a bare relay.** On 2026-10-26, all three sat behind a proxy
-> and returned `cache-control: public, max-age=300`, with `x-ratelimit-limit` of 1000
-> (`pkarr.pubky.app`), 50 (`pkarr.pubky.org`) and 10 (`relay.pkarr.org`); `relay.pkarr.org` sent
-> no `memento-datetime`. On 2026-11-12 their status pages reported relay **2.0.1** for the two
-> pubky relays and **0.10.0** for `relay.pkarr.org`; none runs 3.0.0. These values change, so don't
-> hard-code them.
+> **A public relay doesn't behave like a bare relay, and none runs 3.0.0.** Observed 2026-12-01
+> (same as 2026-11-12): status pages report relay **2.0.1** for the two pubky relays and **0.10.0**
+> for `relay.pkarr.org`. All three return `cache-control: public, max-age=300` on `GET /<key>`,
+> with `x-ratelimit-limit` of 1000 (`pkarr.pubky.app`), 50 (`pkarr.pubky.org`) and 10
+> (`relay.pkarr.org`). The pubky relays sit behind nginx and send `memento-datetime`;
+> `relay.pkarr.org` sends none. These values change, so don't hard-code them.
 
 ## Pointing clients at relays
 
@@ -500,16 +653,19 @@ first two (unchanged in 9.0.0).
   `docs/integration.md` WASM and lmdb-cache examples still pin pkarr `"7"`. Use `9` for standalone
   pkarr code (but see the next callout).
 
-> **The Pubky stack is still on pkarr 8.1.** `pubky-homeserver` (HEAD 2026-11-11) declares
-> `pkarr = "8.1"` and `pkarr-relay = "2"`; its lockfile resolves pkarr 8.1.0, and the `pubky` SDK
-> re-exports that `pkarr`. A standalone pkarr-relay 3.0.0 interoperates with it over the unchanged
-> HTTP API. **Rust code that also uses the `pubky` SDK should stay on pkarr 8.1**: adding pkarr 9
-> gives two semver-major copies whose `PublicKey` / `SignedPacket` types don't interchange.
+> **The published Pubky SDK is still on pkarr 8.1; homeserver `main` has moved to 9.**
+> - **Released:** the `pubky` crate 0.18.0 depends on `pkarr ^8.1` and re-exports it; the
+>   `pubky-homeserver` v0.18.0 tag declares pkarr 8.1 / pkarr-relay 2.
+> - **Unreleased:** `pubky-homeserver` `main` declares pkarr 9 / pkarr-relay 3 since #854
+>   (2026-11-20). Expect the next release to ship on pkarr 9.
+> - **Rust code that uses the published `pubky` 0.18.0 SDK should stay on pkarr 8.1**: adding
+>   pkarr 9 gives two semver-major copies whose `PublicKey` / `SignedPacket` types don't
+>   interchange. A standalone pkarr-relay 3.0.0 interoperates with both over the unchanged HTTP API.
 
 Rust backend options, adapted from the
 [integration guide](https://github.com/pubky/pkarr/blob/main/docs/integration.md#backend-configuration)
 (block 3 corrected for the `extra_bootstrap` bug; compiled and run with pkarr 9.0.0 + mainline
-8.0.1; the builder API is the same in 8.1.0):
+8.0.1; needs `use pkarr::Client;`; the builder API is the same in 8.1.0):
 
 ```rust
 // Relays only (required for WASM, optional for firewall-restricted environments)
@@ -535,10 +691,10 @@ let client = Client::builder()
 - `build()` after `no_default_network()` with no backend returns `BuildError::NoNetwork`.
 - `relays()` and `extra_relays()` return `Result<&mut Self, InvalidRelayUrl>`.
 
-> **Don't call `.extra_bootstrap()` on a default builder.** Still a bug in pkarr 9.0.0
-> ([`builder.rs`](https://github.com/pubky/pkarr/blob/main/pkarr/src/client/builder.rs)). The
-> default bootstrap is `None` ("use mainline's defaults"), and `extra_bootstrap` extends an empty
-> list (`config.bootstrap.clone().unwrap_or_default()`), so it **replaces** mainline's
+> **Don't call `.extra_bootstrap()` on a default builder.** Still a bug in pkarr 9.0.0 and on
+> `main` ([`builder.rs`](https://github.com/pubky/pkarr/blob/main/pkarr/src/client/builder.rs)).
+> The default bootstrap is `None` ("use mainline's defaults"), and `extra_bootstrap` extends an
+> empty list (`config.bootstrap.clone().unwrap_or_default()`), so it **replaces** mainline's
 > `DEFAULT_BOOTSTRAP_NODES` with only your extras. The upstream integration guide still shows it.
 > pkarr doesn't re-export `mainline`; add `mainline = "8"` to use
 > `mainline::DEFAULT_BOOTSTRAP_NODES`.
@@ -555,9 +711,9 @@ let client = Client::builder()
 - `request_timeout()` and `DEFAULT_REQUEST_TIMEOUT` are `#[deprecated]`. The setter sets both
   timeouts; the constant equals the relay default (5 s).
 - **Before 8.1.0, relay-only clients had to raise the 2 s `request_timeout`.** From 8.1.0 the relay
-  default is already 5 s, which the homeserver (pkarr 8.1) also gets.
+  default is already 5 s, which the released homeserver (pkarr 8.1) also gets.
 
-Requires **pkarr >= 8.1.0** (doesn't compile on 8.0.1; compiled on 9.0.0):
+Requires **pkarr >= 8.1.0** (compiled and run on 9.0.0; not re-tested on 8.0.1):
 
 ```rust
 use pkarr::Client;
@@ -576,8 +732,8 @@ Why DHT records expire and how often to republish:
 
 - **Homeservers** republish their users' keys every 4 h by default
   ([`homeserver.md` → PKARR republishing](homeserver.md#pkarr-republishing)).
-- **`pkdns-cli`** doesn't. Use an external scheduler that checks the output (see
-  [pkdns-cli](#pkdns-cli-publish-your-own-records)).
+- **`pkdns-cli`** doesn't. Use an external scheduler that checks the output
+  ([pkdns-cli](#pkdns-cli-publish-your-own-records)).
 - **A custom Rust publisher** can use the upstream patterns below
   ([integration guide](https://github.com/pubky/pkarr/blob/main/docs/integration.md#republishing-patterns)).
   `Client::publish(&SignedPacket)` returns `Result<StoredNodeCount, PublishError>`, where
@@ -587,6 +743,9 @@ Why DHT records expire and how often to republish:
 
 - **The pkarr client doesn't serialize concurrent publishes for the same key.** Run the whole
   resolve → build → publish sequence one at a time per key, e.g. behind a single-permit semaphore.
+  (Unreleased on `main`, #353 / #355: the client makes its own cache update atomic across one
+  client and its clones. That doesn't replace this rule, and independently built clients sharing a
+  cache still need their own coordination.)
 - **When you change records, resolve with `NetworkOnly` first** and pick a timestamp above the
   highest `seq` you observed (snippet below). `Timestamp::now()` increases strictly only within one
   process, not across processes or restarts.
@@ -594,8 +753,9 @@ Why DHT records expire and how often to republish:
 
 Updating a published packet, from the upstream
 [integration guide](https://github.com/pubky/pkarr/blob/main/docs/integration.md#updating-a-published-packet).
-Executed against a local testnet relay with pkarr 9.0.0 (both the `NotFound` path and the
-strictly-newer-timestamp path):
+Executed against a local testnet relay with pkarr 9.0.0 (the `NotFound` path, the existing-packet
+path, and an observed `seq` ahead of the local clock; the `InvalidSignedPacket` arm compiled but
+wasn't triggered):
 
 ```rust
 use pkarr::{
@@ -636,8 +796,8 @@ async fn republish_update(
 }
 ```
 
-Periodic republish loop. Executed against a local testnet relay with pkarr 9.0.0 (both the `Ok`
-and the `NotMostRecent` branch):
+Periodic republish loop. Executed against a local testnet relay with pkarr 9.0.0 (the `Ok` branch
+across one hourly interval, and the `NotMostRecent` branch):
 
 ```rust
 use pkarr::{errors::PublishError, Client, SignedPacket};
@@ -679,20 +839,21 @@ async fn republish_loop(
 - Code that used other `ntimestamp` methods via `pkarr::Timestamp` may not compile on 9.
 
 **Client cache TTLs:** `DEFAULT_MINIMUM_TTL = 300` s, `DEFAULT_MAXIMUM_TTL = 86400` s,
-`DEFAULT_CACHE_SIZE = 1000` (unchanged in 9.0.0). pkdns bypasses this cache (see
-[Config](#config-pkdns-dirpkdnstoml)).
+`DEFAULT_CACHE_SIZE = 1000` (unchanged in 9.0.0). pkdns bypasses this cache
+([Config](#config-pkdns-dirpkdnstoml)).
 
 ## mainline (the DHT node)
 
 [`mainline`](https://github.com/pubky/mainline) ([docs.rs](https://docs.rs/mainline)) **8.0.1**,
-used by both pkarr 8.1.0 and 9.0.0. 8.0.1 only raises a dependency (`lru >= 0.18.2`, for
-RUSTSEC-2026-0253); the API is unchanged.
+used by both pkarr 8.1.0 and 9.0.0 (unchanged since 2026-09-30). 8.0.1 only raises a dependency
+(`lru >= 0.18.2`, for RUSTSEC-2026-0253); the API is unchanged.
 
 - **BEPs:** BEP5 (DHT), BEP42 (security extension), BEP43 (read-only nodes) and BEP44 (arbitrary
   data), in client and server modes, plus vertical-Sybil defences
-  ([`docs/censorship-resistance.md`](https://github.com/pubky/mainline/blob/main/docs/censorship-resistance.md#vertical-sybil-attacks)).
-- **Unreleased:** the repo also holds a `mainline-next` workspace crate (a DHT refactor,
-  `publish = false`). Don't depend on it.
+  ([`docs/censorship-resistance.md`](https://github.com/pubky/mainline/blob/main/docs/censorship-resistance.md#vertical-sybil-attacks);
+  the README's `./docs/sybil-resistance.md` link is dead).
+- **Unreleased:** the repo also holds a `mainline-next` workspace crate (a DHT refactor, version
+  0.0.0, `publish = false`). Don't depend on it.
 
 README errors: `Dht::builder::server_mode()` should be `Dht::builder().server_mode()`, and
 `.public_ip()` takes an `Ipv4Addr`. `build()` returns `Result<Dht, std::io::Error>`. Corrected
@@ -714,12 +875,15 @@ let dht = Dht::builder()
 - **No built-in rate limiting.** Supply a request filter
   ([`examples/request_filter.rs`](https://github.com/pubky/mainline/blob/main/examples/request_filter.rs)).
   It runs after messages are parsed and doesn't affect incoming responses. pkarr exposes it as
-  `pkarr::dht::RequestFilter`, which pkarr-relay uses to enforce `dht_quota`.
+  `pkarr::dht::RequestFilter`, which pkarr-relay uses to enforce `dht_quota`. **Embedding
+  pkarr-relay 3.0.0 with rate limiting on overwrites your own `DhtConfig::request_filter`**; only
+  `main` (#365) chains them, running yours first so requests it denies consume no `dht_quota`.
 - **Port:** default UDP **6881**. If no port is configured and 6881 is taken, the node **silently
   binds a random port**. An explicitly configured port that fails to bind is an error. IPv4 only.
 - **Bootstrap nodes (`mainline::DEFAULT_BOOTSTRAP_NODES`):** `router.bittorrent.com:6881`,
   `dht.transmissionbt.com:6881`, `dht.libtorrent.org:25401`, `relay.pkarr.org:6881`.
 - **Breaking changes:** 8.0.0 rejects malformed mutable PUTs and validates mutable-item targets
   (with error and conversion API changes). 7.0.0 returns `PutOutcome` from mutable puts and
-  deprecates blocking ops in favour of `Dht::as_async()`. Details:
+  deprecates blocking ops in favour of `Dht::as_async()` (in 8.0.1, e.g. the blocking `Dht::info()`
+  is `#[deprecated]` and fails `clippy -D warnings`). Details:
   [CHANGELOG](https://github.com/pubky/mainline/blob/main/CHANGELOG.md).

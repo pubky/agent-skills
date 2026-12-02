@@ -9,18 +9,22 @@ Operations only. For the protocol model, see
 [homeserver-write vs Nexus-read](../../pubky/references/concepts.md#homeserver-write-vs-nexus-read) ·
 [`shipped-vs-planned.md`](../../pubky/references/shipped-vs-planned.md).
 
-> **Versions (checked 2026-11-12).**
+> **Versions (checked 2026-12-01).**
 > - **Latest release: v0.18.0** (2026-11-09). Also the crates.io max version and Docker Hub
->   `synonymsoft/homeserver:v0.18.0` (`latest` now points at it). Earlier: v0.17.1 (10-26), v0.16.2
->   (10-15), v0.16.1 (10-13), v0.16.0 (10-12), v0.15.0 (10-07), v0.14.0 (09-28), v0.13.0 (09-23).
+>   `synonymsoft/homeserver:v0.18.0` (`latest` points at the same digest). Earlier: v0.17.1 (10-26),
+>   v0.16.2 (10-15), v0.16.1 (10-13), v0.16.0 (10-12), v0.15.0 (10-07), v0.14.0 (09-28), v0.13.0
+>   (09-23).
 > - **There is no v0.17.0.** Its version bump shipped inside v0.17.1. Upstream `docs/INSTALL.md`
 >   still says `PUBKY_VERSION=0.17.0` (download 404s, `git checkout v0.17.0` fails), and the Domain
 >   and IP-only guides say "v0.17.0 or later": read both as **v0.17.1**.
-> - MSRV: `rust-version = 1.91` at v0.17.1 and v0.18.0.
-> - **`main` is unreleased**, 9 commits past v0.18.0 at `8612a64`: cargo-deny CI, http-relay
->   persistence off, dependency bumps, SDK WASM `request_timeout`, streaming upload size limit
->   (#808), SignupService (#777) and FileService refactors, deep-link parsing refactor, and **child
->   grants (#792, breaking)**. This file labels those **main only**.
+> - MSRV: `rust-version = 1.91` at v0.17.1, v0.18.0 and `main`.
+> - **`main` is unreleased**: 46 commits past v0.18.0 at `ebc4e28` (2026-12-01), workspace version
+>   still `0.18.0`. What this file labels **main only** exists in code but in no tag, crate or
+>   Docker image; the list is in [Upgrade notes](#upgrade-notes). Several of those changes are
+>   marked breaking, so the next release will likely be breaking. Its version number is not known.
+> - **The 100 MiB streaming upload cap (#808) never shipped.** It was reverted on `main` (#859)
+>   before any release. No version has an upload size cap
+>   ([Uploads and timeouts](#uploads-and-timeouts)).
 > - The Umbrel community app runs **v0.16.1** ([Umbrel vs standalone](#umbrel-vs-standalone)).
 > - `openapi-admin.yml` and `openapi-client.yml` still say `info.version: 0.9.0` (stale).
 >
@@ -30,7 +34,7 @@ Operations only. For the protocol model, see
 
 The binary is **`pubky-homeserver`**; in the Docker image and on Umbrel it is **`homeserver`**. The
 CLI has one flag, `--data-dir` / `-d` (default `~/.pubky`), which must come **before** the
-subcommand, and one optional subcommand:
+subcommand (`init --data-dir X` is a usage error), and one optional subcommand:
 
 - **`init`** (v0.10+): writes `config.toml` and the keypair, then **exits**. It does not start the
   server or touch Postgres.
@@ -47,10 +51,12 @@ cp pubky-homeserver-v${PUBKY_VERSION}-${PUBKY_PLATFORM}/pubky-homeserver /usr/lo
 pubky-homeserver --version
 ```
 
-<sub>Run on osx-arm64 (the `cp` step skipped): `--version` printed `pubky-homeserver 0.18.0`. All
-five v0.18.0 platform URLs return 200; the v0.17.0 URL returns 404. Each tarball holds a
+<sub>Download, extract and `cp` (into a temp dir) were run for linux-amd64 and osx-arm64; all five
+v0.18.0 platform URLs return 200 and the v0.17.0 URLs return 404. Each tarball holds a
 `pubky-homeserver-v<ver>-<platform>/` folder with both `pubky-homeserver` and `homeservercli`
-([`operator-cli.md`](operator-cli.md)).</sub>
+([`operator-cli.md`](operator-cli.md)). The downloaded release binary was **not executed**:
+`--version` was confirmed on a source build (`pubky-homeserver 0.18.0`), and the release binary
+contains the string `Pubky Homeserver version 0.18.0`.</sub>
 
 From source or Docker, then initialise the data dir:
 
@@ -68,16 +74,20 @@ pubky-homeserver --data-dir /path/to/pubky-data init
 docker run -it -v ~/.pubky:/root/.pubky pubky-homeserver homeserver init
 ```
 
-<sub>The cargo build and both native `init` forms were run against v0.18.0 (writes `config.toml` and
-`secret`). The image was not built; the `docker run` flags were parser-checked and the in-image
+<sub>The cargo build and both native `init` forms were run on a build of `main` at `ebc4e28`
+(workspace version still 0.18.0), not the v0.18.0 tag; `init` writes `config.toml` and `secret`
+(mode 600). The image was not built; the `docker` flags were only parser-checked, and the in-image
 binary name comes from the Dockerfile.</sub>
 
 **Prebuilt images:** `synonymsoft/homeserver` on Docker Hub, tagged `v<version>` (v0.18.0,
-v0.17.1, v0.16.2, v0.16.1, …), by commit SHA, and `latest`; pubky-docker and Umbrel use them. The
+v0.17.1, v0.16.2, v0.16.1, …), by commit SHA, and `latest`; Umbrel uses them. pubky-docker
+instead pulls `synonymsoft/homeserver-testnet` by default ([local stack](./local-stack.md)). The
 binary is `/usr/local/bin/homeserver` (`CMD ["homeserver"]`). v0.18.0 builds on a digest-pinned
 `rust:1.99.0-alpine3.23` with a digest-pinned `alpine:3.24` runtime (v0.17.1: `rust:1.91.1-alpine3.23`
-/ `alpine:3.23`). The image declares no `STOPSIGNAL`. **Pin a version tag, not `latest`:** `latest`
-moved to v0.18.0, which has breaking changes ([Upgrade notes](#upgrade-notes)).
+/ `alpine:3.23`; main only: `rust:1.99.1-alpine3.23` and a re-pinned `alpine:3.24` digest). The
+image declares no `STOPSIGNAL`. **Pin a version tag, not `latest`:** `latest` moved to v0.18.0,
+which has breaking changes, and the next release will likely be breaking too
+([Upgrade notes](#upgrade-notes)).
 
 **Data dir layout:** `config.toml`, `secret` (the server keypair, i.e. the server's identity), file
 storage under `data/files`, and the upload staging area `data/files-tmp`.
@@ -90,13 +100,18 @@ storage under `data/files`, and the upload staging area `data/files-tmp`.
 > **every setting commented out**, so only the embedded defaults apply, and those set
 > `database_url = "postgres://localhost:5432/pubky_homeserver"` (no user, so the client falls back to
 > the OS username). Unless you override it, startup **usually** fails with a Postgres connection,
-> auth or "database does not exist" error, not a missing-config error. It can work only with a local
+> auth or "database does not exist" error, not a missing-config error. It works only with a local
 > Postgres using trust/peer auth, a matching role and an existing `pubky_homeserver` DB. Upstream
 > INSTALL.md's "works out of the box for local use" is misleading for the Docker Postgres setup it
 > describes.
+>
+> **No environment variable overrides it.** The binary reads the database only from
+> `[general].database_url`. `TEST_PUBKY_CONNECTION_STRING` and `PUBKY_TESTNET_DATABASE_URL` are read
+> only in `testing`-feature and testnet code paths. An embedder whose config has no `database_url`
+> gets `No database_url configured. Set [general].database_url in config.toml.`
 
-**PostgreSQL is required.** The homeserver runs its own migrations but **does not create the
-database**. Create an empty one first:
+**PostgreSQL is required.** The homeserver runs its own migrations after it connects, but **does
+not create the database**. Create an empty one first:
 
 ```bash
 docker run --name pubky-postgres \
@@ -112,10 +127,11 @@ docker run --name pubky-postgres \
 sed -i 's|^# \[general\]|[general]|; s|^# database_url = .*|database_url = "postgres://postgres:postgres@localhost:5432/pubky_homeserver"|' ~/.pubky/config.toml
 ```
 
-<sub>The `sed` was run against a real v0.18.0 `init`-generated config (GNU sed and BSD `sed -i ''`);
-the result parses as TOML with `[general] database_url = "postgres://postgres:postgres@…"`. The
-`docker run` flags were parser-checked (container not started). The `/var/lib/postgresql` mount
-matches the `postgres:18` layout and upstream INSTALL.md.</sub>
+<sub>The `sed` script was run in its BSD form (`sed -i ''`) against an `init`-generated config
+(main build); the result parses as TOML with `[general] database_url = "postgres://postgres:postgres@…"`.
+The GNU line as written was not run (no GNU sed on the test host); on macOS it fails with
+`undefined label`. The `docker run` flags were only parser-checked (container not started). The
+`/var/lib/postgresql` mount matches the `postgres:18` layout and upstream INSTALL.md.</sub>
 
 Run the server:
 
@@ -130,13 +146,15 @@ pubky-homeserver
 cargo run -p pubky-homeserver -- --data-dir ~/.pubky
 ```
 
-<sub>`cargo run … -- --data-dir <dir>` was confirmed to forward the flag (run with `init`). The
-`docker run` flags were parser-checked.</sub>
+<sub>Both native forms were invoked and reached the start path (`Pubky Homeserver version 0.18.0`,
+then the Postgres connection, deliberately pointed at a closed port); a full start with listening
+sockets was not observed here. `cargo run … -- --data-dir <dir>` forwards the flag. The `docker
+run` flags were only parser-checked.</sub>
 
 > `--network=host` reaches host Postgres on **Linux Docker Engine** only. Docker Desktop and colima
 > on macOS behave differently.
 
-**Stop it with SIGINT, not SIGTERM.** `main.rs` (v0.18.0 included) waits only on
+**Stop it with SIGINT, not SIGTERM.** `main.rs` (v0.18.0 and `main`) waits only on
 `tokio::signal::ctrl_c()`. For systemd, set `KillSignal=SIGINT`:
 
 ```ini
@@ -163,9 +181,10 @@ WantedBy=multi-user.target
 > or set `stop_signal: SIGINT` in compose.
 
 **Startup:** the binary (not an embedding app) logs `Pubky Homeserver version <x.y.z>` (v0.13.0+).
-It then starts the user-keys republisher, StorageRepair (v0.17.1+, GCS only), the admin and metrics
-servers if enabled, the client server, and last the homeserver key republisher, which makes an
-**initial PKARR publish. If that first publish fails, startup aborts.**
+It connects to Postgres and runs migrations, then starts the user-keys republisher, StorageRepair
+(v0.17.1+, GCS only), the admin and metrics servers if enabled, the client server, and last the
+homeserver key republisher, which makes an **initial PKARR publish. If that first publish fails,
+startup aborts.** The order is the same on `main`.
 
 **Logging:** `[logging] level = "info"`, but the default
 `module_levels = ["pubky_homeserver=debug", "tower_http=debug"]` puts the homeserver's own logs and
@@ -210,11 +229,25 @@ skip. What changes operations:
   - **Cookie auth** (deprecated since v0.10.0) now gets only limited security maintenance and
     **will be removed in August 2027**. Move apps to grant auth:
     [`auth.md` § Deprecated: cookie auth](../../pubky/references/auth.md#deprecated-cookie-auth).
-- **main only:** migration `m20261103_add_grant_delegation` adds `Kind` and `ParentId` columns to
-  the grants table for child grants (#792, breaking). Semantics belong to the auth model:
-  [`auth.md`](../../pubky/references/auth.md#session-lifecycle) and upstream
-  [`docs/delegated-grants.md`](https://github.com/pubky/pubky-homeserver/blob/main/docs/delegated-grants.md).
-  v0.17.1 and v0.18.0 add no SQL migrations beyond those already on `main` at the previous sync.
+- **main only (unreleased; plan for these before the next release):**
+  - **Migration `m20261103_add_grant_delegation`** (#792, breaking), still the newest migration,
+    adds `kind` (`'direct'` default, `'parent'` or `'child'`) and `parent_id` (FK to `grants`,
+    `ON DELETE CASCADE`) to the `grants` table, and creates a new `grant_app_blocks` table plus two
+    indexes. Semantics belong to the auth model:
+    [`auth.md` § Unreleased: parent and child grants](../../pubky/references/auth.md#unreleased-parent-and-child-grants)
+    and upstream
+    [`docs/delegated-grants.md`](https://github.com/pubky/pubky-homeserver/blob/main/docs/delegated-grants.md).
+  - **Uploads can now answer 429 and 408.** A user gets at most 4 concurrent uploads per homeserver
+    process (configurable), and an upload whose body stalls for 60 s is dropped
+    ([Uploads and timeouts](#uploads-and-timeouts)). Check proxies that buffer uploads.
+  - **Client listeners close a connection that sends no request within 10 s** (#855).
+  - **Path rate limits match the normalized storage path** (#832). Rewrite patterns you wrote in
+    percent-encoded form ([Rate-limit matching](#rate-limit-matching)).
+  - **An invalid `dht_relay_nodes` URL is a startup error** instead of a panic (#821).
+  - **Private client event streams close when their bearer expires** (#876,
+    [Servers and sockets](#servers-and-sockets)).
+  - **Rust embedders:** the `DataDir`-based constructors are removed (#836), and `StorageToml`
+    struct literals need a new field (#861) ([Embedding as a library](#embedding-as-a-library)).
 
 > **GCS storage only: some files return 404 on v0.13.0–v0.16.1.** Those versions stored entries
 > whose path has a character outside ``A-Za-z0-9 - _ . * ! ' ( ) ~ /`` under a percent-encoded
@@ -225,7 +258,8 @@ skip. What changes operations:
 
 ### Embedding as a library
 
-`HomeserverApp`'s public API is unchanged from v0.16.2 through `main`.
+The released API (v0.16.2 through v0.18.0) is below. It **changes on `main`**; see the main-only
+notes after the snippet. Crate docs: [docs.rs/pubky-homeserver](https://docs.rs/pubky-homeserver).
 
 ```rust
 use pubky_homeserver::HomeserverApp;
@@ -249,7 +283,84 @@ async fn main() -> anyhow::Result<()> {
 }
 ```
 
-<sub>Source: [`pubky-homeserver/README.md`](https://github.com/pubky/pubky-homeserver/blob/main/pubky-homeserver/README.md) (not CI-verified upstream). Verified here with `pubky-homeserver = "=0.18.0"` from crates.io, `tokio` (full) and `anyhow` under `cargo clippy --all-targets -- -D warnings`. The leading `~/` is expanded by `PersistentDataDir`. Other entry points: `start_with_persistent_data_dir`, `start`, `start_with_mock_data_dir` (`testing` feature), `client_server()`, `admin_server()` and `metrics_server()` (both `Option`), `public_key()`. `lib.rs` also re-exports `ClientIdentityToml` (v0.17.1+, #643); main only: `MAX_UPLOAD_BYTES` (#808).</sub>
+<sub>Source: [`pubky-homeserver/README.md`](https://github.com/pubky/pubky-homeserver/blob/main/pubky-homeserver/README.md) (not CI-verified upstream). Compiled here with `pubky-homeserver = "=0.18.0"` from crates.io, `tokio` (full) and `anyhow`, clean under `cargo clippy --all-targets -- -D warnings`; not run, since it starts a persistent server. The leading `~/` is expanded by `PersistentDataDir`. Unchanged on `main`, where `start_with_persistent_data_dir_path` still exists. Other v0.18.0 entry points: `start_with_persistent_data_dir`, `start`, `start_with_mock_data_dir` (`testing` feature), `client_server()`, `admin_server()` and `metrics_server()` (both `Option`), `public_key()`. `lib.rs` also re-exports `ClientIdentityToml` (v0.17.1+, #643).</sub>
+
+**main only (#836, breaking).** The released 0.18.0 crate still has the old API; code written for
+`main` does not compile against it. The full diff is in
+[commit 667d8fe](https://github.com/pubky/pubky-homeserver/commit/667d8fe); it includes:
+
+- **Removed:** the `DataDir` trait, `MockDataDir`,
+  `HomeserverApp::start_with_persistent_data_dir(PersistentDataDir)`,
+  `HomeserverApp::start_with_mock_data_dir(MockDataDir)` (the same two on `ClientServer`),
+  `AdminServer::from_data_dir(PersistentDataDir)`, `AdminServer::from_mock_dir(MockDataDir)` and
+  `MetricsServerBuildError::DataDir`.
+- **Replaced:** `AppContextConversionError` → `AppContextBuildError`;
+  `AdminServerBuildError::DataDir(AppContextConversionError)` →
+  `AdminServerBuildError::AppContext(AppContextBuildError)`; `AppContext::read_from<D: DataDir>` →
+  `AppContext::from_persistent_dir`; `DatabaseMode::resolve_test` → `DatabaseMode::ephemeral`.
+- **Entry points that remain:** `HomeserverApp::start_with_persistent_data_dir_path(PathBuf)` and
+  `HomeserverApp::start(AppContext)`.
+- **Build an `AppContext` with** `AppContext::from_persistent_dir(PathBuf)`,
+  `AppContext::new(data_path, config, keypair, DatabaseMode)`, or, with the `testing` feature,
+  `AppContext::new_ephemeral(config, keypair, Option<ConnectionString>)`.
+- `MAX_UPLOAD_BYTES` (#808) was removed again with the upload cap (#859); don't import it.
+
+Test embedding on `main` replaces `MockDataDir`. **Point the DHT at one you run:**
+`ConfigToml::default_test_config()` bootstraps at `127.0.0.1:9`, where nothing listens, so without
+the override `start()` fails with `Key republisher error: DHT publish queried no nodes` (the failed
+initial PKARR publish aborts startup).
+
+```rust
+use std::str::FromStr;
+
+use pubky_common::crypto::Keypair;
+use pubky_homeserver::{AppContext, ConfigToml, DomainPort, HomeserverApp};
+
+let mut config = ConfigToml::default_test_config();
+// default_test_config() points the DHT at 127.0.0.1:9, where nothing listens, so the
+// homeserver's first PKARR publish fails and start() returns an error. Point it at a
+// DHT you run, e.g. a local pubky-testnet (bootstrap node on 127.0.0.1:6881).
+config.pkdns.dht_bootstrap_nodes = Some(vec![DomainPort::from_str("127.0.0.1:6881").unwrap()]);
+let context = AppContext::new_ephemeral(config, Keypair::random(), None).await.unwrap();
+let app = HomeserverApp::start(context).await.unwrap();
+```
+
+<sub>Adapted from the crate README on `main` (a `rust,ignore` block, not compiled by upstream CI),
+which omits the bootstrap override and panics when run standalone. Compiled here against `main` at
+`ebc4e28` and run against a local pubky-testnet DHT on `127.0.0.1:6881`: it started and `GET /`
+returned `Pubky Homeserver`. Using pubky-testnet's own helpers may be more idiomatic (not tested).
+It is a fragment for an async test body and needs dev-dependencies
+`pubky-homeserver = { version = "0.x", features = ["testing"] }` and `pubky-common = "0.x"`, plus a
+reachable Postgres.</sub>
+
+- **The throwaway database** is created on the Postgres server passed as the third argument, else
+  on `TEST_PUBKY_CONNECTION_STRING`, else on `localhost:5432`. `new_ephemeral` returns an error if
+  `config.general.database_url` is set to a non-default value. **The README says it is cleaned up
+  after use, but in these test runs the `pubky_test_<uuid>` database remained after the process
+  exited.** Drop leftovers yourself.
+- **`ConfigToml::default_test_config()`** (`testing` feature) sets open signup, ephemeral ports,
+  in-memory storage and no logging. On `main` (#822) it also sets
+  `dht_bootstrap_nodes = ["127.0.0.1:9"]` and `dht_relay_nodes = None`, which keeps tests off the
+  public DHT (and requires the override above). `HomeserverApp::pkarr_builder()` exists only under
+  test or `testing`.
+
+**main only (#861, breaking):** `StorageToml` gained the upload-limit field. Rust code that builds
+it as a struct literal must add `..ConfigToml::default().storage` to pick up the default limit:
+
+```rust
+use pubky_homeserver::{
+    storage_config::{StorageConfigToml, StorageToml},
+    ConfigToml,
+};
+
+let storage = StorageToml {
+    backend: StorageConfigToml::FileSystem,
+    default_quota_mb: Some(1024),
+    ..ConfigToml::default().storage
+};
+```
+
+<sub>Source: the rustdoc doctest on `StorageToml` in [`storage_config_toml.rs`](https://github.com/pubky/pubky-homeserver/blob/main/pubky-homeserver/src/data_directory/storage_config/storage_config_toml.rs) on `main`, compiled upstream by `cargo test --doc`. Compiled and run here against `main` at `ebc4e28`, asserting `default_quota_mb == Some(1024)` and the inherited `max_concurrent_uploads_per_user_per_replica: 4`. It also compiles against released 0.18.0 (only a `clippy::needless_update` warning), so it is forward-compatible.</sub>
 
 ## Servers and sockets
 
@@ -268,16 +379,79 @@ The client server hosts tenant storage, auth and event feeds; spec:
 - **`GET /info`** (unauthenticated, `Cache-Control: no-store`; not the admin `/info`) returns
   `features` for SDK feature discovery: `["path-addressed-storage", "grant-proof-logout",
   "webdav-locks"]`, plus `"websites"` when `[drive] websites` is on (v0.17.1+). main only (#792):
-  also `"grant-delegation"`.
+  also `"grant-delegation"`, which is not in v0.18.0.
 - **`GET /account`** (v0.18.0+, #749/#754) returns the caller's own account in the same shape as an
   admin `GET /users/{pubkey}` item. Grant sessions only (cookie → 401); needs read on the root
   scope (`/:r` or `/:rw`), else `403 Read access to all storage required`. Disabled users can still
   read it. `no-store`, `Vary: Authorization`, HEAD → 405. SDK usage:
   [`auth.md` § Session lifecycle](../../pubky/references/auth.md#session-lifecycle).
-- **Uploads:** tenant `PUT` bodies have a **100 MiB** limit, but **through v0.18.0 it is not
-  enforced on streamed bodies without `Content-Length`**. main only (#808): enforced on both PUT
-  routes including streamed bodies, returning **413** and cleaning up staged files. Quota exceeded
-  stays **507**.
+- **Client `GET /events-stream` with a `/priv` path, main only (#876):** the stream closes when the
+  grant bearer that opened it expires, even while idle, and not only on revocation.
+  - The **whole** stream closes, public paths included, with no error event.
+  - Refreshing the bearer does not extend an open stream. A long-lived private subscriber must
+    reconnect at least once per bearer lifetime and resume from its last cursor (lifetimes:
+    [`auth.md` § Session lifecycle](../../pubky/references/auth.md#session-lifecycle)).
+  - Public-only streams and cookie-session streams are unaffected.
+  - `/priv` is **alpha, not for production, and not encrypted from the operator**
+    ([`shipped-vs-planned.md`](../../pubky/references/shipped-vs-planned.md)).
+- **Directory listings, known bug through v0.18.0:** a shallow listing treats the folder path as a
+  regex, so `/pub/a.b/` can also list entries of a sibling such as `/pub/aXb/`. Fixed on `main`
+  only (#837).
+
+### Uploads and timeouts
+
+Both storage PUT routes are covered: `/storage/{user_z32}/{*path}` and the legacy `/{*path}`.
+
+> **There is no upload size cap, on v0.18.0 or on `main`.** Only the storage quota bounds an
+> upload:
+> - `Content-Length`, when present, is checked against the quota before the body is read.
+> - The quota is enforced again on the bytes actually received: **507**
+>   `Disk space quota exceeded`.
+> - **`[storage].default_quota_mb` absent means unlimited, so set a quota.**
+>
+> The tenant router does set `DefaultBodyLimit::max(100 * 1024 * 1024)`, but both PUT handlers
+> take a raw `axum::body::Body`, which that limit doesn't apply to (inferred from the axum-core
+> 0.5.6 source; not tested). The enforced 100 MiB cap with a 413 (#808) was reverted on `main`
+> (#859) before any release.
+
+**main only**, all unreleased:
+
+| Change | Response | Detail |
+| :-- | :-- | :-- |
+| Concurrent-upload limit (#861) | `429 Too many concurrent uploads`, `Retry-After: 1` | `[storage] max_concurrent_uploads_per_user_per_replica`, default `4`. Counted per user, per homeserver process ("replica"), in memory, across both PUT routes |
+| Upload body idle timeout (#865) | `408 Upload body idle timeout` | 60 s waiting for request-body data |
+| First-request timeout (#855) | connection closed | 10 s to send the first request on ICANN HTTP (6286) and Pubky TLS (6287) |
+
+```toml
+[storage]
+type = "file_system"
+max_concurrent_uploads_per_user_per_replica = 4
+```
+
+<sub>The embedded default on `main`, verbatim from `config.default.toml`. The key does not exist in
+v0.18.0.</sub>
+
+- **Concurrent-upload limit:**
+  - The value must be a positive integer; `0` fails to parse. Existing TOML files inherit the
+    default.
+  - A slot is held until the write finishes or its cleanup completes.
+  - PUT checks run in this order: authorize → write-path policy (`403 Write to this path is not
+    allowed`, so a forbidden path never uses a slot) → `Content-Length` quota pre-check → reserve
+    a slot (429) → WebDAV lock check. The 429 comes before any wait on a lock, and a failed lock
+    check (423) releases the slot.
+  - **A 429 on PUT has three possible causes:** this limit, a configured request-count limit, or
+    storage backend throttling. Each carries `Retry-After` in seconds.
+  - Admin WebDAV writes on `/dav` are not limited by this setting (inferred from the operator
+    wiring: only the user-facing storage operator gets the limit).
+- **Upload idle timeout:**
+  - Time spent in bandwidth throttling or writing to storage doesn't count, and empty frames
+    don't reset the timer.
+  - Staged data is discarded, so an interrupted overwrite keeps the previous file.
+  - **A reverse proxy that buffers or stalls an upload for more than 60 s between body chunks
+    gets 408.**
+- **First-request timeout:** measured after client identification and any TLS handshake, ending
+  when the request is dispatched, so streaming uploads are unaffected. The admin and metrics
+  listeners don't set it.
 
 ## Client identity and rate limits
 
@@ -352,6 +526,29 @@ Rules ([`docs/DEPLOY.md`](https://github.com/pubky/pubky-homeserver/blob/main/do
 > on `0.0.0.0:6287`, can probably set `X-Forwarded-For` and spoof the IP that limits and whitelists
 > see. Don't rely on IP whitelists there.
 
+### Rate-limit matching
+
+`[[drive.rate_limits]]` rules count requests, keyed by client IP or user and by path glob plus
+method. A rejected request gets **`429 Rate limit exceeded`** with `Retry-After` in whole seconds
+(minimum 1). This already holds at v0.18.0; `openapi-client.yml` on `main` documents it in a new
+"Rate Limits" section.
+
+**main only (#832):** a `path` glob matches a storage request by its **decoded, normalized,
+owner-relative storage path**. Non-storage endpoints still match the raw request path as sent.
+
+- `/%70ub/file`, `/pub//file`, `/pub/./file` and `/storage/<user>/pub/file` all match the pattern
+  `/pub/file`.
+- Paths are decoded **once**: `%2570` stays a literal `%70`.
+- **Write patterns in decoded form:** `"/pub/a b"` matches a request for `/pub/a%20b`.
+- A legacy path that fails to decode or normalize keeps raw-path matching and is then rejected
+  with 400.
+
+> **Security, through v0.18.0 (inferred from the #832 fix and its tests; upstream published no
+> advisory):** the legacy `/{*path}` storage route matches rate-limit globs against the **raw URI
+> path**. An encoded or non-normalized spelling such as `/%70ub/file` or `/pub//file` does not
+> match a `/pub/*` rule, so it can bypass a path rate limit. Fixed on `main` only. Until a release
+> carries the fix, don't treat a path-scoped rate limit as the only protection on a storage path.
+
 ## config.toml
 
 Your `config.toml` is **deep-merged over the embedded `config.default.toml`**, table by table and
@@ -378,8 +575,9 @@ quota = "60r/m"
 key = "ip"
 ```
 
-<sub>Verbatim from the embedded `config.default.toml` (v0.18.0+). Before v0.18.0 only the
-`/signup_tokens/*` limit exists (it slows token brute-forcing); the `/account` route is v0.18.0+.</sub>
+<sub>Verbatim from the embedded `config.default.toml` (v0.18.0+; unchanged on `main`). Before
+v0.18.0 only the `/signup_tokens/*` limit exists (it slows token brute-forcing); the `/account`
+route is v0.18.0+.</sub>
 
 > **Gotcha: v0.18.0 enforces validation at load (#769).** These used to load and now **fail
 > startup**:
@@ -390,19 +588,21 @@ key = "ip"
 > **Sample ≠ defaults.** The sample shows `[metrics] enabled = true`, bandwidth quotas and a
 > `POST /session` 20r/m per-IP limit that whitelists `127.0.0.1`. `init` writes all of it commented
 > out, so **metrics are OFF**, there is **no bandwidth throttling**, and only the embedded rate
-> limits apply.
+> limits apply. The same holds on `main`, including the new sample line
+> `max_concurrent_uploads_per_user_per_replica = 4`.
 
 > **Unknown keys are silently ignored.** Only the client-identity tables use
 > `deny_unknown_fields`; a typo elsewhere (e.g. in `[drive]`) leaves the default in effect.
 
-Embedded defaults:
+Embedded defaults. `main` differs from v0.18.0 by exactly one line, the `[storage]` upload limit:
 
 - `[general]`: `signup_mode = "token_required"` (or `"open"`),
   `database_url = "postgres://localhost:5432/pubky_homeserver"`. `user_storage_quota_mb = 0` is
   deprecated (`0` means unlimited) and ignored when `[storage].default_quota_mb` is set.
 - `[drive]`: `pubky_listen_socket = "127.0.0.1:6287"`, `icann_listen_socket = "127.0.0.1:6286"`,
   the rate limits above, and (v0.17.1+) `websites = true`, `icann_client_identity` and
-  `pubky_client_identity` (both `{ mode = "direct" }`). Rate-limit rules count requests only.
+  `pubky_client_identity` (both `{ mode = "direct" }`). Rate-limit rules count requests only
+  ([Rate-limit matching](#rate-limit-matching)).
 - `[default_quotas]`: **empty**, so there is **no bandwidth throttling by default**. Keys:
   `rate_read`, `rate_write`, their `*_burst`, `unauthenticated_ip_rate_read`. The sample's
   10mb/s / 5mb/s / 1mb/s values are commented-out examples.
@@ -410,7 +610,8 @@ Embedded defaults:
   `credential`; the **bucket must already exist**; Cargo default feature `storage-gcs`).
   `"in_memory"` **parses only in builds with the `storage-memory` or `testing` feature**, although
   upstream INSTALL.md lists it without that caveat. For `default_quota_mb`, **absent means
-  unlimited and `0` means zero storage**.
+  unlimited and `0` means zero storage**. main only (#861):
+  `max_concurrent_uploads_per_user_per_replica = 4` ([Uploads and timeouts](#uploads-and-timeouts)).
 - `[admin]`: `enabled = true`, `127.0.0.1:6288`, `admin_password = "admin"` (**change it**).
 - `[metrics]`: `enabled = false`, `127.0.0.1:6289`.
 - `[pkdns]`: `public_ip = "127.0.0.1"`, `icann_domain = "localhost"`,
@@ -419,6 +620,11 @@ Embedded defaults:
   - `dht_request_timeout_ms` (UDP, per DHT request) and `relay_request_timeout_ms` (relay HTTP)
     are separate since v0.15.0 (#661). Both are optional; omitted means Pkarr's default, and `0` is
     rejected. The sample's 2000 and 5000 are **not** the effective defaults.
+  - **A `dht_relay_nodes` entry that parses as a URL but isn't a valid relay URL** (e.g.
+    `ftp://relay.example.com`) **panics at startup through v0.18.0.** main only (#821): startup
+    fails cleanly with ``Invalid relay URL in config key `pkdns.dht_relay_nodes`: …``.
+  - Setting `dht_bootstrap_nodes` does **not** switch the relays off
+    ([relay gotcha](#pkarr-republishing)).
 - `[logging]`: `level = "info"` and `module_levels = ["pubky_homeserver=debug", "tower_http=debug"]`
   (so the homeserver itself logs at DEBUG).
 
@@ -539,10 +745,11 @@ ingress:
   - service: http_status:404
 ```
 
-<sub>Every `cloudflared` command, including the global `--config` before `service install`, was
-accepted by the real cloudflared 2026.10.7 CLI parser (not run against Cloudflare). `service
-install` copies the config to `/etc/cloudflared/config.yml` and already enables the unit; the
-`systemctl` lines (Linux only, not run) are harmless.</sub>
+<sub>Not run (no `cloudflared` or `systemctl` on the test host). The commands match upstream
+`cloudflare-tunnel.md` verbatim and were checked against cloudflared's CLI source (latest release
+2026.11.2): `login`, `tunnel create`, `tunnel route dns`, the global `--config` and `service
+install` all exist. `service install` copies the config to `/etc/cloudflared/config.yml` and
+already enables and starts the unit, so the `systemctl` lines are redundant but harmless.</sub>
 
 Tunnel client IPs: in the default `direct` mode **every visitor shares the tunnel's IP limits**. On
 **v0.18.0+**, use `http_header` mode with Cloudflare's header, and trust only the connector's TCP
@@ -573,11 +780,13 @@ cargo run --example resolve <homeserver-public-key>
 cargo run --features=reqwest-builder --example http-get https://<homeserver-public-key>
 ```
 
-<sub>Run against a local testnet: `/info` returned `public_key` and `version`; `resolve` (with
-`relays http://localhost:15411` appended, since the default public DHT can't see a testnet)
-returned the A record and SVCB priority 1 (port 6287) and 10 (`icann_domain`). `http-get` was built
-(it requires `--features=reqwest-builder`) but not run, because it uses the public resolver; the
-`Pubky Homeserver` root body was confirmed over HTTP.</sub>
+<sub>All three were run. `/info` against a local testnet (v0.18.0) returned `public_key` and
+`version`. `resolve` on the testnet key (with `relays http://localhost:15411` appended, since the
+public DHT can't see a testnet) returned the A record and SVCB priority 1 (port 6287) and 10
+(`icann_domain`). The literal `resolve` and `http-get` forms were run read-only against the public
+pubky.app homeserver key: SVCB records plus an A record, and `Pubky Homeserver`. `http-get` needs
+`--features=reqwest-builder`. Replace `<homeserver-public-key>`; pasted as-is, bash treats `<`/`>`
+as redirections.</sub>
 
 ### Reverse-proxy caching
 
@@ -603,7 +812,7 @@ Client-side resolution:
 [`concepts.md` § PKARR resolution](../../pubky/references/concepts.md#pkarr-resolution). DHT and
 relay operations: [`dns-and-relays.md`](dns-and-relays.md#republishing). Full algorithm:
 [`docs/REPUBLISHING.md`](https://github.com/pubky/pubky-homeserver/blob/main/docs/REPUBLISHING.md)
-(unchanged through v0.18.0).
+(unchanged through `main` at `ebc4e28`).
 
 - **HomeserverKeyRepublisher** builds its own packet from config and publishes it at startup (a
   failure aborts the start), then **every hour**. After startup a failed hourly publish is only
@@ -617,20 +826,25 @@ relay operations: [`dns-and-relays.md`](dns-and-relays.md#republishing). Full al
     discouraged" warning.
   - It republishes **only users whose `_pubky` HTTPS/SVCB target is this homeserver**. Others are
     `Skipped`, and their data is kept.
-  - It does not publish straight from cache, and retries only operational errors, with jittered
-    exponential backoff. Outcomes: `Published`, `Skipped`, `Missing`, `InvalidSignedPacket`,
-    `Failed`.
+  - The cache is used only for comparison and fallback, never published from directly. Only
+    operational errors are retried, with jittered exponential backoff. Outcomes: `Published`,
+    `Skipped`, `Missing`, `InvalidSignedPacket`, `Failed`.
 
-> **Relay gotcha.** The defaults always set `dht_relay_nodes` to the mainnet relays
-> (`pkarr.pubky.app`, `pkarr.pubky.org`). If you point the DHT at a testnet, also set
-> `dht_relay_nodes` to matching relays; your array replaces the default one.
+> **Relay gotcha.** Setting `dht_bootstrap_nodes` makes the homeserver call `no_relays()` on its
+> PKARR client builder, so testnet bootstraps don't mix with mainnet relays. But `dht_relay_nodes`
+> is then applied on top, and the embedded defaults always set it to the mainnet relays
+> (`pkarr.pubky.app`, `pkarr.pubky.org`). **A custom-bootstrap deployment must also override
+> `dht_relay_nodes`** with matching relays; your array replaces the default one.
+
+<sub>`main` moved the workspace to pkarr 9, pkarr-relay 3 and http-relay 0.8 (#854); the wiring
+above is the same.</sub>
 
 ## Admin API (:6288)
 
 Spec:
 [`openapi-admin.yml`](https://github.com/pubky/pubky-homeserver/blob/main/pubky-homeserver/openapi-admin.yml)
-(its `info.version` is stale). Link to it rather than hardcoding response shapes. CLI wrappers:
-[`operator-cli.md`](operator-cli.md).
+(its `info.version` is stale; the file and the admin routes are unchanged on `main`). Link to it
+rather than hardcoding response shapes. CLI wrappers: [`operator-cli.md`](operator-cli.md).
 
 **Auth:** send **`X-Admin-Password`**. Missing → `401 Missing admin password`; wrong →
 `401 Invalid admin password`. **`/dav{*path}` differs:** **HTTP Basic auth, username `admin`**,
@@ -644,7 +858,7 @@ with the admin password. `GET /` is public. CORS is `very_permissive`.
 | `POST /users/{pubkey}/disable` · `/enable` | Block or unblock writes (see below) |
 | `GET` · `PATCH /users/{pubkey}/quota` | Read or override a user's quota (`{effective, overrides}`) |
 | `GET /info` | Stats and identity |
-| `GET /events-stream` | SSE stream of **all** users' events, including `/priv` (alpha) |
+| `GET /events-stream` | SSE stream of **all** users' events, including `/priv` (**alpha, not for production, not encrypted from the operator**) |
 | `DELETE /webdav/{pubkey}/{path}` | Delete a file; the path **must be under `/pub/`** |
 | `/dav/{pubkey}/...` | WebDAV, any root (**Basic** auth) |
 
@@ -660,13 +874,28 @@ with the admin password. `GET /` is public. CORS is `very_permissive`.
 > uptime probe) probably mints and discards a token. On any version, **never point health checks at
 > token or SSE routes**.
 
+> **Don't `MOVE` or `COPY` through admin WebDAV: it corrupts the file.** On the `/dav` share, copy
+> and rename skip write finalization
+> ([pubky-homeserver#656](https://github.com/pubky/pubky-homeserver/issues/656), open as of
+> 2026-12-01), which leaves the result unreadable. This covers "rename" and "move" in any WebDAV
+> client. Re-upload under the new name and delete the old file instead. Files renamed earlier stay
+> broken until they are re-uploaded.
+
+> **Timestamps come in two formats.** Parsers must accept a missing fraction.
+> - Admin `created_at` / `used_at`: ISO 8601 **without a UTC offset**, with 0, 3, 6 or 9 fractional
+>   digits (the shortest exact form; none when the fraction is zero): `2026-10-22T10:11:12`,
+>   `2026-10-22T10:11:12.120`, `2026-10-22T10:11:12.120394`. Don't parse these as RFC 3339.
+> - Client `GET /signup_tokens/{token}` `created_at`: RFC 3339 with an explicit `+00:00`.
+>
+> `main` ported from chrono to `time` (#841) and keeps both formats byte for byte.
+
 ### Users
 
 `GET /users` and `GET /users/{pubkey}` (v0.17.1+, #735/#745):
 
 - **Item fields:** `pubky` (raw z-base-32; **not `pubkey`**), `created_at`, `disabled`,
-  `used_bytes`, `quota {effective, overrides}`. `created_at` is ISO 8601 **without a UTC offset**
-  (e.g. `2026-10-22T10:11:12.123456`); don't parse it as RFC 3339.
+  `used_bytes`, `quota {effective, overrides}`. `created_at` has **no UTC offset** and a variable
+  fraction (timestamp formats above).
 - **`GET /users` query:** `state=all|enabled|disabled` (default `all`),
   `sort_by=created_at|used_bytes` (default `created_at`; ties by signup order), `reverse` (default
   `false`), `limit`, `cursor`. Response `{items, next_cursor}`; `next_cursor` is `null` on the last
@@ -685,8 +914,8 @@ curl -s "http://127.0.0.1:6288/users?state=disabled&limit=100" \
 ```
 
 <sub>Run against a local testnet (v0.18.0): returned `{"items":[],"next_cursor":null}`, and a freshly
-disabled user appeared in the list; a wrong password returns 401. Follow `next_cursor` until it is
-`null`.</sub>
+disabled user appeared in the list; `?limit=2` returned a non-null `next_cursor`. Follow
+`next_cursor` until it is `null`.</sub>
 
 ### Signup tokens and quotas
 
@@ -700,8 +929,8 @@ curl -X GET "http://127.0.0.1:6288/generate_signup_token" \
   -H "X-Admin-Password: admin"   # use your real admin password
 ```
 
-<sub>Run against a local testnet: HTTP 200 with a plain-text body such as `VCNG-C62J-CGC0`, which
-then appears in the unused-token list; a wrong password returns 401.</sub>
+<sub>Run against a local testnet (v0.18.0): HTTP 200 with a plain-text body such as
+`KKP0-4FA9-FC0G`, which then appears in the unused-token list.</sub>
 
 - Format `XXXX-XXXX-XXXX`. This and the `UserQuota` / `UserQuotaPatch` semantics have not changed
   since v0.12.0. In a `POST /generate_signup_token` body, each field is absent or `null` (Default),
@@ -720,7 +949,7 @@ curl -s "http://127.0.0.1:6288/signup_tokens?state=unused&limit=50" \
   -H "X-Admin-Password: $ADMIN_PASSWORD"
 ```
 
-<sub>Run against a local testnet: HTTP 200 with `{items: [{token, created_at, used_at: null, used_by:
+<sub>Run against a local testnet (v0.18.0): HTTP 200 with `{items: [{token, created_at, used_at: null, used_by:
 null, quota: {}}, …]}`; the token minted above was listed.</sub>
 
 ### Enable and disable users
@@ -730,24 +959,30 @@ curl -X POST "http://127.0.0.1:6288/users/<user-z32>/disable" \
   -H "X-Admin-Password: $ADMIN_PASSWORD"
 ```
 
-<sub>Run end to end on a local testnet against a throwaway user (signed up with
+<sub>Run end to end on a local testnet (v0.18.0) against a throwaway user (signed up with
 `@synonymdev/pubky` 0.12.0): 200 `Ok`, then `GET /users/{pubkey}` showed `"disabled": true`; the
-user was re-enabled with `POST …/enable` (200). Unknown user → 404, bad key → 400, no password →
-401, GET → 405.</sub>
+user was re-enabled with `POST …/enable` (200). `pubky<z32>` key → 400, unknown user → 404, no
+password → 401. Replace `<user-z32>` with `publicKey.z32()`.</sub>
 
 > **Disabling blocks writes; it doesn't lock the account.** PUT and WebDAV `LOCK` are rejected
 > with `403 User is disabled`. Sign-in, reads (including `GET /account`), `DELETE` and `UNLOCK`
 > still work, so the user can clean up. Website serving returns 403 for a disabled owner. To remove
 > a user's files as the operator, use `DELETE /webdav/...` for `/pub/` paths, or WebDAV `DELETE` on
-> `/dav/...` for other paths. List disabled users with `GET /users?state=disabled`.
+> `/dav/...` for other paths. List disabled users with `GET /users?state=disabled` (v0.17.1+).
+> There is no `GET /users/disabled` route: homeserver
+> [PR #327](https://github.com/pubky/pubky-homeserver/pull/327) was closed without merging.
 
 ### Admin event stream
 
-`GET /events-stream` (SSE). It includes `/priv` events (alpha, not encrypted from the operator).
-`user=<z32>` is repeatable, capped at 50 users. `cursor` is a single global cursor, not the
-per-user form; **on v0.18.0+ it must be a numeric event ID** (omit or `0` to start; Base32 → 400).
-Event paths after `pubky://<user>` are the stored name, not percent-encoded. For the client-server
-stream that Nexus consumes, see [`nexus-operations.md`](nexus-operations.md).
+`GET /events-stream` (SSE). It includes `/priv` events: `/priv` is **alpha, not for production,
+and not encrypted from the operator**
+([`shipped-vs-planned.md`](../../pubky/references/shipped-vs-planned.md)). `user=<z32>` is
+repeatable, capped at 50 users. `cursor` is a single global cursor, not the per-user form; **on
+v0.18.0+ it must be a numeric event ID** (omit or `0` to start; Base32 → 400). Event paths after
+`pubky://<user>` are the stored name, not percent-encoded. The main-only bearer-expiry rule for
+private client streams (#876, [Servers and sockets](#servers-and-sockets)) doesn't apply to the
+admin stream. For the client-server stream that Nexus consumes, see
+[`nexus-operations.md`](nexus-operations.md).
 
 ## Metrics (:6289)
 
@@ -763,11 +998,13 @@ text), with **no authentication**: keep it on a private network. Instruments:
 - `signup_count`
 - `storage_request_count`
 
-Counters reset on restart.
+Counters reset on restart. The listener and the instrument list are unchanged on `main`.
 
 > **Query the exposed names.** Prometheus exposes `storage_request_count` as
-> **`storage_request_count_total`**, with labels `addressing_mode`, `pubky_host_header`,
-> `pubky_host_query` and `auth_method` (at most 36 combinations).
+> **`storage_request_count_total`**, with labels `addressing_mode` (`path` | `legacy`),
+> `pubky_host_header` (`absent` | `matching` | `other`), `pubky_host_query` (`true` | `false`) and
+> `auth_method` (`none` | `cookie` | `grant`): at most 36 combinations. main only (#818): a signup
+> is counted once, after it commits, and exposed as `signup_count_total`.
 
 **Storage-addressing migration.** The clock has been declared since v0.15.0 (#650). The first
 stable path-addressing SDK release was v0.12.0 (2026-09-14), so the **earliest legacy-removal
@@ -804,40 +1041,92 @@ sum by (auth_method) (increase(storage_request_count_total[30d]))
 
 ## homeserver-dashboard
 
-[homeserver-dashboard](https://github.com/pubky/homeserver-dashboard) is a Next.js admin UI that
-needs Node.js 24+. Latest tag and Docker Hub image: **`synonymsoft/homeserver-dashboard:v0.1.33`**
-(2026-10-27, also `latest`). 0.1.33 is a security update: Node.js 24.22.1 and embedded
-cloudflared 2026.10.3 (cloudflared before 2026.10.2 trusts eight weak-key eMudhra/emSign
-intermediates). **Upgrade from 0.1.32 or earlier.** One route, `/dashboard`. Tabs:
+[homeserver-dashboard](https://github.com/pubky/homeserver-dashboard) is a Next.js admin UI over the
+admin API. Latest release: **v0.1.34** (2026-11-30), Docker Hub
+`synonymsoft/homeserver-dashboard:v0.1.34` (also `latest`).
 
-- **Overview**: admin `/info`.
-- **Users**: disable and enable users.
-- **Invites**: `GET /generate_signup_token`, with a QR code.
-- **Files**: WebDAV through `/dav/*` (Basic auth).
-- **Logs**: reads the file named by `HOMESERVER_LOG_PATH`. The homeserver writes plain text to
-  stdout, so tee stdout to that file (as Umbrel does); non-JSON lines are shown raw.
-- **API explorer**: admin, client and metrics APIs.
+> **0.1.34 is a security update. Upgrade from 0.1.33 or earlier.** It moves Next.js 16.2.6 →
+> 16.4.5, which fixes an unauthenticated remote code execution in the React Server Components
+> runtime bundled before 16.4.1 (GHSA-xqc2-xf4c-x3h3, critical), an image-optimizer RCE
+> (GHSA-2464-fhr4-w9xw), a Server Actions denial of service and an HttpOnly cookie exposure. The
+> image still runs `node:24.22.1-alpine` and embeds cloudflared 2026.10.3. Details:
+> [CHANGELOG](https://github.com/pubky/homeserver-dashboard/blob/main/CHANGELOG.md).
 
-Settings dialog:
+### Run the dashboard
 
-- **Config** edits the real `config.toml` with redaction and atomic writes; read-only if the file
-  isn't writable.
-- **Cloudflare** sets up a tunnel.
+| How | Needs | Listens on |
+| :-- | :-- | :-- |
+| Release archive (0.1.34+) | a `linux-amd64` host. No Node.js, npm, Docker or Umbrel: the archive carries its own Node.js | `127.0.0.1:8080`; change with `DASHBOARD_HOST` / `DASHBOARD_PORT` |
+| Docker image | Docker, plus `ADMIN_BASE_URL` and `ADMIN_TOKEN` passed explicitly | `0.0.0.0:8080`; change with `HOSTNAME` / `PORT` |
+
+**Release archive.** `linux-amd64` is the only platform, and v0.1.34 is the first and only release
+with an archive (earlier tags have none).
+
+```bash
+DASHBOARD_VERSION=0.1.34
+curl -LO https://github.com/pubky/homeserver-dashboard/releases/download/v${DASHBOARD_VERSION}/homeserver-dashboard-v${DASHBOARD_VERSION}-linux-amd64.tar.gz
+tar -xzf homeserver-dashboard-v${DASHBOARD_VERSION}-linux-amd64.tar.gz
+cd homeserver-dashboard-v${DASHBOARD_VERSION}-linux-amd64
+```
+
+<sub>From the dashboard [README](https://github.com/pubky/homeserver-dashboard/blob/main/README.md)
+at v0.1.34, with its `<version>` placeholder (a bash syntax error if pasted) filled in. Run as
+written: download, extract and `cd` succeed; the folder holds the `homeserver-dashboard` launcher,
+`bin/node`, `server.js` and `node_modules`.</sub>
+
+Point it at the homeserver's config, set the dashboard's own login password, then open
+`http://localhost:8080`:
+
+```bash
+HOMESERVER_CONFIG_PATH="$HOME/.pubky/config.toml" \
+DASHBOARD_PASSWORD='a-password-for-the-dashboard' \
+./homeserver-dashboard
+```
+
+<sub>Verbatim from the dashboard README at v0.1.34. Not run (the bundled Node is linux-amd64 and the
+test host is macOS). Checked statically: the launcher is valid POSIX sh that maps
+`DASHBOARD_HOST`/`DASHBOARD_PORT` (default `127.0.0.1:8080`) to `HOSTNAME`/`PORT` and execs the
+bundled `bin/node server.js`, and the server reads both variables shown.</sub>
+
+- **A password typed into a command lands in shell history.** For anything long-lived, load it from
+  a file only root or the owner can read.
+- **The launcher is a program, not a service.** Supervise it yourself (systemd, a container, a
+  process manager).
+- **Run it as its own OS user, in the homeserver's group.** It needs to read `config.toml` and
+  should **not** be able to read the homeserver key (`secret`).
+- The launcher reads `DASHBOARD_HOST` / `DASHBOARD_PORT`, not `HOSTNAME` / `PORT`, because shells
+  set those two on their own.
+
+**Admin address and password come from `config.toml` (0.1.34+).** `ADMIN_BASE_URL` and
+`ADMIN_TOKEN` are no longer strictly required:
+
+- When either is unset, the dashboard reads it from the file at `HOMESERVER_CONFIG_PATH` (default
+  `/app/homeserver-data/config.toml`): the address from `[admin] listen_socket` (fallback
+  `127.0.0.1:6288`) and the password from `[admin] admin_password`.
+- **If the file has no `admin_password`, the dashboard falls back to the well-known default
+  `admin`** and logs a warning. Set a real password ([config.toml](#configtoml)).
+- A variable that is set always wins.
+- A changed password is picked up from the file without restarting the dashboard. **The homeserver
+  reads its config only at start:** restart the homeserver after changing either setting, and
+  expect admin calls to fail until you do.
+
+**Docker.** Inside a container the homeserver's `config.toml` isn't readable unless you mount it,
+and `127.0.0.1` is the container itself, so pass the admin address and password explicitly:
 
 ```bash
 docker build -t homeserver-dashboard .
 docker run -d \
   -p 8080:8080 \
   -e PORT=8080 \
-  -e DASHBOARD_PASSWORD=choose-a-login-password \
   -e ADMIN_BASE_URL=http://homeserver:6288 \
   -e ADMIN_TOKEN=your-admin-password \
+  -e DASHBOARD_PASSWORD=a-password-for-the-dashboard \
   homeserver-dashboard
 ```
 
-<sub>Env names, port and Dockerfile checked against the dashboard source (`d0163e9`) and README;
-`docker run` flags parser-checked, image not built. To skip the build, run
-`synonymsoft/homeserver-dashboard:v0.1.33` instead.</sub>
+<sub>Verbatim from the dashboard README at v0.1.34. To skip the build, run
+`synonymsoft/homeserver-dashboard:v0.1.34` instead. Not run: flags were only parser-checked and the
+variable names cross-checked against the dashboard source.</sub>
 
 > **`http://homeserver:6288` resolves only on a Docker network with a container named
 > `homeserver`.** With the [Run the server](#install-and-run) snippet (`--network=host`, name
@@ -845,27 +1134,81 @@ docker run -d \
 > `ADMIN_BASE_URL=http://127.0.0.1:6288` (and the client/metrics URLs likewise); drop `-p`, which
 > host networking ignores.
 
-- **Required, server-only:** `ADMIN_BASE_URL`, and `ADMIN_TOKEN` (the admin password).
-- **Optional:**
-  - `CLIENT_BASE_URL` (default `http://homeserver:6286`) and `METRICS_BASE_URL` (default
-    `http://homeserver:6289`).
-  - `HOMESERVER_CONFIG_PATH` and `HOMESERVER_LOG_PATH`.
-  - `PLATFORM=umbrel`. Leave it unset for standalone, which hides the Cloudflare setup UI (its API
-    returns `404 not_supported`) but keeps the read-only reachability and PKARR checks.
-  - `ADMIN_PASSWORD_MANAGED`, which locks `admin_password` edits.
-  - `DASHBOARD_PASSWORD`.
-  - `PORT` and `HOSTNAME` (default `8080` and `0.0.0.0`).
+> **Outside Umbrel, don't mount the homeserver's data directory at `/app/homeserver-data`.** The
+> image's entrypoint changes that directory's group and mode for the Umbrel app's containers.
 
-> **Without `DASHBOARD_PASSWORD` (0.1.30+), the dashboard has no login.** It proxies admin calls
-> with `ADMIN_TOKEN`, so anyone who can reach its port has full admin. For standalone, set
-> `DASHBOARD_PASSWORD` or put your own auth in front. Never expose it publicly without auth.
+**From source, or on another platform** (Node.js 24+): `npm ci && npm run bundle`, then
+`node server.js` inside `.next/standalone` (details in `scripts/bundle.mjs`). Dev loop:
+`npm install`, copy `.env.example` to `.env.local` with `ADMIN_BASE_URL=http://localhost:6288` and
+`ADMIN_TOKEN`, then `npm run dev` on `http://localhost:8080`.
 
-> **The disabled-users list never shows.** The dashboard probes admin `GET /users/disabled`, which
-> is homeserver [PR #327](https://github.com/pubky/pubky-homeserver/pull/327) (still open). On
-> v0.17.1+ that path routes to `GET /users/{pubkey}` with `pubkey = "disabled"` and fails
-> (inferred: 400), so the list stays hidden. The released equivalent,
-> `GET /users?state=disabled` ([Users](#users)), isn't used by the dashboard. Disabling and
-> enabling by pubkey works on every version.
+### Reach the dashboard safely
+
+> **Without `DASHBOARD_PASSWORD` the dashboard has no login.** Whoever can reach the port is an
+> admin and can reveal the homeserver's admin password. With it set, every page and API route
+> except `/api/health` needs the session.
+> - **The login has no rate limiting or lockout.** A public deployment needs a second gate in the
+>   proxy: HTTP basic auth, an IP allowlist or an identity-aware proxy.
+> - Over plain HTTP, the password and the session cookie cross the network in clear text.
+
+| Reach it by | Listen address | Also set |
+| :-- | :-- | :-- |
+| Loopback + SSH tunnel: `ssh -L 8080:127.0.0.1:8080 <host>` | default | `DASHBOARD_PASSWORD`, because other local users and processes can reach loopback |
+| Private network (LAN, WireGuard, Tailscale) | `DASHBOARD_HOST=<private address>` | `DASHBOARD_PASSWORD`; put TLS in front on a shared LAN |
+| Public, behind a TLS-terminating reverse proxy (Caddy, nginx, Cloudflare Tunnel) | default | `DASHBOARD_PASSWORD` **and** a second gate in the proxy |
+| Dashboard on a different machine from the homeserver | — | **Not recommended.** The admin API is plain HTTP with the password in a header, and Settings and Logs read the homeserver's files, so they stop working |
+
+<sub>From the README's "Ways to reach it" table at v0.1.34.</sub>
+
+### Dashboard environment
+
+All variables are server-only and read per request. The full table is in the
+[README](https://github.com/pubky/homeserver-dashboard/blob/main/README.md); the ones that change
+behaviour:
+
+- **`ADMIN_BASE_URL`, `ADMIN_TOKEN`:** optional from 0.1.34 (`config.toml` fallback above).
+- **`CLIENT_BASE_URL`** (default `http://homeserver:6286`) and **`METRICS_BASE_URL`** (default
+  `http://homeserver:6289`): the defaults resolve only on a Docker network with a container named
+  `homeserver`. Set both for any other layout.
+- **`HOMESERVER_CONFIG_PATH`** (default `/app/homeserver-data/config.toml`): the file Settings
+  edits and the admin fallback reads.
+- **`HOMESERVER_LOG_PATH`:** unset means the Logs tab is unavailable and `/api/logs` answers 503.
+- **`DASHBOARD_PASSWORD`:** unset means **no login**.
+- **`PLATFORM`:** `umbrel`, or unset for standalone.
+  - `umbrel` shows the Cloudflare setup tab and flows, and umbrelOS backup/restart copy.
+  - Standalone hides the Cloudflare setup UI and `/cloudflare-guide`, and the Cloudflare setup API
+    routes return `404 not_supported`. The read-only status views stay: public address,
+    reachability, and the pkarr "Pubky network" check.
+- **`ADMIN_PASSWORD_MANAGED`:** `true` on Umbrel; locks `admin_password` edits.
+- `CLOUDFLARE_CONFIG_DIR`, `CLOUDFLARED_BIN`, `CLOUDFLARED_RUNTIME_DIR`, `PREVIEW_INSTANT_ORIGIN`
+  and `CF_API_BASE` are Cloudflare and Umbrel plumbing.
+
+### Dashboard tabs
+
+One route, `/dashboard`. What each tab calls, so you know which homeserver version it needs:
+
+| Tab | Admin API it uses | Notes |
+| :-- | :-- | :-- |
+| Overview | `GET /info` | |
+| Users | `GET`/`PATCH /users/{pubkey}/quota`, `POST /users/{pubkey}/disable` and `/enable`; on v0.17.1+ also `GET /users` and `GET /users/{pubkey}` | Look up an account by pubky; edit storage, rate, burst and writable-path limits; disable or enable. On v0.17.1+ it also lists all accounts, filtered by state and sorted by signup or storage, ten at a time. **On older homeservers (Umbrel's 0.16.1) only the editor shows and status reads "Not known".** |
+| Invites | `GET` or `POST /generate_signup_token`, `GET /signup_tokens` | `POST` sets per-invite limits. A new code is shown once, with a QR code. Lists issued codes, reading at most 5000. Per-code limits are reported only on v0.17.1+ |
+| Files | WebDAV on `/dav/*` (Basic auth) | List, read, write, delete, create directories, plus "Delete from path". **No Rename** (0.1.34+) |
+| Logs | — | Needs `HOMESERVER_LOG_PATH`; tee the homeserver's stdout to that file (as Umbrel does). Plain-text tracing lines are parsed into time, level, target and message after ANSI stripping, so level filtering works; only lines matching no known format (JSON, tracing, `LEVEL:` prefix) are shown raw |
+| API explorer | admin, client and metrics | |
+
+Settings dialog: **Config** edits the real `config.toml` (redaction, optimistic concurrency, atomic
+writes; read-only if the file isn't writable). **Cloudflare** is Umbrel only.
+
+- **Rename is gone from Files (0.1.34)** because WebDAV `MOVE` corrupts the file
+  ([Admin API](#admin-api-6288)). The dashboard's `/api/webdav` proxy now answers `MOVE` and `COPY`
+  with `400 Unsupported WebDAV method` and no longer forwards a `Destination` header.
+- **"Delete from path"** accepts only an entry path of the form `<pubky>/pub/...`. It refuses `?`,
+  `#`, a backslash, and `.` or `..` segments, encoded or not; give a name containing those
+  characters percent-encoded.
+- **Dashboard 0.1.33 and earlier hide the whole Users tab, on every homeserver.** The tab depended
+  on `GET /users/disabled`, a route no homeserver release has. 0.1.34 uses the real routes above.
+  It also fixes a false error after disable/enable: the homeserver answers plain-text `Ok`, which
+  the dashboard used to parse as JSON.
 
 > **Proxy client-identity modes break the API explorer's same-host client calls** (v0.17.1+
 > `proxy_protocol`; v0.18.0+ `http_header` unless the header is sent). See
@@ -875,28 +1218,39 @@ docker run -d \
 
 | | Standalone | Umbrel (community store) |
 | :-- | :-- | :-- |
-| Homeserver version | any release (v0.18.0 latest) or `main` | **v0.16.1**, app `0.16.1-2` (`<homeserver>-<packaging revision>`) |
-| You manage | `config.toml`, Postgres, reverse proxy or tunnel, admin password, metrics, backups (`secret`, data, DB) | one-click install. The bundle has dashboard v0.1.33, `postgres:17-alpine`, config-wrapper `v0.0.6` that renders `config.toml` from env on every start, and optional cloudflared (2026.10.3) tunnel and Preview services |
+| Homeserver version | any release (v0.18.0 latest) or `main` | **v0.16.1** (digest-pinned), app `0.16.1-3` (`<homeserver-version>-<packaging-revision>`) |
+| You manage | `config.toml`, Postgres, reverse proxy or tunnel, admin password, metrics, backups (`secret`, data, DB) | one-click install. The bundle has dashboard v0.1.34, `postgres:17-alpine`, config-wrapper `v0.0.6` that renders `config.toml` from env on every start, and optional cloudflared (2026.10.3) tunnel and Preview services |
+| Dashboard | optional; you run and gate it ([homeserver-dashboard](#homeserver-dashboard)) | bundled, `PLATFORM=umbrel`, behind `app_proxy` |
 | Admin password | `[admin].admin_password` | Umbrel's `APP_PASSWORD`, also used for Postgres and the dashboard login (`DASHBOARD_PASSWORD`). `ADMIN_PASSWORD_MANAGED=true` |
 | Public exposure | [Deploy publicly](#deploy-publicly) | Cloudflare Tunnel or Preview, from the dashboard |
 | Backups | yours | umbrelOS backups (`homeserver.log` excluded) |
 
-To install, add `https://github.com/pubky/umbrel-app-store` under Community App Stores. The
-dashboard is served through `app_proxy` on port 8812. The host publishes 6286, 6287 and **6288**;
-the admin port is published deliberately so `pubky-cli` can reach it from the LAN. 6289 (metrics)
-is not published but is reachable on the container network. Logs are teed to
-`/data/homeserver.log`, capped at about 10 MB. Other apps get
-`APP_PUBKY_HOMESERVER_{ADMIN,CLIENT,METRICS}_URL` =
-`http://pubky-homeserver_homeserver_1:{6288,6286,6289}`.
+To install, add `https://github.com/pubky/umbrel-app-store` under Community App Stores. Wiring:
 
-Umbrel runs v0.16.1, so the **v0.16.2-and-earlier** behaviour in this file applies to it: forwarding
-headers for client IP, HEAD on token routes, no `/users` or `/account`, no websites.
+- The dashboard `web` service sits behind `app_proxy` on port 8812, with
+  `ADMIN_BASE_URL=http://homeserver:6288` and
+  `HOMESERVER_LOG_PATH=/app/homeserver-data/homeserver.log`.
+- The host publishes 6286, 6287 and **6288**. The admin port is published deliberately, so
+  `pubky-cli` can reach it from the LAN. 6289 (metrics) is not published but is reachable on the
+  container network.
+- stdout and stderr are teed to `/data/homeserver.log`. At boot, a log over about 10 MB is trimmed
+  to its last 2 MB or so.
+- Other apps get `APP_PUBKY_HOMESERVER_{ADMIN,CLIENT,METRICS}_URL` =
+  `http://pubky-homeserver_homeserver_1:{6288,6286,6289}`.
 
-> **App 0.16.1-2 is a security update** (dashboard v0.1.33, cloudflared 2026.10.3 for tunnel and
-> Preview), safe to install on top of 0.16.1-1. Install it.
+Umbrel runs v0.16.1, so the **v0.16.2-and-earlier** behaviour in this file applies to it:
+forwarding headers for client IP, HEAD served by the GET handlers on token routes, no `/users` or
+`/account`, no websites. In the dashboard that means the Users tab shows the editor only (no
+account list) and per-code invite limits are not reported.
+
+> **App 0.16.1-3 (2026-11-30) is a security update. Install it.** It is safe on top of 0.16.1-2:
+> users, files and settings carry over. It ships dashboard v0.1.34 (Next.js 16.4.5), removes Rename
+> from the Files tab, lists every invite code with optional per-invite limits, and brings back the
+> Users tab. **Re-upload any file you renamed through the Files tab earlier:** it was left
+> unreadable.
 
 > **Moving to the official Umbrel App Store.** The official app (getumbrel/umbrel-apps
-> [PR #6223](https://github.com/getumbrel/umbrel-apps/pull/6223), still open as of 2026-10-27)
+> [PR #6223](https://github.com/getumbrel/umbrel-apps/pull/6223), still open as of 2026-12-01)
 > stores data differently and **cannot read the community install's users, files or homeserver
 > key**. Don't install it on top. To switch, uninstall the community app first, which means a fresh
 > homeserver identity and fresh data. Updates still ship from the community store until then.
@@ -908,25 +1262,35 @@ headers for client IP, HEAD on token routes, no `/users` or `/account`, no websi
 ## Security guardrails
 
 - **Change `admin_password`** (default `"admin"`). The admin API is plain HTTP with permissive
-  CORS: keep it on loopback or a private network. Metrics have no auth at all. Never run the
-  dashboard without `DASHBOARD_PASSWORD` or your own auth in front, and run dashboard v0.1.33+.
+  CORS: keep it on loopback or a private network. Metrics have no auth at all.
+- **Dashboard:** run v0.1.34+ (earlier versions bundle a Next.js with an unauthenticated RCE). Never
+  run it without `DASHBOARD_PASSWORD`, and put a second gate in front of any public deployment,
+  because the login has no rate limiting ([Reach the dashboard safely](#reach-the-dashboard-safely)).
+  If it reads `config.toml` and finds no `admin_password`, it uses the default `admin`.
 - **Back up** `~/.pubky/secret`, the server's identity. **If you lose it, you can't recover it.**
-  Also back up user data (`data/files`, not `files-tmp`) and the PostgreSQL database.
+  Also back up user data (`~/.pubky/data/files`, not `data/files-tmp`) and the PostgreSQL database.
+  If data lives on its own volume, mount `~/.pubky/data`, not `data/files`.
 - **IP-based limits:** spoofable on v0.16.2 and earlier when clients reach a listener directly; on
   v0.17.1+ in direct mode behind a local proxy, all clients share the proxy's IP and a `127.0.0.1`
   whitelist exempts everyone. Any trusted proxy can claim any client IP
   ([Client identity](#client-identity-and-rate-limits)).
+- **Path rate limits, through v0.18.0:** encoded or non-normalized spellings on the legacy storage
+  route can bypass a path rule (inferred; fixed on `main` only,
+  [Rate-limit matching](#rate-limit-matching)).
 - **Redefining `[[drive.rate_limits]]` drops the defaults**, including the token brute-force limit
   ([config.toml](#configtoml)).
-- **Upload size:** through v0.18.0 the 100 MiB body limit is not enforced on streamed uploads
-  without `Content-Length`; rely on storage quotas ([Servers and sockets](#servers-and-sockets)).
+- **Upload size:** no version caps upload size. Set `[storage].default_quota_mb`; absent means
+  unlimited ([Uploads and timeouts](#uploads-and-timeouts)).
+- **Don't rename, move or copy through admin WebDAV.** `MOVE` and `COPY` corrupt the file
+  ([Admin API](#admin-api-6288)).
 - **The admin sees everything.** Through WebDAV the admin can read and write all tenant data,
   **including `/priv/`**, and the admin `/events-stream` includes `/priv` events. `/priv` is
   **alpha, not for production, and access-controlled but not encrypted from the operator**
   ([`shipped-vs-planned.md`](../../pubky/references/shipped-vs-planned.md)). On v0.18.0+, browsers
   may keep private file bodies on disk after sign-out.
-- **pubky-docker is for local development only.** It runs a testnet config with `latest` images.
-  Never copy its config into production. See [`local-stack.md`](local-stack.md).
+- **pubky-docker is for local development and experimentation only**, not production hosting. Its
+  Compose file defaults every Pubky image tag to `latest`, with a testnet `.env-sample`. Never copy
+  its config into production. See [`local-stack.md`](local-stack.md).
 - The `/pub` path layout is not stabilized, and the admin and client APIs are pre-1.0.
 
 ## Upstream sources of truth
@@ -939,9 +1303,13 @@ headers for client IP, HEAD on token routes, no `/users` or `/account`, no websi
   [`config.default.toml`](https://github.com/pubky/pubky-homeserver/blob/main/pubky-homeserver/src/data_directory/config.default.toml)
 - APIs: [`openapi-admin.yml`](https://github.com/pubky/pubky-homeserver/blob/main/pubky-homeserver/openapi-admin.yml),
   [`openapi-client.yml`](https://github.com/pubky/pubky-homeserver/blob/main/pubky-homeserver/openapi-client.yml)
+- Library: [crate README](https://github.com/pubky/pubky-homeserver/blob/main/pubky-homeserver/README.md),
+  [docs.rs/pubky-homeserver](https://docs.rs/pubky-homeserver) (released API only)
 - Releases: [pubky-homeserver releases](https://github.com/pubky/pubky-homeserver/releases)
   ([v0.18.0](https://github.com/pubky/pubky-homeserver/releases/tag/v0.18.0),
-  [v0.17.1](https://github.com/pubky/pubky-homeserver/releases/tag/v0.17.1))
+  [v0.17.1](https://github.com/pubky/pubky-homeserver/releases/tag/v0.17.1)); unreleased work:
+  [v0.18.0...main](https://github.com/pubky/pubky-homeserver/compare/v0.18.0...main)
 - Dashboard: [homeserver-dashboard](https://github.com/pubky/homeserver-dashboard)
-  ([CHANGELOG](https://github.com/pubky/homeserver-dashboard/blob/main/CHANGELOG.md))
+  ([README](https://github.com/pubky/homeserver-dashboard/blob/main/README.md),
+  [CHANGELOG](https://github.com/pubky/homeserver-dashboard/blob/main/CHANGELOG.md))
 - Umbrel: [umbrel-app-store](https://github.com/pubky/umbrel-app-store)

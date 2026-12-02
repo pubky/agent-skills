@@ -9,9 +9,9 @@ This file does not repeat routes, request/response schemas, quota semantics or e
 
 > **Pre-1.0 and unstable.** The admin API keeps changing: v0.18.0 shipped breaking changes to event cursors and path encoding. v0.16.2, v0.17.1 and v0.18.0 were released within 25 days, so **use the `homeservercli` from the same release as your homeserver**.
 >
-> **Snapshot:** `homeservercli` 0.18.0, which depends on `pubky` 0.18.0 by path. The latest release is v0.18.0 (2026-11-09). `main` @ `8612a64` is **unreleased** and 9 commits ahead of v0.18.0. From v0.16.2 to `8612a64`, the only change under `homeservercli/` is `Cargo.toml` (version and `pubky` bumps). The CLI source and README are byte-identical.
+> **Snapshot:** `homeservercli` 0.18.0, which depends on `pubky` 0.18.0 by path. The latest release is still v0.18.0 (2026-11-09). `main` @ `ebc4e28` (2026-12-01) is **unreleased** and 46 commits ahead of v0.18.0, but none of those commits touch `homeservercli/`. From v0.16.2 to `ebc4e28`, the only change under `homeservercli/` is `Cargo.toml` (version and `pubky` bumps). The CLI source, README and `config.sample.toml` are byte-identical to the 0.18.0 release.
 >
-> **Verification:** the `homeservercli` source install, `info` via env vars, `signup-tokens generate`, every `users quota-set` example (including the `allowed_write_paths` 403 check) and the `pubky-cli --locked` install were run on 2026-11-12 against a local 0.18.0 testnet. Neither CLI has CI-verified snippets in `pubky-knowledge-base-v2` or `pubky-homeserver/examples`. `pubky-homeserver/docs` never mentions `homeservercli`; its [post-setup guide](https://github.com/pubky/pubky-homeserver/blob/main/docs/deploy/post-setup.md) calls `/info` with `curl`.
+> **Verification:** the `homeservercli` source install, `info` via env vars, `signup-tokens generate`, every `users quota-set` example (including the `allowed_write_paths` 403 check) and the `pubky-cli --locked` install were re-run on 2026-12-01 against a local testnet built from `main` @ `ebc4e28` (reports version 0.18.0; `homeservercli/` identical to the v0.18.0 tag). Upstream CI runs the CLI's unit tests (parsers, JSON serialization), but neither CLI has CI-verified snippets in `pubky-knowledge-base-v2` or `pubky-homeserver/examples`. `pubky-homeserver/docs` never mentions `homeservercli`; its [post-setup guide](https://github.com/pubky/pubky-homeserver/blob/main/docs/deploy/post-setup.md) calls `/info` with `curl`.
 
 ## Which CLI
 
@@ -35,16 +35,19 @@ Notes for direct admin calls:
 
 ### Install
 
-- **Prebuilt (preferred):** every `pubky-homeserver` [GitHub release](https://github.com/pubky/pubky-homeserver/releases) tarball contains **both** `pubky-homeserver` and `homeservercli`. The targets are linux-amd64, linux-arm64, osx-amd64, osx-arm64 and windows-amd64, for example `pubky-homeserver-v0.18.0-osx-arm64.tar.gz`. There is no v0.17.0 release; v0.17.1 replaced it the same day.
+- **Prebuilt (preferred):** every `pubky-homeserver` [GitHub release](https://github.com/pubky/pubky-homeserver/releases) tarball contains **both** `pubky-homeserver` and `homeservercli`. Targets: linux-amd64, linux-arm64, osx-amd64, osx-arm64, windows-amd64 (for example `pubky-homeserver-v0.18.0-osx-arm64.tar.gz`). There is no v0.17.0 release; v0.17.1 replaced it the same day.
 - **Not on crates.io.** `cargo install homeservercli` fails.
-- **From source:** the workspace needs Rust **1.91+** for v0.17.1, v0.18.0 and `main` (1.89 for v0.16.2). The repo root is a virtual workspace. The upstream README's `cargo install --path .` works only from inside `homeservercli/`; from the repo root, use `--path homeservercli`.
+- **Not in the Docker image.** The image contains only the server binary (`/usr/local/bin/homeserver`). If you run the container, get the CLI from a release tarball or a source build, or `curl` the admin API.
+- **From source:** the workspace needs Rust **1.91+** for v0.17.1, v0.18.0 and `main` (1.89 for v0.16.2). The repo root is a virtual workspace, and `homeservercli` is a member but **not** a default member:
+  - A plain `cargo build` at the root does not build the CLI. Use `-p homeservercli`.
+  - The upstream README's `cargo install --path .` works only from inside `homeservercli/`. From the repo root, use `--path homeservercli`.
 
 ```bash
 # From the root of a pubky-homeserver clone, checked out at the tag matching your homeserver
 cargo install --path homeservercli --locked
 ```
 
-<sub>Executed against a local testnet (2026-11-12): built `homeservercli 0.18.0` from the workspace root, and `--locked` left `Cargo.lock` untouched.</sub>
+<sub>Executed (2026-12-01) from the workspace root of a `main` @ `ebc4e28` clone: built and installed `homeservercli 0.18.0`, and `--locked` left `Cargo.lock` untouched. The crates.io API returns 404 for `homeservercli`.</sub>
 
 ### Connection and auth
 
@@ -60,7 +63,7 @@ The CLI reads the homeserver's own `config.toml` format, so `--data-dir` can poi
 
 **The endpoint format depends on where it comes from:**
 
-- The flag and the env var are parsed as a `url::Url` and **must include a scheme**, for example `http://127.0.0.1:6288`. A bare `127.0.0.1:6288` fails with `relative URL without a base`. `localhost:6288` does parse, but with `localhost` as the scheme, so it is also wrong.
+- The flag and the env var are parsed as a `url::Url` and **must include a scheme**, for example `http://127.0.0.1:6288`. A bare `127.0.0.1:6288` fails with `relative URL without a base`. `localhost:6288` parses, but with `localhost` as the scheme, and then fails.
 - Only `config.toml` `listen_socket` accepts a bare `host:port`. If the value has no `://`, the CLI prepends `http://`.
 - A full URL such as `https://homeserver.example.com` is used as given, for example when the admin API sits behind TLS.
 
@@ -72,7 +75,7 @@ export PUBKY_HOMESERVER_DATA_DIR="/path/to/config/dir"            # optional
 homeservercli info
 ```
 
-<sub>Executed against a local 0.18.0 testnet (2026-11-12): printed all 9 `info` fields with `"version": "0.18.0"`. With a wrong password it printed `Error: missing or invalid admin password` and exited 1.</sub>
+<sub>Executed against a local testnet (2026-12-01, reports 0.18.0): printed all 9 `info` fields with `"version": "0.18.0"`; the non-existent placeholder data dir was accepted. A wrong password printed `Error: missing or invalid admin password` (exit 1); an endpoint without a scheme failed with `relative URL without a base` (exit 2).</sub>
 
 Gotchas:
 
@@ -84,11 +87,11 @@ Gotchas:
 - **Missing-value errors.** The password is resolved first, so its error appears first:
   - `Missing admin password. Provide it via '--admin-password', the PUBKY_HOMESERVER_ADMIN_PASSWORD environment variable, or in the config file.`
   - `Missing admin endpoint. Provide it via '--admin-endpoint' or in the config file.` The message doesn't mention the env var, but `PUBKY_HOMESERVER_ADMIN_ENDPOINT` works. An unparsable `listen_socket` produces the same error.
-- **Flag placement:** `-d`/`--data-dir` is not global (the upstream README's "Global options" table is wrong). Put it **before** the subcommand: `homeservercli --data-dir X info`.
-- **Don't pass `--admin-password` on the command line.** It ends up in shell history and the process list. Use the env var or the config file instead. (`Debug` output redacts it as `AdminPassword(***)`.)
+- **Flag placement:** `-d`/`--data-dir` is not global (the upstream README's "Global options" table is wrong). Put it **before** the subcommand: `homeservercli --data-dir X info`. After the subcommand, clap fails with `unexpected argument '--data-dir' found`.
+- **Don't pass `--admin-password` on the command line.** It ends up in shell history and the process list. Use the env var or the config file. (Only the HTTP client's `Auth` type redacts it in `Debug` output, as `AdminPassword(***)`.)
 - **HTTP behavior:** blocking `reqwest`, 30 s timeout, **redirects not followed**, `User-Agent: homeservercli/<version>`. If the base URL has no trailing slash, the CLI adds one (it warns only with `-v`). Paths are joined relative to the base, so a prefix is kept: `http://host/admin` becomes `/admin/info`.
 - **Errors hide the server's response body:**
-  - Every command maps `401` to `missing or invalid admin password`.
+  - Every command maps `401` to `missing or invalid admin password`. The server distinguishes `Missing admin password` from `Invalid admin password`; the CLI does not.
   - `users` commands also map `404` to `user not found`, `400` to `invalid pubkey format` and `422` to `invalid quota format`.
   - `signup-tokens` maps `422` to `invalid quota format`.
   - Any other non-2xx status prints `<url> returned <status> <body>`.
@@ -105,7 +108,9 @@ Gotchas:
 | `homeservercli users quota-get <PUBKY>` | `GET /users/<z32>/quota` |
 | `homeservercli users quota-set <PUBKY> <QUOTA FLAGS>` | `PATCH /users/<z32>/quota` (JSON) |
 
-The quota flags are `--storage-quota-mb`, `--rate-read`, `--rate-write`, `--rate-read-burst`, `--rate-write-burst` and `--allowed-write-paths` (repeatable). Run `homeservercli <cmd> --help` for the full list.
+That is the whole tree: every command is authenticated, and there are no list, events or WebDAV commands.
+
+Quota flags: `--storage-quota-mb`, `--rate-read`, `--rate-write`, `--rate-read-burst`, `--rate-write-burst`, `--allowed-write-paths` (repeatable). Run `homeservercli <cmd> --help` for the full list.
 
 ### `<PUBKY>` argument
 
@@ -119,7 +124,7 @@ Parses `/info` into a fixed struct and pretty-prints 9 fields: `num_users`, `num
 
 ### `signup-tokens generate`
 
-- Sends a `POST` with a JSON body. Omitted flags are left out of the body, so running it with no flags sends `{}`. A missing field means Default, which the server resolves when it enforces the quota: storage from `[storage].default_quota_mb`, and rates and bursts from `[default_quotas]` (see [`homeserver.md` → Signup tokens and quotas](homeserver.md#signup-tokens-and-quotas)).
+- Sends a `POST` with a JSON body. Omitted flags are left out of the body, so running it with no flags sends `{}`. A missing field means Default, which the server resolves when it enforces the quota: storage from `[storage].default_quota_mb`, rates and bursts from `[default_quotas]` (see [`homeserver.md` → Signup tokens and quotas](homeserver.md#signup-tokens-and-quotas)).
 - **Doesn't accept `default`.** Pass `unlimited` or a value.
 - Prints the token (`XXXX-XXXX-XXXX`) as plain text on stdout.
 - The server validates the quota. A 422 shows only as `invalid quota format`.
@@ -136,17 +141,17 @@ homeservercli signup-tokens generate \
   --rate-write 1mb/s
 ```
 
-<sub>Executed against a local 0.18.0 testnet (2026-11-12): each command printed a token. Raw `GET /signup_tokens` showed the stored quotas `{"storage_quota_mb": "unlimited"}` and `{"storage_quota_mb": 500, "rate_read": "10mb/s", "rate_write": "1mb/s"}`.</sub>
+<sub>Executed against a local testnet (2026-12-01, reports 0.18.0): each command printed a token. Raw `GET /signup_tokens` showed the stored quotas `{"storage_quota_mb": "unlimited"}` and `{"storage_quota_mb": 500, "rate_read": "10mb/s", "rate_write": "1mb/s"}`.</sub>
 
 ### `users enable | disable`
 
-Sends a `POST` with no body and prints the response text (`Ok`). An unknown user gives `user not found`; a malformed key is rejected at parse time. Writes by a disabled user get `403 User is disabled`.
+Sends a `POST` with no body and prints the response text (`Ok`). An unknown user gives `user not found`; a malformed key is rejected at parse time. Writes (`PUT`, WebDAV `LOCK`) by a disabled user get `403 User is disabled`; sign-in, reads, `DELETE` and `UNLOCK` still work (see [`homeserver.md` → Enable and disable users](homeserver.md#enable-and-disable-users)).
 
 ### `users quota-get`
 
 Prints `{"effective": {...}}` as pretty JSON. **It drops `overrides`**, so you can't tell a per-user override from a system default. To see both, call `GET /users/{pubkey}/quota` directly.
 
-How to read `effective` (per `openapi-admin.yml` since v0.18.0, #749):
+Reading `effective` (per `openapi-admin.yml` since v0.18.0, #749):
 
 - `storage_quota_mb`, `rate_read` and `rate_write` are always present. A Default with no system default resolves to unlimited.
 - The burst fields and `allowed_write_paths` appear only when set. **The CLI prints the absent ones as `null`.**
@@ -155,7 +160,7 @@ How to read `effective` (per `openapi-admin.yml` since v0.18.0, #749):
 
 ### `users quota-set`
 
-- Requires at least one quota flag; otherwise clap prints a usage error.
+- Requires at least one quota flag; otherwise clap prints a usage error (`the following required arguments were not provided`).
 - On success it prints an empty line, because the server returns 200 with no body.
 
 Each scalar flag becomes a field in the PATCH body:
@@ -188,21 +193,21 @@ homeservercli users quota-set <PUBKY> \
 
 After the last command, writes to any other path get `403 Write to this path is not allowed`.
 
-<sub>Executed against a local 0.18.0 testnet (2026-11-12) on a freshly signed-up user. After each line, `overrides` was checked through the raw admin API: `default` removed the field, while `unlimited` and plain values were stored as given. Writes to `/pub/profile.json` and `/pub/tokens/a.json` succeeded, and a write to `/pub/other.txt` got 403.</sub>
+<sub>Executed against a local testnet (2026-12-01, reports 0.18.0) on a freshly signed-up user, with `<PUBKY>` replaced by its raw z32 key. After each line, `overrides` was checked through the raw admin API: `default` removed the field, while `unlimited` and plain values were stored as given. Writes to `/pub/profile.json` and `/pub/tokens/a.json` succeeded, and a write to `/pub/other.txt` got 403.</sub>
 
 ### Value formats
 
 - **Rate:** `<number><kb|mb|gb>/<s|m|h|d>` or `unlimited`, where the number is a `u32` greater than 0. Input is trimmed and lowercased (`100MB/S` becomes `100mb/s`). The CLI validates rates **before any HTTP call**. These all fail: `500b/s`, `100mb/w`, `100mbs`, `mb/s`, `100/s`, `""`, `0mb/s`, `0kb/d`. Error: `invalid rate '<input>': expected <number><kb|mb|gb>/<s|m|h|d> (e.g. 100mb/s) or 'unlimited'`.
-- **Storage quota:** a `u64` (including `0`) or `unlimited`, case-insensitive. Only `quota-set` also accepts `default`.
-- **Different from `[[drive.rate_limits]]`.** That homeserver `config.toml` setting limits request *counts* (`quota = "10r/m"`, `r/s|m` only), per IP or per user (`key = "ip" | "user"`); it explicitly doesn't support bandwidth. This CLI sets per-user bandwidth. When a user's quota is Default, the server-wide fallback is `rate_read`/`rate_write` in `[default_quotas]`. See [`homeserver.md` → config.toml](homeserver.md#configtoml).
+- **Storage quota:** a `u64` (including `0`) or `unlimited`, case-insensitive. Floats and the empty string fail with `expected a number or 'unlimited', got '<s>'`; a negative such as `--storage-quota-mb -1` is rejected by clap first (`unexpected argument '-1' found`). Only `quota-set` also accepts `default`.
+- **Different from `[[drive.rate_limits]]`.** That homeserver `config.toml` setting limits request *counts* (`quota = "10r/m"`, `r/s|m` only), per IP or per user (`key = "ip" | "user"`); it doesn't support bandwidth. This CLI sets per-user bandwidth. When a user's quota is Default, the server-wide fallback is `rate_read`/`rate_write` in `[default_quotas]`. See [`homeserver.md` → config.toml](homeserver.md#configtoml).
 
 ### Burst flags
 
-[`openapi-admin.yml`](https://github.com/pubky/pubky-homeserver/blob/main/pubky-homeserver/openapi-admin.yml) defines the burst rules. With the CLI:
+A burst is a whole number **in its rate's unit**: `50` means 50 MB when the rate is in `mb`. Per the `generate` help text, an omitted burst defaults to the rate value. [`openapi-admin.yml`](https://github.com/pubky/pubky-homeserver/blob/main/pubky-homeserver/openapi-admin.yml) defines the burst rules. With the CLI:
 
 - **`generate`: always pass the rate together with its burst**, for example `--rate-read 5mb/s --rate-read-burst 5`. A burst without its rate gets a server 422 (`<label> requires the corresponding rate to be set to a value`), which the CLI shows only as `invalid quota format`.
 - **`quota-set`:** the server checks that each burst has a rate on the *merged* quota. A burst flag on its own succeeds if the user already has an explicit rate override; otherwise it fails the same way.
-- **Use a burst of 1 or more.** `0` passes CLI parsing (`u32`), but the server rejects it, as it does any value above `i32::MAX`. Both show only as `invalid quota format`.
+- **Use a burst of 1 or more.** `0` passes CLI parsing (`u32`), but the server rejects it, as it does any value above `i32::MAX` (2147483647). Both show only as `invalid quota format`.
 
 ### `allowed_write_paths` gap
 
@@ -212,7 +217,7 @@ Server rules (per `openapi-admin.yml`): `null` means unrestricted and `[]` means
 
 ## pubky-cli (legacy, archived)
 
-On 2026-10-28, upstream marked [`pubky-cli`](https://github.com/pubky/pubky-cli) deprecated ("Development has moved to homeservercli") and archived the repo. crates.io has only `0.1.0-rc.1`, which is not yanked. **Don't start new work on it.**
+On 2026-10-28, upstream added a deprecation banner to [`pubky-cli`](https://github.com/pubky/pubky-cli) ("Development has moved to homeservercli"); the repo is now archived. crates.io has only `0.1.0-rc.1`, which is not yanked. **Don't start new work on it.**
 
 Build facts: edition 2024 (**Rust 1.85+**; the README's "1.76" is wrong), `reqwest` 0.12 with `rustls-tls`, **`pubky = "0.6.0-rc.6"`**. Its user flows (signup, signin, session, CRUD) run on that old rc SDK, and nothing guarantees they work with 0.18.x homeservers. The README's `--singup-code` is a typo for `--signup-code`.
 
@@ -222,9 +227,9 @@ If you still need its admin commands, **always install with `--locked`**:
 cargo install pubky-cli --version 0.1.0-rc.1 --locked
 ```
 
-<sub>Executed (2026-11-12): installed `pubky-cli 0.1.0-rc.1` built against `pubky v0.6.0-rc.6`. `--locked` prints warnings about yanked `spin` 0.9.8 and 0.10.0; they are harmless. `--version` is required because no stable release exists.</sub>
+<sub>Executed (2026-12-01): installed `pubky-cli 0.1.0-rc.1` built against `pubky v0.6.0-rc.6`; `pubky-cli admin info` against the local testnet printed its 5 counters. `--locked` prints warnings about yanked `spin` 0.9.8 and 0.10.0; they are harmless. `--version` is required because no stable release exists.</sub>
 
-**Why `--locked`:** pubky-cli builds admin paths from the key's `Display` form, not from `.z32()`. The homeserver rejects `pubky`-prefixed keys in admin user routes and in `DELETE /webdav/{*entry_path}`, and still does at HEAD. The locked `pubky 0.6.0-rc.6` displays raw z32, so `admin user` and `admin storage` work. Without `--locked`, `^0.6.0-rc.6` resolves to 0.6.0 stable, which displays `pubky<z32>`, and those commands break. Even with `--locked`, **pass raw z32 keys only**.
+**Why `--locked`:** pubky-cli builds admin paths from the key's `Display` form, not from `.z32()`. The homeserver rejects `pubky`-prefixed keys in admin user routes and in `DELETE /webdav/{*entry_path}`, and still does at HEAD. The locked `pubky 0.6.0-rc.6` re-exports pkarr's `PublicKey`, which displays raw z32, so `admin user` and `admin storage` work. Without `--locked`, `^0.6.0-rc.6` resolves to 0.6.0 stable, which displays `pubky<z32>`, and those commands break. Even with `--locked`, **pass raw z32 keys only**.
 
 ### Admin connection and commands
 

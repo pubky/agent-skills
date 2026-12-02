@@ -2,11 +2,11 @@
   "path": "skills/pubky/references/testing-and-testnet.md",
   "role": "normal",
   "accept": true,
-  "generatedAt": "2026-11-12T08:25:14.580Z",
+  "generatedAt": "2026-12-02T15:16:35.688Z",
   "sourcesUsed": [
     {
       "repo": "pubky-homeserver",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03"
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9"
     },
     {
       "repo": "pubky-ai-kit",
@@ -15,153 +15,152 @@
   ],
   "provenance": [
     {
-      "anchor": "versions",
-      "repo": "pubky/pubky-homeserver",
-      "path": "Cargo.toml",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/8612a646b2fc0dd26cbecaf3f62366d04d381b03/Cargo.toml"
-    },
-    {
-      "anchor": "rust-in-process-tests-ephemeraltestnet",
-      "repo": "pubky/pubky-homeserver",
-      "path": "pubky-testnet/src/ephemeral_testnet.rs",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/8612a646b2fc0dd26cbecaf3f62366d04d381b03/pubky-testnet/src/ephemeral_testnet.rs"
-    },
-    {
-      "anchor": "rust-in-process-tests-ephemeraltestnet",
+      "anchor": "#testing-and-the-local-testnet",
       "repo": "pubky/pubky-homeserver",
       "path": "pubky-testnet/README.md",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/8612a646b2fc0dd26cbecaf3f62366d04d381b03/pubky-testnet/README.md#L65-L81"
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/pubky-testnet/README.md"
     },
     {
-      "anchor": "rust-in-process-tests-ephemeraltestnet",
+      "anchor": "#released-vs-main",
+      "repo": "pubky/pubky-homeserver",
+      "path": "Cargo.toml",
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/Cargo.toml#L45-L75"
+    },
+    {
+      "anchor": "#rust-in-process-tests-ephemeraltestnet",
+      "repo": "pubky/pubky-homeserver",
+      "path": "pubky-testnet/src/ephemeral_testnet.rs",
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/pubky-testnet/src/ephemeral_testnet.rs#L82-L366"
+    },
+    {
+      "anchor": "#rust-in-process-tests-ephemeraltestnet",
       "repo": "pubky/pubky-homeserver",
       "path": "examples/rust/8-testnet/main.rs",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/8612a646b2fc0dd26cbecaf3f62366d04d381b03/examples/rust/8-testnet/main.rs"
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/examples/rust/8-testnet/main.rs#L1-L60"
     },
     {
-      "anchor": "postgresql-is-required",
+      "anchor": "#api-changes-on-main",
+      "repo": "pubky/pubky-homeserver",
+      "path": "pubky-testnet/src/testnet.rs",
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/pubky-testnet/src/testnet.rs#L77-L124"
+    },
+    {
+      "anchor": "#postgresql-is-required",
       "repo": "pubky/pubky-homeserver",
       "path": "pubky-homeserver/src/persistence/sql/database_mode.rs",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/8612a646b2fc0dd26cbecaf3f62366d04d381b03/pubky-homeserver/src/persistence/sql/database_mode.rs#L39-L71"
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/pubky-homeserver/src/persistence/sql/database_mode.rs#L57-L143"
     },
     {
-      "anchor": "postgresql-is-required",
+      "anchor": "#postgresql-is-required",
       "repo": "pubky/pubky-homeserver",
       "path": "pubky-testnet/src/docker_postgres.rs",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/8612a646b2fc0dd26cbecaf3f62366d04d381b03/pubky-testnet/src/docker_postgres.rs#L20-L118"
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/pubky-testnet/src/docker_postgres.rs#L1-L124"
     },
     {
-      "anchor": "standalone-local-testnet",
+      "anchor": "#standalone-local-testnet",
       "repo": "pubky/pubky-homeserver",
       "path": "pubky-testnet/src/static_testnet.rs",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/8612a646b2fc0dd26cbecaf3f62366d04d381b03/pubky-testnet/src/static_testnet.rs"
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/pubky-testnet/src/static_testnet.rs#L19-L519"
     },
     {
-      "anchor": "standalone-local-testnet",
+      "anchor": "#database-per-mode",
       "repo": "pubky/pubky-homeserver",
-      "path": "pubky-testnet/src/main.rs",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/8612a646b2fc0dd26cbecaf3f62366d04d381b03/pubky-testnet/src/main.rs#L52-L86"
+      "path": "pubky-testnet/README.md",
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/pubky-testnet/README.md#L21-L47"
     },
     {
-      "anchor": "standalone-local-testnet",
+      "anchor": "#signup-tokens",
       "repo": "pubky/pubky-homeserver",
       "path": "homeservercli/src/config.rs",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/8612a646b2fc0dd26cbecaf3f62366d04d381b03/homeservercli/src/config.rs"
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/homeservercli/src/config.rs#L28-L39"
     },
     {
-      "anchor": "npm-run-testnet-and-installing-without-a-checkout",
-      "repo": "pubky/pubky-homeserver",
-      "path": "pubky-sdk/bindings/js/pkg/package.json",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/8612a646b2fc0dd26cbecaf3f62366d04d381b03/pubky-sdk/bindings/js/pkg/package.json"
-    },
-    {
-      "anchor": "pointing-clients-at-it",
+      "anchor": "#pointing-clients-at-it",
       "repo": "pubky/pubky-homeserver",
       "path": "pubky-sdk/src/client/core.rs",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/8612a646b2fc0dd26cbecaf3f62366d04d381b03/pubky-sdk/src/client/core.rs#L151-L176"
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/pubky-sdk/src/client/core.rs#L112-L176"
     },
     {
-      "anchor": "docker-image",
+      "anchor": "#docker-image",
       "repo": "pubky/pubky-homeserver",
       "path": "docs/TESTING.md",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/8612a646b2fc0dd26cbecaf3f62366d04d381b03/docs/TESTING.md#L163-L189"
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/docs/TESTING.md#L163-L189"
     },
     {
-      "anchor": "js-against-the-local-testnet",
+      "anchor": "#js-against-the-local-testnet",
       "repo": "pubky/pubky-homeserver",
       "path": "examples/javascript/6-check-testnet.mjs",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/8612a646b2fc0dd26cbecaf3f62366d04d381b03/examples/javascript/6-check-testnet.mjs"
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/examples/javascript/6-check-testnet.mjs#L1-L51"
     },
     {
-      "anchor": "js-against-the-local-testnet",
+      "anchor": "#js-against-the-local-testnet",
       "repo": "pubky/pubky-knowledge-base-v2",
       "path": "snippets/js/src/developer-guide.ts",
-      "sha": "827fb3ad3a2f2775946130500a390b7b2bc81a52",
-      "url": "https://github.com/pubky/pubky-knowledge-base-v2/blob/827fb3ad3a2f2775946130500a390b7b2bc81a52/snippets/js/src/developer-guide.ts#L16-L36"
+      "sha": "9b6ee9de312d4c47efc350af37a95195964817e4",
+      "url": "https://github.com/pubky/pubky-knowledge-base-v2/blob/9b6ee9de312d4c47efc350af37a95195964817e4/snippets/js/src/developer-guide.ts#L16-L36"
     },
     {
-      "anchor": "js-against-the-local-testnet",
-      "repo": "pubky/pubky-ai-kit",
-      "path": "pubky-dev-context.md",
-      "sha": "5654d0d272189aee00cd8e11c1ecb45dcc09a04a",
-      "url": "https://github.com/pubky/pubky-ai-kit/blob/5654d0d272189aee00cd8e11c1ecb45dcc09a04a/pubky-dev-context.md#L1071-L1147"
-    },
-    {
-      "anchor": "scripting-app-dev-flows",
-      "repo": "pubky/pubky-homeserver",
-      "path": "examples/rust/recovery.rs",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/8612a646b2fc0dd26cbecaf3f62366d04d381b03/examples/rust/recovery.rs"
-    },
-    {
-      "anchor": "scripting-app-dev-flows",
+      "anchor": "#scripting-app-dev-flows",
       "repo": "pubky/pubky-cli",
       "path": "README.md",
       "sha": "a2294fd0c1aa9e3b2451be52a3d8cbd35313923d",
-      "url": "https://github.com/pubky/pubky-cli/blob/a2294fd0c1aa9e3b2451be52a3d8cbd35313923d/README.md"
+      "url": "https://github.com/pubky/pubky-cli/blob/a2294fd0c1aa9e3b2451be52a3d8cbd35313923d/README.md#L1-L20"
     },
     {
-      "anchor": "writing-correct-tests",
+      "anchor": "#scripting-app-dev-flows",
+      "repo": "pubky/pubky-homeserver",
+      "path": "examples/rust/README.md",
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/examples/rust/README.md#L1-L53"
+    },
+    {
+      "anchor": "#writing-correct-tests",
       "repo": "pubky/pubky-homeserver",
       "path": "docs/TESTING.md",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/8612a646b2fc0dd26cbecaf3f62366d04d381b03/docs/TESTING.md"
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/docs/TESTING.md#L1-L239"
     },
     {
-      "anchor": "full-self-hosted-stack",
+      "anchor": "#full-self-hosted-stack",
       "repo": "pubky/agent-skills",
-      "path": "skills/pubky-infra/references/",
-      "sha": "038f17cf708cf6e488e4b02c5b53a941375de41c"
+      "path": "skills/pubky-infra/references/local-stack.md",
+      "sha": "3977f41675cac8a2e24a0d311de45db0a8352ec6"
     }
   ],
   "snippet": {
-    "total": 8,
-    "pass": 8,
+    "total": 9,
+    "pass": 9,
     "fail": 0,
     "unverifiable": 0,
     "failing": []
   },
   "factCheck": {
-    "supported": 45,
-    "refuted": 0,
-    "caveated": 1,
+    "supported": 40,
+    "refuted": 1,
+    "caveated": 4,
     "unsupported": 0
   },
-  "guardrailViolations": [],
-  "wordCount": 3482,
+  "guardrailViolations": [
+    "No planned feature is presented as available: mirroring, backup restore, cloud backup, two-way sync and encrypted-data-as-primitive appear only in the 'Don't test planned features' bullet. The /pub instability caveat and the /priv alpha caveat are both present in 'Writing correct tests'. Public-key string usage is correct (table labels the 8pinx… value as z32, display form given as pubky8pinx…, link to concepts.md).",
+    "Mirrored drift-prone API detail (CLAUDE.md §4): the 'API changes on main' table copies unreleased pubky_homeserver internals (AppContext::from_persistent_dir / new / new_ephemeral signatures, DataDir trait, AppContextBuildError, HomeserverApp::pkarr_builder). The draft itself says these 'can change before the next release', and one row (MAX_UPLOAD_BYTES) was already wrong. Recommend keeping only the two testnet-facing rows (is_persistent, create_homeserver_app_with_mock -> create_homeserver_with) and linking to PR #836 / app_context.rs for the rest.",
+    "Soft, mirrored detail: the 'Scripting app-dev flows' section repeats the exact argument lists of five JS scripts and the Rust bin list, then links the READMEs that own them. Those READMEs are unchanged since v0.18.0, so the copy is accurate today; trimming to one example per language plus the links would follow §4 more closely.",
+    "Soft, /priv caveat: the troubleshooting 403 row ('The path is outside `/pub/` and `/priv/`…') names /priv as a valid root with no alpha marker in that row. The caveat exists further down the file; adding '(alpha)' or a pointer to 'Writing correct tests' in the row would satisfy 'document /priv only with the caveat' on a strict reading.",
+    "Provenance: every code block carries a source line. Two prose claims have no cited source but were verified here: the Security callout (static_testnet.rs BIND_ALL + pkarr-relay binding 0.0.0.0 in both 2.1.0 and 3.0.0) and the '0.18.0 persist usual failures' cell, which is an inference, not an upstream statement."
+  ],
+  "wordCount": 4450,
   "substance": {
     "ok": true,
     "reasons": []

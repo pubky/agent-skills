@@ -2,11 +2,11 @@
   "path": "skills/pubky-infra/references/operator-cli.md",
   "role": "normal",
   "accept": true,
-  "generatedAt": "2026-11-12T08:25:14.580Z",
+  "generatedAt": "2026-12-02T15:16:35.688Z",
   "sourcesUsed": [
     {
       "repo": "pubky-homeserver",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03"
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9"
     },
     {
       "repo": "pubky-cli",
@@ -15,95 +15,172 @@
   ],
   "provenance": [
     {
-      "anchor": "intro",
+      "anchor": "intro / snapshot",
       "repo": "pubky/pubky-homeserver",
-      "path": "pubky-homeserver/src/admin_server/app.rs",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/8612a646b2fc0dd26cbecaf3f62366d04d381b03/pubky-homeserver/src/admin_server/app.rs"
+      "path": "homeservercli/Cargo.toml",
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/homeservercli/Cargo.toml"
     },
     {
-      "anchor": "which-cli",
+      "anchor": "which-cli (admin routes, /dav Basic auth)",
       "repo": "pubky/pubky-homeserver",
-      "path": "pubky-homeserver/openapi-admin.yml",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/8612a646b2fc0dd26cbecaf3f62366d04d381b03/pubky-homeserver/openapi-admin.yml"
+      "path": "pubky-homeserver/src/admin_server/app.rs",
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/pubky-homeserver/src/admin_server/app.rs#L21-L69"
+    },
+    {
+      "anchor": "which-cli (raw z32 path validation)",
+      "repo": "pubky/pubky-homeserver",
+      "path": "pubky-homeserver/src/shared/pubkey_path_validator.rs",
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/pubky-homeserver/src/shared/pubkey_path_validator.rs#L24-L37"
     },
     {
       "anchor": "install",
       "repo": "pubky/pubky-homeserver",
-      "path": "homeservercli/Cargo.toml",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/8612a646b2fc0dd26cbecaf3f62366d04d381b03/homeservercli/Cargo.toml"
+      "path": "Cargo.toml",
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/Cargo.toml#L1-L29"
+    },
+    {
+      "anchor": "install (docker image)",
+      "repo": "pubky/pubky-homeserver",
+      "path": "Dockerfile",
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/Dockerfile#L49-L96"
     },
     {
       "anchor": "connection-and-auth",
+      "repo": "pubky/pubky-homeserver",
+      "path": "homeservercli/src/commands/context.rs",
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/homeservercli/src/commands/context.rs#L12-L40"
+    },
+    {
+      "anchor": "connection-and-auth (config defaults)",
       "repo": "pubky/pubky-homeserver",
       "path": "homeservercli/src/config.rs",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/8612a646b2fc0dd26cbecaf3f62366d04d381b03/homeservercli/src/config.rs"
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/homeservercli/src/config.rs#L5-L67"
     },
     {
-      "anchor": "connection-and-auth",
+      "anchor": "connection-and-auth (HTTP behavior)",
       "repo": "pubky/pubky-homeserver",
       "path": "homeservercli/src/helpers/http_client.rs",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/8612a646b2fc0dd26cbecaf3f62366d04d381b03/homeservercli/src/helpers/http_client.rs"
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/homeservercli/src/helpers/http_client.rs#L9-L125"
+    },
+    {
+      "anchor": "connection-and-auth (error mapping)",
+      "repo": "pubky/pubky-homeserver",
+      "path": "homeservercli/src/helpers/errors.rs",
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/homeservercli/src/helpers/errors.rs#L4-L25"
     },
     {
       "anchor": "command-tree",
       "repo": "pubky/pubky-homeserver",
-      "path": "homeservercli/src/commands",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03",
-      "url": "https://github.com/pubky/pubky-homeserver/tree/8612a646b2fc0dd26cbecaf3f62366d04d381b03/homeservercli/src/commands"
+      "path": "homeservercli/src/commands/mod.rs",
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/homeservercli/src/commands/mod.rs#L13-L29"
+    },
+    {
+      "anchor": "pubky-argument",
+      "repo": "pubky/pubky-homeserver",
+      "path": "pubky-common/src/keys.rs",
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/pubky-common/src/keys.rs#L11-L18"
     },
     {
       "anchor": "info",
       "repo": "pubky/pubky-homeserver",
-      "path": "pubky-homeserver/src/admin_server/routes/info.rs",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/8612a646b2fc0dd26cbecaf3f62366d04d381b03/pubky-homeserver/src/admin_server/routes/info.rs"
+      "path": "homeservercli/src/commands/info.rs",
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/homeservercli/src/commands/info.rs#L11-L29"
     },
     {
       "anchor": "signup-tokens-generate",
       "repo": "pubky/pubky-homeserver",
-      "path": "pubky-homeserver/src/shared/user_item.rs",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/8612a646b2fc0dd26cbecaf3f62366d04d381b03/pubky-homeserver/src/shared/user_item.rs"
+      "path": "homeservercli/src/commands/signup_tokens/generate.rs",
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/homeservercli/src/commands/signup_tokens/generate.rs#L7-L62"
+    },
+    {
+      "anchor": "signup-tokens-generate (token_required only)",
+      "repo": "pubky/pubky-homeserver",
+      "path": "pubky-homeserver/src/services/signup_service/service.rs",
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/pubky-homeserver/src/services/signup_service/service.rs#L94-L126"
+    },
+    {
+      "anchor": "users-enable-disable",
+      "repo": "pubky/pubky-homeserver",
+      "path": "pubky-homeserver/src/client_server/routes/tenants/authorize.rs",
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/pubky-homeserver/src/client_server/routes/tenants/authorize.rs#L14-L32"
     },
     {
       "anchor": "users-quota-get",
       "repo": "pubky/pubky-homeserver",
       "path": "homeservercli/src/helpers/quota.rs",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/8612a646b2fc0dd26cbecaf3f62366d04d381b03/homeservercli/src/helpers/quota.rs"
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/homeservercli/src/helpers/quota.rs#L128-L147"
+    },
+    {
+      "anchor": "users-quota-set",
+      "repo": "pubky/pubky-homeserver",
+      "path": "homeservercli/src/commands/users/quotaset.rs",
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/homeservercli/src/commands/users/quotaset.rs#L8-L73"
+    },
+    {
+      "anchor": "value-formats",
+      "repo": "pubky/pubky-homeserver",
+      "path": "homeservercli/src/helpers/quota.rs",
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/homeservercli/src/helpers/quota.rs#L27-L84"
+    },
+    {
+      "anchor": "value-formats ([[drive.rate_limits]])",
+      "repo": "pubky/pubky-homeserver",
+      "path": "pubky-homeserver/config.sample.toml",
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/pubky-homeserver/config.sample.toml#L54-L112"
     },
     {
       "anchor": "burst-flags",
       "repo": "pubky/pubky-homeserver",
       "path": "pubky-homeserver/src/shared/quota/user_quota.rs",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/8612a646b2fc0dd26cbecaf3f62366d04d381b03/pubky-homeserver/src/shared/quota/user_quota.rs"
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/pubky-homeserver/src/shared/quota/user_quota.rs#L223-L244"
     },
     {
-      "anchor": "value-formats",
+      "anchor": "allowed_write_paths-gap",
       "repo": "pubky/pubky-homeserver",
-      "path": "pubky-homeserver/config.sample.toml",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/8612a646b2fc0dd26cbecaf3f62366d04d381b03/pubky-homeserver/config.sample.toml"
+      "path": "homeservercli/src/helpers/quota.rs",
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/homeservercli/src/helpers/quota.rs#L112-L126"
     },
     {
       "anchor": "pubky-cli-legacy-archived",
       "repo": "pubky/pubky-cli",
       "path": "README.md",
       "sha": "a2294fd0c1aa9e3b2451be52a3d8cbd35313923d",
-      "url": "https://github.com/pubky/pubky-cli/blob/a2294fd0c1aa9e3b2451be52a3d8cbd35313923d/README.md"
+      "url": "https://github.com/pubky/pubky-cli/blob/a2294fd0c1aa9e3b2451be52a3d8cbd35313923d/README.md#L7-L126"
     },
     {
       "anchor": "admin-connection-and-commands",
+      "repo": "pubky/pubky-cli",
+      "path": "src/admin.rs",
+      "sha": "a2294fd0c1aa9e3b2451be52a3d8cbd35313923d",
+      "url": "https://github.com/pubky/pubky-cli/blob/a2294fd0c1aa9e3b2451be52a3d8cbd35313923d/src/admin.rs#L10-L231"
+    },
+    {
+      "anchor": "upstream-references (openapi-admin.yml)",
       "repo": "pubky/pubky-homeserver",
-      "path": "pubky-homeserver/src/shared/webdav/entry_path.rs",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/8612a646b2fc0dd26cbecaf3f62366d04d381b03/pubky-homeserver/src/shared/webdav/entry_path.rs"
+      "path": "pubky-homeserver/openapi-admin.yml",
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/pubky-homeserver/openapi-admin.yml"
     }
   ],
   "snippet": {
@@ -114,16 +191,17 @@
     "failing": []
   },
   "factCheck": {
-    "supported": 31,
+    "supported": 59,
     "refuted": 0,
     "caveated": 3,
     "unsupported": 0
   },
   "guardrailViolations": [
-    "Mirrored API detail that should be a link (CLAUDE.md §4): the 'Notes for direct admin calls' bullet repeats the GET /users query parameters (limit 1..65535, cursor, state, sort_by, reverse) and the UserItem field list from openapi-admin.yml. This also contradicts the draft's own statement that it 'does not repeat routes, request/response schemas'. Keep 'released in v0.17.1+, paginated, keys are raw z32' and link to openapi-admin.yml /users.",
-    "Unsupported/stale provenance: the Verification caveat says the snippets 'were not re-run against 0.18.0'. This sync's SNIPPET RESULTS show they were executed against a 0.18.0 testnet (info reports version 0.18.0; generate, quota-set and allowed_write_paths were tested end to end; both installs ran), so the caveat misstates provenance."
+    "No shipped-vs-planned violation found: the draft presents no planned feature (/priv, encrypted data, mirroring, backup restore, cloud backup, two-way sync) as available, carries a 'Pre-1.0 and unstable' caveat, and uses .z32() vs Display/pubky<z32> consistently with concepts.md.",
+    "Weak provenance (pubky-cli section): 'On 2026-10-28, upstream ... archived the repo' dates the archiving, but only the deprecation commit is dated 2026-10-28; GitHub exposes no archive date (updated_at is 2026-10-29). Keep the date on the deprecation banner only.",
+    "Provenance mismatch (non-blocking): every 'Executed ... (2026-11-12) against a local 0.18.0 testnet' annotation predates this run. The snippet evidence supplied for this sync is from 2026-12-01 against a testnet built from unreleased main @ ebc4e28 (reports version 0.18.0). The draft's 'the CLI has not changed since' is true, but the dates and target could be refreshed."
   ],
-  "wordCount": 2722,
+  "wordCount": 3003,
   "substance": {
     "ok": true,
     "reasons": []
