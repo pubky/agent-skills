@@ -2,23 +2,23 @@
   "path": "skills/pubky/references/sdk-rust.md",
   "role": "normal",
   "accept": true,
-  "generatedAt": "2026-11-12T08:25:14.580Z",
+  "generatedAt": "2026-12-02T15:16:35.688Z",
   "sourcesUsed": [
     {
       "repo": "pubky-knowledge-base-v2",
-      "sha": "827fb3ad3a2f2775946130500a390b7b2bc81a52"
+      "sha": "9b6ee9de312d4c47efc350af37a95195964817e4"
     },
     {
       "repo": "pubky-homeserver",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03"
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9"
     },
     {
       "repo": "docs.rs/pubky",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03"
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9"
     },
     {
       "repo": "crate:pubky",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03"
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9"
     }
   ],
   "provenance": [
@@ -26,29 +26,15 @@
       "anchor": "rust-client-pubky-crate",
       "repo": "pubky/pubky-homeserver",
       "path": "pubky-sdk/README.md",
-      "sha": "v0.18.0",
+      "sha": "3b615c3",
       "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/README.md"
     },
     {
-      "anchor": "rust-client-pubky-crate",
+      "anchor": "install-and-runtime",
       "repo": "pubky/pubky-homeserver",
       "path": "pubky-sdk/Cargo.toml",
-      "sha": "v0.18.0",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/Cargo.toml"
-    },
-    {
-      "anchor": "install-and-runtime",
-      "repo": "pubky/pubky-homeserver",
-      "path": "Cargo.toml",
-      "sha": "v0.18.0",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/Cargo.toml"
-    },
-    {
-      "anchor": "install-and-runtime",
-      "repo": "pubky/pubky-homeserver",
-      "path": "pubky-sdk/src/prelude.rs",
-      "sha": "v0.18.0",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/src/prelude.rs"
+      "sha": "3b615c3",
+      "url": "https://crates.io/api/v1/crates/pubky/0.18.0/dependencies"
     },
     {
       "anchor": "quick-start",
@@ -61,125 +47,157 @@
       "anchor": "client-setup",
       "repo": "pubky/pubky-homeserver",
       "path": "pubky-sdk/src/client/core.rs",
-      "sha": "v0.18.0",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/src/client/core.rs"
+      "sha": "3b615c3",
+      "url": "https://docs.rs/pubky/0.18.0/pubky/struct.PubkyHttpClientBuilder.html"
+    },
+    {
+      "anchor": "client-setup",
+      "repo": "pubky/pubky-homeserver",
+      "path": "pubky-sdk/src/errors.rs",
+      "sha": "3b615c3",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/src/errors.rs#L14-L38"
     },
     {
       "anchor": "sign-up-and-sign-in",
       "repo": "pubky/pubky-homeserver",
       "path": "examples/rust/1-signup/signup.rs",
-      "sha": "main",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/main/examples/rust/1-signup/signup.rs"
-    },
-    {
-      "anchor": "sign-up-and-sign-in",
-      "repo": "pubky/pubky-homeserver",
-      "path": "pubky-sdk/src/actors/auth/grant/builder.rs",
-      "sha": "v0.18.0",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/src/actors/auth/grant/builder.rs#L126-L138"
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/examples/rust/1-signup/signup.rs#L45-L54"
     },
     {
       "anchor": "session-storage-your-own-data",
       "repo": "pubky/pubky-homeserver",
-      "path": "pubky-sdk/src/actors/storage/verbs.rs",
-      "sha": "v0.18.0",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/src/actors/storage/verbs.rs"
+      "path": "pubky-sdk/src/actors/storage",
+      "sha": "3b615c3",
+      "url": "https://docs.rs/pubky/0.18.0/pubky/struct.SessionStorage.html"
+    },
+    {
+      "anchor": "session-storage-your-own-data",
+      "repo": "pubky/pubky-homeserver",
+      "path": "pubky-sdk/src/actors/auth/grant/credential.rs",
+      "sha": "3b615c3",
+      "url": "https://github.com/pubky/pubky-homeserver/pull/741"
     },
     {
       "anchor": "how-the-sdk-handles-paths",
       "repo": "pubky/pubky-homeserver",
-      "path": "pubky-sdk/src/actors/storage/resource.rs",
-      "sha": "v0.18.0",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/src/actors/storage/resource.rs#L42-L80"
-    },
-    {
-      "anchor": "how-the-sdk-handles-paths",
-      "repo": "pubky/pubky-homeserver",
-      "path": "pubky-sdk/src/actors/storage/list.rs",
-      "sha": "v0.18.0",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/src/actors/storage/list.rs"
+      "path": "pubky-sdk/README.md",
+      "sha": "3b615c3",
+      "url": "https://docs.rs/pubky/0.18.0/pubky/struct.ResourcePath.html"
     },
     {
       "anchor": "storage-locks",
       "repo": "pubky/pubky-homeserver",
-      "path": "pubky-sdk/README.md",
-      "sha": "v0.18.0",
-      "url": "https://docs.rs/pubky/0.18.0/pubky/struct.StorageLock.html"
+      "path": "pubky-sdk/src/actors/storage/lock.rs",
+      "sha": "3b615c3",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/src/actors/storage/lock.rs"
     },
     {
       "anchor": "public-storage-other-users-data",
       "repo": "pubky/pubky-homeserver",
       "path": "pubky-sdk/README.md",
-      "sha": "v0.18.0",
+      "sha": "3b615c3",
       "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/README.md#storage-api-session--public"
     },
     {
       "anchor": "error-handling",
       "repo": "pubky/pubky-homeserver",
       "path": "pubky-sdk/src/errors.rs",
-      "sha": "v0.18.0",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/src/errors.rs#L199-L231"
+      "sha": "3b615c3",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/src/errors.rs"
     },
     {
       "anchor": "error-handling",
       "repo": "pubky/pubky-homeserver",
       "path": "examples/rust/testnet.rs",
-      "sha": "main",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/main/examples/rust/testnet.rs"
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/examples/rust/testnet.rs#L1-L24"
     },
     {
       "anchor": "sessions-sign-out-and-persist",
       "repo": "pubky/pubky-homeserver",
-      "path": "pubky-sdk/src/actors/session/core.rs",
-      "sha": "v0.18.0",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/src/actors/session/core.rs#L109-L128"
+      "path": "pubky-sdk/src/actors/auth/grant/credential.rs",
+      "sha": "3b615c3",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/src/actors/auth/grant/credential.rs#L62-L103"
+    },
+    {
+      "anchor": "sessions-sign-out-and-persist",
+      "repo": "pubky/pubky-homeserver",
+      "path": "pubky-sdk/README.md",
+      "sha": "3b615c3",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/README.md#keypair-and-session-persistence"
     },
     {
       "anchor": "account-info-and-quota-0180",
       "repo": "pubky/pubky-homeserver",
       "path": "pubky-sdk/src/actors/auth/grant/view.rs",
-      "sha": "v0.18.0",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/src/actors/auth/grant/view.rs#L112-L138"
+      "sha": "3b615c3",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/src/actors/auth/grant/view.rs#L116-L139"
     },
     {
       "anchor": "events-pkdns-and-raw-http",
       "repo": "pubky/pubky-homeserver",
-      "path": "pubky-common/src/events.rs",
-      "sha": "v0.18.0",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-common/src/events.rs#L21"
+      "path": "pubky-sdk/src/actors/event_stream.rs",
+      "sha": "3b615c3",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/src/actors/event_stream.rs#L556-L570"
+    },
+    {
+      "anchor": "events-pkdns-and-raw-http",
+      "repo": "pubky/pubky-homeserver",
+      "path": "examples/rust/5-events_stream/main.rs",
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/examples/rust/5-events_stream/main.rs#L87-L137"
     },
     {
       "anchor": "events-pkdns-and-raw-http",
       "repo": "pubky/pubky-homeserver",
       "path": "pubky-sdk/src/client/http_targets/features.rs",
-      "sha": "v0.18.0",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/src/client/http_targets/features.rs#L16-L21"
+      "sha": "3b615c3",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/src/client/http_targets/features.rs#L98-L112"
+    },
+    {
+      "anchor": "unreleased-on-main",
+      "repo": "pubky/pubky-homeserver",
+      "path": "pubky-sdk/src",
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/tree/ebc4e284b6381f4f5ca062c410beaad661bed0f9/pubky-sdk/src"
+    },
+    {
+      "anchor": "unreleased-on-main",
+      "repo": "pubky/pubky-homeserver",
+      "path": "pubky-sdk/src/client/http_targets/features.rs",
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/pubky-sdk/src/client/http_targets/features.rs#L196-L199"
     },
     {
       "anchor": "runnable-examples",
       "repo": "pubky/pubky-homeserver",
       "path": "examples/rust/Cargo.toml",
-      "sha": "main",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/main/examples/rust/Cargo.toml"
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/examples/rust/Cargo.toml"
     }
   ],
   "snippet": {
-    "total": 19,
-    "pass": 18,
-    "fail": 1,
+    "total": 20,
+    "pass": 20,
+    "fail": 0,
     "unverifiable": 0,
-    "failing": [
-      "quick-start"
-    ]
+    "failing": []
   },
   "factCheck": {
-    "supported": 33,
+    "supported": 48,
     "refuted": 0,
-    "caveated": 2,
+    "caveated": 8,
     "unsupported": 0
   },
-  "guardrailViolations": [],
-  "wordCount": 4799,
+  "guardrailViolations": [
+    "No planned/unshipped feature is presented as available: `/priv` carries the 'ALPHA, not for production, not encrypted from the operator' caveat, scoped encryption keys are labelled key delivery (not homeserver-encrypted storage, still planned), and the `/pub` layout and pre-1.0 instability caveats are present. Mirroring, backup restore, cloud backup and two-way sync are not mentioned. Public-key usage is correct: `format!(\"{user}\")`/`.to_string()` gives `pubky<z32>`, `.z32()` is used for `pubky://` URLs, hostnames, headers and keys, and `pubky://pubky<z32>` is called out as rejected (verified against pubky-common keys.rs and resource.rs at v0.18.0).",
+    "Soft (non-blocking): the event-stream builder bullet lists `.session(&PubkySession)` with no hint that its only purpose is authenticating `/priv` path filters, which are alpha. Add '(only for alpha `/priv` paths; see shipped-vs-planned.md#priv-private-storage-alpha)' so the option is not read as a general production feature.",
+    "Mirrored detail that should be a link (CLAUDE.md section 4, non-blocking): the 'Fixed client-side response caps on main' table copies six unreleased, internal, non-configurable constants (MAX_LIST_BYTES, MAX_ACCOUNT_RESPONSE_BYTES, MAX_SESSION_BYTES, MAX_GRANT_SESSION_BYTES, MAX_GRANT_LIST_BYTES, MAX_INFO_BYTES). They are drift-prone and of little use to someone on 0.18.0. Collapse to one sentence ('main adds fixed client-side caps on listing, /account, session, grant-list and relay responses that fail with `Oversized`; 0.18.0 has none except relay and /info') plus the link to pubky-sdk/src at the pinned commit. The same applies to the `/info` cache constants (60 s / 5 s / 5 s / 16 KiB) in Raw HTTP step 3.",
+    "Canonical-not-copy risk (CLAUDE.md section 2, non-blocking): the `AccountInfo` / `QuotaLimits` field list duplicates docs.rs (already linked) and overlaps concepts.md 'Your own account and quota' and auth.md 'Account usage and quota'. Keep the Rust call and link out for the field semantics.",
+    "Claim with no provenance: the `put` table row says a borrowed non-`'static` `&str` 'fails (E0597)'. No snippet result covers it and the error code depends on context (a `&str` borrowed from a local `String` gives E0597; a `&str` function parameter gives a different lifetime error). Drop the error code and say 'fails to compile because `reqwest::Body` only implements `From<&'static str>`; pass `.to_owned()`'."
+  ],
+  "wordCount": 6488,
   "substance": {
     "ok": true,
     "reasons": []

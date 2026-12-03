@@ -2,156 +2,233 @@
   "path": "skills/pubky-infra/references/nexus-operations.md",
   "role": "normal",
   "accept": true,
-  "generatedAt": "2026-11-12T08:25:14.580Z",
+  "generatedAt": "2026-12-02T15:16:35.688Z",
   "sourcesUsed": [
     {
       "repo": "pubky-nexus",
-      "sha": "b0434269cbdd5122baf5190e0400900f8c3c5ed2"
+      "sha": "9a69379ec72c72da5d31513008c0333872e167dc"
     }
   ],
   "provenance": [
     {
       "anchor": "versions-what-you-are-actually-running",
       "repo": "pubky/pubky-nexus",
-      "path": "Cargo.lock",
-      "sha": "b0434269cbdd5122baf5190e0400900f8c3c5ed2",
-      "url": "https://github.com/pubky/pubky-nexus/compare/fc03062118e1...b0434269cbdd"
+      "path": "Cargo.toml",
+      "sha": "9a69379ec72c",
+      "url": "https://github.com/pubky/pubky-nexus/blob/9a69379ec72c/Cargo.toml#L12-L15"
+    },
+    {
+      "anchor": "versions-what-you-are-actually-running",
+      "repo": "pubky/pubky-nexus",
+      "path": ".github/workflows/docker.yml",
+      "sha": "9a69379ec72c",
+      "url": "https://github.com/pubky/pubky-nexus/blob/9a69379ec72c/.github/workflows/docker.yml"
     },
     {
       "anchor": "architecture",
       "repo": "pubky/pubky-nexus",
       "path": "nexus-common/src/db/graph/setup.rs",
-      "sha": "b0434269cbdd5122baf5190e0400900f8c3c5ed2",
-      "url": "https://github.com/pubky/pubky-nexus/blob/b0434269cbdd/nexus-common/src/db/graph/setup.rs#L13"
+      "sha": "9a69379ec72c",
+      "url": "https://github.com/pubky/pubky-nexus/blob/9a69379ec72c/nexus-common/src/db/graph/setup.rs#L13-L49"
     },
     {
       "anchor": "nexusd-cli",
       "repo": "pubky/pubky-nexus",
       "path": "nexusd/src/cli.rs",
-      "sha": "b0434269cbdd5122baf5190e0400900f8c3c5ed2",
-      "url": "https://github.com/pubky/pubky-nexus/blob/b0434269cbdd/nexusd/src/cli.rs"
+      "sha": "9a69379ec72c",
+      "url": "https://github.com/pubky/pubky-nexus/blob/9a69379ec72c/nexusd/src/cli.rs"
+    },
+    {
+      "anchor": "nexusd-cli",
+      "repo": "pubky/pubky-nexus",
+      "path": "README.md",
+      "sha": "9a69379ec72c",
+      "url": "https://github.com/pubky/pubky-nexus/blob/9a69379ec72c/README.md#L77-L87"
     },
     {
       "anchor": "configtoml",
       "repo": "pubky/pubky-nexus",
       "path": "nexusd/default.config.toml",
-      "sha": "b0434269cbdd5122baf5190e0400900f8c3c5ed2",
-      "url": "https://github.com/pubky/pubky-nexus/blob/b0434269cbdd/nexusd/default.config.toml"
+      "sha": "9a69379ec72c",
+      "url": "https://github.com/pubky/pubky-nexus/blob/9a69379ec72c/nexusd/default.config.toml"
     },
     {
-      "anchor": "configtoml",
+      "anchor": "the-api-keypair-and-key-republisher",
       "repo": "pubky/pubky-nexus",
-      "path": "nexus-common/src/config/file/loader.rs",
-      "sha": "b0434269cbdd5122baf5190e0400900f8c3c5ed2",
-      "url": "https://github.com/pubky/pubky-nexus/blob/b0434269cbdd/nexus-common/src/config/file/loader.rs"
+      "path": "nexus-webapi/src/key_republisher.rs",
+      "sha": "9a69379ec72c",
+      "url": "https://github.com/pubky/pubky-nexus/blob/9a69379ec72c/nexus-webapi/src/key_republisher.rs#L36-L60"
     },
     {
       "anchor": "stacknet",
       "repo": "pubky/pubky-nexus",
-      "path": "nexus-webapi/src/builder.rs",
-      "sha": "b0434269cbdd5122baf5190e0400900f8c3c5ed2",
-      "url": "https://github.com/pubky/pubky-nexus/blob/b0434269cbdd/nexus-webapi/src/builder.rs#L95-L108"
+      "path": "nexus-webapi/src/api_context.rs",
+      "sha": "9a69379ec72c",
+      "url": "https://github.com/pubky/pubky-nexus/blob/9a69379ec72c/nexus-webapi/src/api_context.rs#L8-L40"
     },
     {
       "anchor": "scheduled-jobs",
       "repo": "pubky/pubky-nexus",
       "path": "nexusd/src/jobs/registry.rs",
-      "sha": "b0434269cbdd5122baf5190e0400900f8c3c5ed2",
-      "url": "https://github.com/pubky/pubky-nexus/blob/b0434269cbdd/nexusd/src/jobs/registry.rs"
+      "sha": "9a69379ec72c",
+      "url": "https://github.com/pubky/pubky-nexus/blob/9a69379ec72c/nexusd/src/jobs/registry.rs#L124-L127"
+    },
+    {
+      "anchor": "resource-changes-seed-main-only",
+      "repo": "pubky/pubky-nexus",
+      "path": "docs/adr/0001-resource-changes-feed.md",
+      "sha": "9a69379ec72c",
+      "url": "https://github.com/pubky/pubky-nexus/blob/9a69379ec72c/docs/adr/0001-resource-changes-feed.md#L129-L181"
     },
     {
       "anchor": "trust-recompute",
       "repo": "pubky/pubky-nexus",
       "path": "docker/neo4j/Dockerfile",
-      "sha": "b0434269cbdd5122baf5190e0400900f8c3c5ed2",
-      "url": "https://github.com/pubky/pubky-nexus/blob/b0434269cbdd/docker/neo4j/Dockerfile"
+      "sha": "9a69379ec72c",
+      "url": "https://github.com/pubky/pubky-nexus/blob/9a69379ec72c/docker/neo4j/Dockerfile"
+    },
+    {
+      "anchor": "event-pipeline-two-namespaces-one-epoch-per-user",
+      "repo": "pubky/pubky-nexus",
+      "path": "nexus-watcher/src/events/epoch_metrics.rs",
+      "sha": "9a69379ec72c",
+      "url": "https://github.com/pubky/pubky-nexus/blob/9a69379ec72c/nexus-watcher/src/events/epoch_metrics.rs#L43-L84"
+    },
+    {
+      "anchor": "event-pipeline-two-namespaces-one-epoch-per-user",
+      "repo": "pubky/pubky-nexus",
+      "path": "nexus-watcher/src/events/gate.rs",
+      "sha": "9a69379ec72c",
+      "url": "https://github.com/pubky/pubky-nexus/blob/9a69379ec72c/nexus-watcher/src/events/gate.rs#L12-L45"
+    },
+    {
+      "anchor": "the-flip-a-users-one-way-move-to-socialv1",
+      "repo": "pubky/pubky-nexus",
+      "path": "docs/adr/0003-per-user-migration-to-social-v1.md",
+      "sha": "9a69379ec72c",
+      "url": "https://github.com/pubky/pubky-nexus/blob/9a69379ec72c/docs/adr/0003-per-user-migration-to-social-v1.md#L179-L210"
     },
     {
       "anchor": "primary-homeserver",
       "repo": "pubky/pubky-nexus",
-      "path": "nexus-watcher/src/events/event.rs",
-      "sha": "b0434269cbdd5122baf5190e0400900f8c3c5ed2",
-      "url": "https://github.com/pubky/pubky-nexus/blob/b0434269cbdd/nexus-watcher/src/events/event.rs#L78-L100"
+      "path": "nexus-watcher/src/service/indexer/homeserver.rs",
+      "sha": "9a69379ec72c",
+      "url": "https://github.com/pubky/pubky-nexus/blob/9a69379ec72c/nexus-watcher/src/service/indexer/homeserver.rs#L208-L311"
+    },
+    {
+      "anchor": "external-homeservers",
+      "repo": "pubky/pubky-nexus",
+      "path": "nexus-watcher/src/service/indexer/key_based.rs",
+      "sha": "9a69379ec72c",
+      "url": "https://github.com/pubky/pubky-nexus/blob/9a69379ec72c/nexus-watcher/src/service/indexer/key_based.rs#L236-L255"
     },
     {
       "anchor": "user-homeserver-resolver",
       "repo": "pubky/pubky-nexus",
       "path": "nexus-watcher/src/service/user_hs_resolver.rs",
-      "sha": "b0434269cbdd5122baf5190e0400900f8c3c5ed2",
-      "url": "https://github.com/pubky/pubky-nexus/blob/b0434269cbdd/nexus-watcher/src/service/user_hs_resolver.rs#L402-L427"
+      "sha": "9a69379ec72c",
+      "url": "https://github.com/pubky/pubky-nexus/blob/9a69379ec72c/nexus-watcher/src/service/user_hs_resolver.rs#L397-L427"
     },
     {
-      "anchor": "user-homeserver-resolver",
+      "anchor": "event-dispatch",
       "repo": "pubky/pubky-nexus",
-      "path": "nexus-common/src/db/graph/queries/put.rs",
-      "sha": "b0434269cbdd5122baf5190e0400900f8c3c5ed2",
-      "url": "https://github.com/pubky/pubky-nexus/blob/b0434269cbdd/nexus-common/src/db/graph/queries/put.rs#L465-L531"
+      "path": "nexus-watcher/src/homeserver/client.rs",
+      "sha": "9a69379ec72c",
+      "url": "https://github.com/pubky/pubky-nexus/blob/9a69379ec72c/nexus-watcher/src/homeserver/client.rs#L136-L182"
     },
     {
       "anchor": "retry-queue",
       "repo": "pubky/pubky-nexus",
-      "path": "nexus-watcher/src/events/retry/scheduler.rs",
-      "sha": "b0434269cbdd5122baf5190e0400900f8c3c5ed2",
-      "url": "https://github.com/pubky/pubky-nexus/blob/b0434269cbdd/nexus-watcher/src/events/retry/scheduler.rs#L52"
+      "path": "nexus-watcher/src/events/retry/processor.rs",
+      "sha": "9a69379ec72c",
+      "url": "https://github.com/pubky/pubky-nexus/blob/9a69379ec72c/nexus-watcher/src/events/retry/processor.rs#L325-L395"
+    },
+    {
+      "anchor": "redis-is-state-not-just-cache",
+      "repo": "pubky/pubky-nexus",
+      "path": "docs/adr/0001-resource-changes-feed.md",
+      "sha": "9a69379ec72c",
+      "url": "https://github.com/pubky/pubky-nexus/blob/9a69379ec72c/docs/adr/0001-resource-changes-feed.md#L170-L181"
     },
     {
       "anchor": "migration-manager",
       "repo": "pubky/pubky-nexus",
       "path": "nexusd/src/migrations/manager.rs",
-      "sha": "b0434269cbdd5122baf5190e0400900f8c3c5ed2",
-      "url": "https://github.com/pubky/pubky-nexus/blob/b0434269cbdd/nexusd/src/migrations/manager.rs"
+      "sha": "9a69379ec72c",
+      "url": "https://github.com/pubky/pubky-nexus/blob/9a69379ec72c/nexusd/src/migrations/manager.rs"
+    },
+    {
+      "anchor": "migrations-at-the-pin",
+      "repo": "pubky/pubky-nexus",
+      "path": "nexusd/src/migrations/catalog/mod.rs",
+      "sha": "9a69379ec72c",
+      "url": "https://github.com/pubky/pubky-nexus/blob/9a69379ec72c/nexusd/src/migrations/catalog/mod.rs#L29-L62"
     },
     {
       "anchor": "adding-a-migration",
       "repo": "pubky/pubky-nexus",
-      "path": "nexusd/src/migrations/catalog/mod.rs",
-      "sha": "b0434269cbdd5122baf5190e0400900f8c3c5ed2",
-      "url": "https://github.com/pubky/pubky-nexus/blob/b0434269cbdd/nexusd/src/migrations/catalog/mod.rs"
+      "path": "README.md",
+      "sha": "9a69379ec72c",
+      "url": "https://github.com/pubky/pubky-nexus/blob/9a69379ec72c/README.md#L195-L211"
     },
     {
       "anchor": "observability",
       "repo": "pubky/pubky-nexus",
-      "path": "docker/docker-compose.observability.yml",
-      "sha": "b0434269cbdd5122baf5190e0400900f8c3c5ed2",
-      "url": "https://github.com/pubky/pubky-nexus/blob/b0434269cbdd/docker/docker-compose.observability.yml"
+      "path": "README.md",
+      "sha": "9a69379ec72c",
+      "url": "https://github.com/pubky/pubky-nexus/blob/9a69379ec72c/README.md#L125-L171"
+    },
+    {
+      "anchor": "observability",
+      "repo": "pubky/pubky-nexus",
+      "path": "nexus-watcher/src/service/indexer/mod.rs",
+      "sha": "9a69379ec72c",
+      "url": "https://github.com/pubky/pubky-nexus/blob/9a69379ec72c/nexus-watcher/src/service/indexer/mod.rs#L190-L235"
     },
     {
       "anchor": "deploying",
       "repo": "pubky/pubky-nexus",
       "path": "Dockerfile",
-      "sha": "b0434269cbdd5122baf5190e0400900f8c3c5ed2",
-      "url": "https://github.com/pubky/pubky-nexus/blob/b0434269cbdd/Dockerfile"
+      "sha": "9a69379ec72c",
+      "url": "https://github.com/pubky/pubky-nexus/blob/9a69379ec72c/Dockerfile"
     },
     {
       "anchor": "deploying",
       "repo": "pubky/pubky-nexus",
       "path": "docker/docker-compose.yml",
-      "sha": "b0434269cbdd5122baf5190e0400900f8c3c5ed2",
-      "url": "https://github.com/pubky/pubky-nexus/blob/b0434269cbdd/docker/docker-compose.yml"
+      "sha": "9a69379ec72c",
+      "url": "https://github.com/pubky/pubky-nexus/blob/9a69379ec72c/docker/docker-compose.yml"
     },
     {
       "anchor": "tests",
       "repo": "pubky/pubky-nexus",
-      "path": ".github/workflows/test.yml",
-      "sha": "b0434269cbdd5122baf5190e0400900f8c3c5ed2",
-      "url": "https://github.com/pubky/pubky-nexus/blob/b0434269cbdd/.github/workflows/test.yml"
+      "path": "README.md",
+      "sha": "9a69379ec72c",
+      "url": "https://github.com/pubky/pubky-nexus/blob/9a69379ec72c/README.md#L221-L242"
+    },
+    {
+      "anchor": "tests",
+      "repo": "pubky/pubky-nexus",
+      "path": ".config/nextest.toml",
+      "sha": "9a69379ec72c",
+      "url": "https://github.com/pubky/pubky-nexus/blob/9a69379ec72c/.config/nextest.toml"
     }
   ],
   "snippet": {
-    "total": 6,
-    "pass": 6,
+    "total": 7,
+    "pass": 7,
     "fail": 0,
     "unverifiable": 0,
     "failing": []
   },
   "factCheck": {
-    "supported": 7,
-    "refuted": 0,
-    "caveated": 6,
+    "supported": 64,
+    "refuted": 1,
+    "caveated": 3,
     "unsupported": 0
   },
   "guardrailViolations": [],
-  "wordCount": 6513,
+  "wordCount": 10087,
   "substance": {
     "ok": true,
     "reasons": []

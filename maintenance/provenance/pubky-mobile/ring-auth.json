@@ -2,168 +2,154 @@
   "path": "skills/pubky-mobile/references/ring-auth.md",
   "role": "normal",
   "accept": true,
-  "generatedAt": "2026-11-12T08:25:14.580Z",
+  "generatedAt": "2026-12-02T15:16:35.688Z",
   "sourcesUsed": [
     {
       "repo": "pubky-ring",
-      "sha": "f2f8c2d6d715823db4c18780ece3ce809e4fa1b3"
+      "sha": "d8a0a6b682388d8574c3a03829918b360c63712d"
     },
     {
       "repo": "pubky-homeserver",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03"
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9"
     }
   ],
   "provenance": [
     {
       "anchor": "versions-and-drift",
       "repo": "pubky/pubky-ring",
-      "path": "ios/pubkyring.xcodeproj/project.pbxproj; android/app/build.gradle; package.json",
-      "sha": "f2f8c2d",
-      "url": "https://github.com/pubky/pubky-ring/blob/main/android/app/build.gradle"
+      "path": "android/app/build.gradle",
+      "sha": "d8a0a6b682388d8574c3a03829918b360c63712d",
+      "url": "https://github.com/pubky/pubky-ring/blob/d8a0a6b682388d8574c3a03829918b360c63712d/android/app/build.gradle#L105-L109"
     },
     {
       "anchor": "versions-and-drift",
-      "repo": "pubky/pubky-core-ffi",
-      "path": "Cargo.toml",
-      "sha": "cecd67c"
+      "repo": "pubky/pubky-homeserver",
+      "path": "docs/AUTH.md",
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/docs/AUTH.md#L81-L96"
     },
     {
       "anchor": "two-roles-pick-the-right-one",
       "repo": "pubky/react-native-pubky",
       "path": "README.md",
-      "sha": "0.15.0",
-      "url": "https://github.com/pubky/react-native-pubky/blob/main/README.md"
+      "sha": "e47862450427e9c1bbf762094019e22db5b8a994",
+      "url": "https://github.com/pubky/react-native-pubky/blob/e47862450427e9c1bbf762094019e22db5b8a994/README.md#L522-L545"
     },
     {
       "anchor": "request-a-scoped-grant-via-ring-primary-path",
       "repo": "pubky/react-native-pubky",
-      "path": "src/index.tsx",
-      "sha": "0.15.0",
-      "url": "https://github.com/pubky/react-native-pubky/blob/main/src/index.tsx"
-    },
-    {
-      "anchor": "require-a-specific-identity-spk",
-      "repo": "pubky/pubky-homeserver",
-      "path": "docs/AUTH.md; pubky-sdk/src/actors/auth/grant/builder.rs; pubky-sdk/bindings/js/pkg/README.md",
-      "sha": "v0.18.0",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/main/docs/AUTH.md"
+      "path": "README.md",
+      "sha": "e47862450427e9c1bbf762094019e22db5b8a994",
+      "url": "https://github.com/pubky/react-native-pubky/blob/e47862450427e9c1bbf762094019e22db5b8a994/README.md#L112-L128"
     },
     {
       "anchor": "require-a-specific-identity-spk",
       "repo": "pubky/pubky-ring",
-      "path": "src/utils/expectedSigner.ts; src/hooks/useDeepLinkHandler.ts",
-      "sha": "f2f8c2d",
-      "url": "https://github.com/pubky/pubky-ring/blob/main/src/utils/expectedSigner.ts"
+      "path": "src/utils/expectedSigner.ts",
+      "sha": "d8a0a6b682388d8574c3a03829918b360c63712d",
+      "url": "https://github.com/pubky/pubky-ring/blob/d8a0a6b682388d8574c3a03829918b360c63712d/src/utils/expectedSigner.ts"
     },
     {
       "anchor": "resumable-flows-survive-an-app-kill",
       "repo": "pubky/react-native-pubky",
-      "path": "README.md; src/index.tsx",
-      "sha": "0.15.0",
-      "url": "https://github.com/pubky/react-native-pubky/blob/main/src/index.tsx"
+      "path": "README.md",
+      "sha": "e47862450427e9c1bbf762094019e22db5b8a994",
+      "url": "https://github.com/pubky/react-native-pubky/blob/e47862450427e9c1bbf762094019e22db5b8a994/README.md#L547-L581"
     },
     {
       "anchor": "scoped-encryption-keys-e-pubky-016",
       "repo": "pubky/pubky-homeserver",
       "path": "docs/scoped-encryption-keys.md",
-      "sha": "v0.18.0",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/main/docs/scoped-encryption-keys.md"
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/docs/scoped-encryption-keys.md#L333-L353"
     },
     {
       "anchor": "scoped-encryption-keys-e-pubky-016",
-      "repo": "pubky/pubky-ring",
-      "path": "src/screens/ConfirmAuth.tsx; src/i18n/locales/en.json",
-      "sha": "f2f8c2d",
-      "url": "https://github.com/pubky/pubky-ring/blob/main/src/screens/ConfirmAuth.tsx"
-    },
-    {
-      "anchor": "store-and-revoke-the-grant_secret",
-      "repo": "pubky/pubky-homeserver",
-      "path": "docs/grant-session-lifecycle.md",
-      "sha": "v0.18.0",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/main/docs/grant-session-lifecycle.md"
-    },
-    {
-      "anchor": "store-and-revoke-the-grant_secret",
-      "repo": "pubky/pubky-ring",
-      "path": "src/components/PubkyDetail/AuthorizedGrantList.tsx; src/store/selectors/pubkySelectors.ts; docs/development.md",
-      "sha": "f2f8c2d",
-      "url": "https://github.com/pubky/pubky-ring/blob/main/docs/development.md#homeserver-setup-behavior"
-    },
-    {
-      "anchor": "deeplink-schemes-and-intents",
-      "repo": "pubky/pubky-ring",
-      "path": "docs/input-formats.md; src/utils/inputParser.ts",
-      "sha": "f2f8c2d",
-      "url": "https://github.com/pubky/pubky-ring/blob/main/docs/input-formats.md#links"
-    },
-    {
-      "anchor": "deeplink-schemes-and-intents",
-      "repo": "pubky/pubky-homeserver",
-      "path": "pubky-sdk/src/actors/auth/deep_links/query_params.rs; grant_relay_channel.rs; signup.rs (v0.16.1)",
-      "sha": "v0.16.1",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.16.1/pubky-sdk/src/actors/auth/deep_links/signup.rs"
-    },
-    {
-      "anchor": "deeplink-schemes-and-intents",
       "repo": "pubky/pubky-core-ffi",
-      "path": "src/keypair.rs; src/auth.rs",
+      "path": "src/grant_features.rs",
       "sha": "cecd67c",
-      "url": "https://github.com/pubky/pubky-core-ffi/blob/cecd67c/src/keypair.rs#L7-L11"
+      "url": "https://github.com/pubky/pubky-core-ffi/blob/cecd67c/src/grant_features.rs#L9-L13"
+    },
+    {
+      "anchor": "store-and-revoke-the-grant_secret",
+      "repo": "pubky/pubky-ring",
+      "path": "src/utils/grantOrder.ts",
+      "sha": "d8a0a6b682388d8574c3a03829918b360c63712d",
+      "url": "https://github.com/pubky/pubky-ring/blob/d8a0a6b682388d8574c3a03829918b360c63712d/src/utils/grantOrder.ts#L5-L17"
+    },
+    {
+      "anchor": "deeplink-schemes-and-intents",
+      "repo": "pubky/pubky-ring",
+      "path": "src/utils/inputParser.ts",
+      "sha": "d8a0a6b682388d8574c3a03829918b360c63712d",
+      "url": "https://github.com/pubky/pubky-ring/blob/d8a0a6b682388d8574c3a03829918b360c63712d/src/utils/inputParser.ts#L259-L420"
     },
     {
       "anchor": "x-callback-return-to-your-app",
       "repo": "pubky/pubky-ring",
-      "path": "src/screens/ConfirmAuth.tsx; src/utils/inputParser.ts",
-      "sha": "f2f8c2d",
-      "url": "https://github.com/pubky/pubky-ring/blob/main/src/screens/ConfirmAuth.tsx"
+      "path": "src/utils/inputParser.ts",
+      "sha": "d8a0a6b682388d8574c3a03829918b360c63712d",
+      "url": "https://github.com/pubky/pubky-ring/blob/d8a0a6b682388d8574c3a03829918b360c63712d/src/utils/inputParser.ts#L439-L459"
     },
     {
       "anchor": "cancellation-does-not-recall-a-grant",
       "repo": "pubky/pubky-ring",
       "path": "docs/security.md",
-      "sha": "f2f8c2d",
-      "url": "https://github.com/pubky/pubky-ring/blob/main/docs/security.md"
+      "sha": "d8a0a6b682388d8574c3a03829918b360c63712d",
+      "url": "https://github.com/pubky/pubky-ring/blob/d8a0a6b682388d8574c3a03829918b360c63712d/docs/security.md#L5-L15"
     },
     {
       "anchor": "what-ring-does-when-a-link-arrives-predicting-ux-and-timeouts",
       "repo": "pubky/pubky-ring",
-      "path": "src/screens/ConfirmAuth.tsx; src/components/AuthSummary.tsx; src/utils/pubky.ts; src/utils/actions/signupAction.ts; src/types/pubky.ts; src/store/selectors/settingsSelectors.ts",
-      "sha": "f2f8c2d",
-      "url": "https://github.com/pubky/pubky-ring/blob/main/src/utils/pubky.ts"
+      "path": "src/screens/ConfirmAuth.tsx",
+      "sha": "d8a0a6b682388d8574c3a03829918b360c63712d",
+      "url": "https://github.com/pubky/pubky-ring/blob/d8a0a6b682388d8574c3a03829918b360c63712d/src/screens/ConfirmAuth.tsx#L79-L253"
     },
     {
       "anchor": "qr-and-clipboard-input",
       "repo": "pubky/pubky-ring",
-      "path": "src/utils/inputParser.ts; src/utils/homeserverSignupInput.ts; docs/input-formats.md",
-      "sha": "f2f8c2d",
-      "url": "https://github.com/pubky/pubky-ring/blob/main/src/utils/inputParser.ts"
+      "path": "src/screens/AddPubkyScanner.tsx",
+      "sha": "d8a0a6b682388d8574c3a03829918b360c63712d",
+      "url": "https://github.com/pubky/pubky-ring/blob/d8a0a6b682388d8574c3a03829918b360c63712d/src/screens/AddPubkyScanner.tsx#L45-L58"
+    },
+    {
+      "anchor": "qr-and-clipboard-input",
+      "repo": "pubky/pubky-ring",
+      "path": "src/components/Camera/scanGate.ts",
+      "sha": "d8a0a6b682388d8574c3a03829918b360c63712d",
+      "url": "https://github.com/pubky/pubky-ring/blob/d8a0a6b682388d8574c3a03829918b360c63712d/src/components/Camera/scanGate.ts"
     },
     {
       "anchor": "key-migration-animated-qr-pubkyringmigrate",
       "repo": "pubky/pubky-ring",
       "path": "src/screens/MigrateQRCode.tsx",
-      "sha": "f2f8c2d",
-      "url": "https://github.com/pubky/pubky-ring/blob/main/src/screens/MigrateQRCode.tsx"
+      "sha": "d8a0a6b682388d8574c3a03829918b360c63712d",
+      "url": "https://github.com/pubky/pubky-ring/blob/d8a0a6b682388d8574c3a03829918b360c63712d/src/screens/MigrateQRCode.tsx#L132-L165"
     }
   ],
   "snippet": {
-    "total": 8,
-    "pass": 8,
+    "total": 4,
+    "pass": 4,
     "fail": 0,
     "unverifiable": 0,
     "failing": []
   },
   "factCheck": {
-    "supported": 40,
+    "supported": 31,
     "refuted": 0,
-    "caveated": 3,
+    "caveated": 9,
     "unsupported": 0
   },
   "guardrailViolations": [
-    "Mirrored API detail (CLAUDE.md §2/§4): the 17-line react-native-pubky 0.15.0 signature listing, the four full interface definitions (GrantSessionInfo, GrantInfo, GrantAuthFlowConfig, GrantAuthFlowState), and most of 'Resumable flows' (the global slot, poll/await/cancel semantics, saveGrantAuthFlow errors) duplicate skills/pubky-mobile/references/react-native.md, which already documents GrantAuthFlowState, the one process-global slot, poll semantics and a resumable snippet, and copy upstream src/index.tsx. These are drift-prone. Keep only the Ring-specific deltas (no expectedSigner, the Ring-relevant subset) and link react-native.md#resumable-cancellable-and-signup-grant-flows plus upstream index.tsx. This is pre-existing in the current ring-auth.md, so the reviewer may accept it, but it is the main canonical-not-copy exposure on this page."
+    "No planned or unshipped feature is presented as available. Backup restore, cloud backup, encrypted storage as a primitive, homeserver mirroring and delegated grants all carry explicit 'not shipped' or 'unreleased' wording, and the `/priv` README sample carries the full alpha caveat.",
+    "Minor `/priv` mention without the alpha caveat: in 'What Ring does when a link arrives', the sentence 'The scope label is the `/pub/<seg>/` or `/priv/<seg>/` path segment, so name your scope folder meaningfully' reads as scope-naming advice that covers `/priv`. Add '(`/priv` is alpha, not for production; see shipped-vs-planned.md)' or limit the advice to `/pub`.",
+    "Canonical-not-copy (CLAUDE.md §2 and §4), already present in the merged file: the 'Relay-channel rules for grant links' bullets (af/epk/secret rules) and the 'Required params' column of the intent table restate auth.md § `pubkyauth://` deep links, which the draft itself calls canonical. Keep only the Ring-specific transport check and the bare-z32 rule, and link for the rest.",
+    "Canonical-not-copy, already present in the merged file: the 'Keys are permanent' and 'Roll out in this order' bullets restate auth.md § Scoped encryption keys nearly verbatim. Reduce them to one line plus the link, keeping the Ring-specific switch and 413 points.",
+    "No provenance: 'If you generate frames, keep the cycle well under 2 s (Ring uses 600 ms)' is authored advice with no upstream source, and it misdescribes Ring's own timing (200 ms easing to 600 ms per frame).",
+    "Mislabeled provenance: the migrate snippet is called a 'Byte copy' but is whitespace-normalised with the JSX collapsed into a comment; the `SessionInfo` fields are attributed to commit `91e0fcc`, which is only the 0.14.1 version-bump commit (the fields were added in `19b10fd`, #43).",
+    "Public-key string usage is correct throughout: bare z32 via `publicKey.z32()` for `spk`, `hs`, `cpk` and `session.pubky`; `pubky<z32>` is treated only as the display form. No stable-sounding claim about Nexus `/v0` or the `/pub` layout was found."
   ],
-  "wordCount": 4772,
+  "wordCount": 5403,
   "substance": {
     "ok": true,
     "reasons": []

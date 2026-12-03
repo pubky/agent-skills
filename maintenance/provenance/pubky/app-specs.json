@@ -2,11 +2,11 @@
   "path": "skills/pubky/references/app-specs.md",
   "role": "canonical",
   "accept": true,
-  "generatedAt": "2026-11-12T09:13:58.784Z",
+  "generatedAt": "2026-12-02T15:16:35.688Z",
   "sourcesUsed": [
     {
       "repo": "pubky-app-specs",
-      "sha": "86a561e8485b3a0525661c7fb52ba72f5c17b70e"
+      "sha": "5de9d05f555418830f1fadba8a36988ed98e01bf"
     },
     {
       "repo": "pubky-ai-kit",
@@ -14,7 +14,7 @@
     },
     {
       "repo": "npm:pubky-app-specs",
-      "sha": "86a561e8485b3a0525661c7fb52ba72f5c17b70e"
+      "sha": "5de9d05f555418830f1fadba8a36988ed98e01bf"
     }
   ],
   "provenance": [
@@ -22,230 +22,151 @@
       "anchor": "scope-and-stability",
       "repo": "pubky/pubky-app-specs",
       "path": "Cargo.toml",
-      "sha": "86a561e8485b3a0525661c7fb52ba72f5c17b70e",
-      "url": "https://github.com/pubky/pubky-app-specs/blob/main/Cargo.toml"
+      "sha": "5de9d05f555418830f1fadba8a36988ed98e01bf",
+      "url": "https://github.com/pubky/pubky-app-specs/commit/5de9d05f555418830f1fadba8a36988ed98e01bf"
+    },
+    {
+      "anchor": "scope-and-stability",
+      "repo": "pubky/pubky-social-specs",
+      "path": "releases/tag/v1.0.0-rc.2",
+      "sha": "v1.0.0-rc.2",
+      "url": "https://github.com/pubky/pubky-social-specs/releases/tag/v1.0.0-rc.2"
     },
     {
       "anchor": "scope-and-stability",
       "repo": "pubky/pubky-nexus",
       "path": "Cargo.toml",
-      "sha": "b043426",
+      "sha": "9a69379e",
       "url": "https://github.com/pubky/pubky-nexus/blob/main/Cargo.toml"
-    },
-    {
-      "anchor": "paths-and-uris",
-      "repo": "pubky/pubky-app-specs",
-      "path": "src/constants.rs",
-      "sha": "86a561e8485b3a0525661c7fb52ba72f5c17b70e",
-      "url": "https://github.com/pubky/pubky-app-specs/blob/main/src/constants.rs"
     },
     {
       "anchor": "paths-and-uris",
       "repo": "pubky/pubky-nexus",
       "path": "nexus-watcher/src/events/mod.rs",
-      "sha": "b043426",
-      "url": "https://github.com/pubky/pubky-nexus/blob/main/nexus-watcher/src/events/mod.rs"
-    },
-    {
-      "anchor": "paths-and-uris",
-      "repo": "pubky/pubky-nexus",
-      "path": "nexus-watcher/src/events/event.rs",
-      "sha": "b043426",
-      "url": "https://github.com/pubky/pubky-nexus/blob/main/nexus-watcher/src/events/event.rs"
+      "sha": "9a69379e",
+      "url": "https://github.com/pubky/pubky-nexus/tree/main/nexus-watcher/src/events"
     },
     {
       "anchor": "pubkyid-raw-z32-only",
       "repo": "pubky/pubky-app-specs",
       "path": "src/types.rs",
-      "sha": "86a561e8485b3a0525661c7fb52ba72f5c17b70e",
-      "url": "https://github.com/pubky/pubky-app-specs/blob/main/src/types.rs"
+      "sha": "86a561e",
+      "url": "https://github.com/pubky/pubky-app-specs/blob/v0.8.1/src/types.rs"
     },
     {
       "anchor": "uri-helpers",
       "repo": "pubky/pubky-app-specs",
       "path": "src/uri/",
-      "sha": "86a561e8485b3a0525661c7fb52ba72f5c17b70e",
-      "url": "https://github.com/pubky/pubky-app-specs/tree/main/src/uri"
-    },
-    {
-      "anchor": "uri-helpers",
-      "repo": "pubky/pubky-nexus",
-      "path": "nexus-watcher/src/events/handlers/tag.rs",
-      "sha": "b043426",
-      "url": "https://github.com/pubky/pubky-nexus/blob/main/nexus-watcher/src/events/handlers/tag.rs"
+      "sha": "86a561e",
+      "url": "https://github.com/pubky/pubky-app-specs/tree/v0.8.1/src/uri"
     },
     {
       "anchor": "object-ids",
       "repo": "pubky/pubky-app-specs",
       "path": "src/traits.rs",
-      "sha": "86a561e8485b3a0525661c7fb52ba72f5c17b70e",
-      "url": "https://github.com/pubky/pubky-app-specs/blob/main/src/traits.rs"
-    },
-    {
-      "anchor": "object-ids",
-      "repo": "pubky/pubky-app-specs",
-      "path": "src/common.rs",
-      "sha": "86a561e8485b3a0525661c7fb52ba72f5c17b70e",
-      "url": "https://github.com/pubky/pubky-app-specs/blob/main/src/common.rs"
+      "sha": "86a561e",
+      "url": "https://github.com/pubky/pubky-app-specs/blob/v0.8.1/src/traits.rs"
     },
     {
       "anchor": "validation-lifecycle",
       "repo": "pubky/pubky-app-specs",
       "path": "src/traits.rs",
-      "sha": "86a561e8485b3a0525661c7fb52ba72f5c17b70e",
-      "url": "https://github.com/pubky/pubky-app-specs/blob/main/src/traits.rs"
+      "sha": "5de9d05f555418830f1fadba8a36988ed98e01bf",
+      "url": "https://github.com/pubky/pubky-app-specs/blob/5de9d05f555418830f1fadba8a36988ed98e01bf/src/traits.rs#L95-L108"
     },
     {
-      "anchor": "pubkyappuser",
+      "anchor": "models",
       "repo": "pubky/pubky-app-specs",
-      "path": "src/models/user.rs",
-      "sha": "86a561e8485b3a0525661c7fb52ba72f5c17b70e",
-      "url": "https://github.com/pubky/pubky-app-specs/blob/main/src/models/user.rs"
-    },
-    {
-      "anchor": "pubkyappuser",
-      "repo": "pubky/pubky-app-specs",
-      "path": "README.md",
-      "sha": "86a561e8485b3a0525661c7fb52ba72f5c17b70e",
-      "url": "https://github.com/pubky/pubky-app-specs/blob/main/README.md"
-    },
-    {
-      "anchor": "pubkyapppost",
-      "repo": "pubky/pubky-app-specs",
-      "path": "src/models/post/mod.rs",
-      "sha": "86a561e8485b3a0525661c7fb52ba72f5c17b70e",
-      "url": "https://github.com/pubky/pubky-app-specs/blob/main/src/models/post/mod.rs"
-    },
-    {
-      "anchor": "pubkyapppost",
-      "repo": "pubky/pubky-app-specs",
-      "path": "src/wasm.rs",
-      "sha": "86a561e8485b3a0525661c7fb52ba72f5c17b70e",
-      "url": "https://github.com/pubky/pubky-app-specs/blob/main/src/wasm.rs"
-    },
-    {
-      "anchor": "pubkyapppost",
-      "repo": "pubky/pubky-app-specs",
-      "path": "pkg/example.js",
-      "sha": "86a561e8485b3a0525661c7fb52ba72f5c17b70e",
-      "url": "https://github.com/pubky/pubky-app-specs/blob/main/pkg/example.js"
-    },
-    {
-      "anchor": "lock-optional-since-060",
-      "repo": "pubky/pubky-app",
-      "path": "docs/locks.md",
-      "sha": "292587b7",
-      "url": "https://github.com/pubky/pubky-app/blob/dev/docs/locks.md"
+      "path": "src/models/",
+      "sha": "86a561e",
+      "url": "https://github.com/pubky/pubky-app-specs/tree/v0.8.1/src/models"
     },
     {
       "anchor": "pubkyapptag",
       "repo": "pubky/pubky-app-specs",
       "path": "src/models/tag.rs",
-      "sha": "86a561e8485b3a0525661c7fb52ba72f5c17b70e",
-      "url": "https://github.com/pubky/pubky-app-specs/blob/main/src/models/tag.rs"
+      "sha": "5de9d05f555418830f1fadba8a36988ed98e01bf",
+      "url": "https://github.com/pubky/pubky-app-specs/blob/5de9d05f555418830f1fadba8a36988ed98e01bf/src/models/tag.rs#L143-L184"
+    },
+    {
+      "anchor": "tag-uri-length-cap-unreleased",
+      "repo": "pubky/pubky-app-specs",
+      "path": "src/models/tag.rs",
+      "sha": "5de9d05f555418830f1fadba8a36988ed98e01bf",
+      "url": "https://github.com/pubky/pubky-app-specs/blob/5de9d05f555418830f1fadba8a36988ed98e01bf/src/models/tag.rs#L162-L184"
+    },
+    {
+      "anchor": "pubkyappbookmark",
+      "repo": "pubky/pubky-app-specs",
+      "path": "src/models/bookmark.rs",
+      "sha": "5de9d05f555418830f1fadba8a36988ed98e01bf",
+      "url": "https://github.com/pubky/pubky-app-specs/blob/5de9d05f555418830f1fadba8a36988ed98e01bf/src/models/bookmark.rs#L82-L95"
     },
     {
       "anchor": "pubkyappfile-and-pubkyappblob",
       "repo": "pubky/pubky-app-specs",
       "path": "src/models/file.rs",
-      "sha": "86a561e8485b3a0525661c7fb52ba72f5c17b70e",
-      "url": "https://github.com/pubky/pubky-app-specs/blob/main/src/models/file.rs"
-    },
-    {
-      "anchor": "pubkyappfile-and-pubkyappblob",
-      "repo": "pubky/pubky-app-specs",
-      "path": "src/models/blob.rs",
-      "sha": "86a561e8485b3a0525661c7fb52ba72f5c17b70e",
-      "url": "https://github.com/pubky/pubky-app-specs/blob/main/src/models/blob.rs"
-    },
-    {
-      "anchor": "pubkyappfile-and-pubkyappblob",
-      "repo": "pubky/pubky-homeserver",
-      "path": "pubky-homeserver/src/constants.rs",
-      "sha": "main (post-#808, 2026-11-10)",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/main/pubky-homeserver/src/constants.rs"
+      "sha": "86a561e",
+      "url": "https://github.com/pubky/pubky-app-specs/blob/v0.8.1/src/models/file.rs"
     },
     {
       "anchor": "pubkyappfeed",
       "repo": "pubky/pubky-app-specs",
-      "path": "src/models/feed.rs",
-      "sha": "86a561e8485b3a0525661c7fb52ba72f5c17b70e",
-      "url": "https://github.com/pubky/pubky-app-specs/blob/main/src/models/feed.rs"
-    },
-    {
-      "anchor": "pubkyappfeed",
-      "repo": "pubky/pubky-app-specs",
-      "path": "pkg/test.js",
-      "sha": "86a561e8485b3a0525661c7fb52ba72f5c17b70e",
-      "url": "https://github.com/pubky/pubky-app-specs/blob/main/pkg/test.js"
-    },
-    {
-      "anchor": "pubkyapplastread",
-      "repo": "pubky/pubky-app-specs",
-      "path": "src/models/last_read.rs",
-      "sha": "86a561e8485b3a0525661c7fb52ba72f5c17b70e",
-      "url": "https://github.com/pubky/pubky-app-specs/blob/main/src/models/last_read.rs"
+      "path": "pkg/example.js",
+      "sha": "86a561e",
+      "url": "https://github.com/pubky/pubky-app-specs/blob/v0.8.1/pkg/example.js"
     },
     {
       "anchor": "validation-limits",
       "repo": "pubky/pubky-app-specs",
       "path": "src/limits.rs",
-      "sha": "86a561e8485b3a0525661c7fb52ba72f5c17b70e",
-      "url": "https://github.com/pubky/pubky-app-specs/blob/main/src/limits.rs"
-    },
-    {
-      "anchor": "validation-limits",
-      "repo": "pubky/pubky-app-specs",
-      "path": "pkg/README.md",
-      "sha": "86a561e8485b3a0525661c7fb52ba72f5c17b70e",
-      "url": "https://github.com/pubky/pubky-app-specs/blob/main/pkg/README.md"
+      "sha": "5de9d05f555418830f1fadba8a36988ed98e01bf",
+      "url": "https://github.com/pubky/pubky-app-specs/blob/5de9d05f555418830f1fadba8a36988ed98e01bf/src/limits.rs#L34-L37"
     },
     {
       "anchor": "the-deleted-keyword",
-      "repo": "pubky/pubky-nexus",
-      "path": "nexus-watcher/src/events/handlers/post.rs",
-      "sha": "b043426",
-      "url": "https://github.com/pubky/pubky-nexus/blob/main/nexus-watcher/src/events/handlers/post.rs"
+      "repo": "pubky/pubky-app-specs",
+      "path": "src/models/post.rs",
+      "sha": "86a561e",
+      "url": "https://github.com/pubky/pubky-app-specs/tree/v0.8.1/src/models"
     },
     {
       "anchor": "builder-and-crate-apis",
       "repo": "pubky/pubky-app-specs",
-      "path": "src/lib.rs",
-      "sha": "86a561e8485b3a0525661c7fb52ba72f5c17b70e",
-      "url": "https://github.com/pubky/pubky-app-specs/blob/main/src/lib.rs"
-    },
-    {
-      "anchor": "doc-vs-code-drift",
-      "repo": "pubky/pubky-ai-kit",
-      "path": "pubky-dev-context.md",
-      "sha": "main",
-      "url": "https://github.com/pubky/pubky-ai-kit/blob/main/pubky-dev-context.md"
+      "path": "pkg/README.md",
+      "sha": "86a561e",
+      "url": "https://github.com/pubky/pubky-app-specs/blob/v0.8.1/pkg/README.md"
     },
     {
       "anchor": "doc-vs-code-drift",
       "repo": "pubky/pubky-app-specs",
       "path": "SPEC.md",
-      "sha": "86a561e8485b3a0525661c7fb52ba72f5c17b70e",
-      "url": "https://github.com/pubky/pubky-app-specs/blob/main/SPEC.md"
+      "sha": "5de9d05f555418830f1fadba8a36988ed98e01bf",
+      "url": "https://github.com/pubky/pubky-app-specs/blob/5de9d05f555418830f1fadba8a36988ed98e01bf/SPEC.md#pubkyapptag"
+    },
+    {
+      "anchor": "doc-vs-code-drift",
+      "repo": "pubky/pubky-ai-kit",
+      "path": "pubky-dev-context.md",
+      "sha": "5654d0d272189aee00cd8e11c1ecb45dcc09a04a",
+      "url": "https://github.com/pubky/pubky-ai-kit/blob/5654d0d272189aee00cd8e11c1ecb45dcc09a04a/pubky-dev-context.md"
     }
   ],
   "snippet": {
-    "total": 9,
-    "pass": 9,
+    "total": 10,
+    "pass": 10,
     "fail": 0,
     "unverifiable": 0,
     "failing": []
   },
   "factCheck": {
-    "supported": 34,
+    "supported": 21,
     "refuted": 0,
-    "caveated": 2,
+    "caveated": 3,
     "unsupported": 0
   },
-  "guardrailViolations": [
-    "Doc-vs-code drift table, last row: '`/priv` shipped as **alpha** in homeserver v0.10.0' says only 'alpha'. The guardrail requires the full caveat wherever /priv is documented: 'alpha, not for production, access-controlled but not encrypted from the operator'. The lock section has it; this row does not."
-  ],
-  "wordCount": 6525,
+  "guardrailViolations": [],
+  "wordCount": 7947,
   "substance": {
     "ok": true,
     "reasons": []

@@ -2,152 +2,151 @@
   "path": "skills/pubky/references/advanced-messaging-payments.md",
   "role": "normal",
   "accept": true,
-  "generatedAt": "2026-11-12T08:25:14.580Z",
+  "generatedAt": "2026-12-02T15:16:35.688Z",
   "sourcesUsed": [
     {
       "repo": "pubky-noise",
-      "sha": "2439e9e33a2bdbd210a328abfce48e06822d4e57"
+      "sha": "c138173796149c3d30cc2bbdb0ff5b06c3941a35"
     },
     {
       "repo": "paykit-rs",
-      "sha": "47f405e9f1efeb624078cc44386636e67654b6dd"
+      "sha": "5320c76237ca0cbedea2efa2bbaf0d9b5260c48a"
     }
   ],
   "provenance": [
     {
       "anchor": "status-and-guardrails-read-first",
-      "repo": "crates.io",
-      "path": "api/v1/crates/{pubky-noise,paykit-lib,paykit-sdk}/0.1.0/dependencies",
-      "sha": "checked-2026-11-12",
-      "url": "https://crates.io/api/v1/crates/paykit-lib/0.1.0/dependencies"
+      "repo": "pubky/pubky-noise",
+      "path": "pubky-noise/Cargo.toml",
+      "sha": "c138173796149c3d30cc2bbdb0ff5b06c3941a35",
+      "url": "https://github.com/pubky/pubky-noise/blob/c138173796149c3d30cc2bbdb0ff5b06c3941a35/pubky-noise/Cargo.toml#L1-L28"
     },
     {
       "anchor": "status-and-guardrails-read-first",
       "repo": "pubky/paykit-rs",
-      "path": "paykit-lib/Cargo.toml; SECURITY.md; README.md#homeserver-requirements",
-      "sha": "47f405e",
-      "url": "https://github.com/pubky/paykit-rs/blob/47f405e/paykit-lib/Cargo.toml"
+      "path": "paykit-lib/Cargo.toml",
+      "sha": "5320c76237ca0cbedea2efa2bbaf0d9b5260c48a",
+      "url": "https://github.com/pubky/paykit-rs/blob/5320c76237ca0cbedea2efa2bbaf0d9b5260c48a/paykit-lib/Cargo.toml#L3-L24"
     },
     {
-      "anchor": "when-to-reach-for-which",
+      "anchor": "status-and-guardrails-read-first",
       "repo": "pubky/paykit-rs",
-      "path": "README.md#library-crates",
-      "sha": "47f405e",
-      "url": "https://github.com/pubky/paykit-rs/blob/47f405e/README.md#library-crates"
+      "path": "README.md",
+      "sha": "5320c76237ca0cbedea2efa2bbaf0d9b5260c48a",
+      "url": "https://github.com/pubky/paykit-rs/blob/5320c76237ca0cbedea2efa2bbaf0d9b5260c48a/README.md#L26-L38"
+    },
+    {
+      "anchor": "status-and-guardrails-read-first",
+      "repo": "pubky/agent-skills",
+      "path": "skills/pubky/references/shipped-vs-planned.md",
+      "sha": "3977f41675cac8a2e24a0d311de45db0a8352ec6"
     },
     {
       "anchor": "pubky-noise-e2e-messaging",
       "repo": "pubky/pubky-noise",
       "path": "pubky-noise/README.md",
-      "sha": "17aed35",
-      "url": "https://github.com/pubky/pubky-noise/blob/17aed3577411410ddfd7fdf1254d4e56fbd3d6bf/pubky-noise/README.md"
-    },
-    {
-      "anchor": "pubky-noise-e2e-messaging (zeroize scoping)",
-      "repo": "pubky/pubky-noise",
-      "path": "pubky-noise/Cargo.toml; pubky-noise/README.md",
-      "sha": "2439e9e",
-      "url": "https://github.com/pubky/pubky-noise/compare/17aed35...2439e9e"
+      "sha": "v0.1.0",
+      "url": "https://github.com/pubky/pubky-noise/blob/v0.1.0/pubky-noise/README.md"
     },
     {
       "anchor": "sending-and-receiving-use-the-staged-api",
       "repo": "pubky/pubky-noise",
-      "path": "pubky-noise/README.md#quick-start",
-      "sha": "17aed35",
-      "url": "https://github.com/pubky/pubky-noise/blob/17aed3577411410ddfd7fdf1254d4e56fbd3d6bf/pubky-noise/README.md"
+      "path": "pubky-noise/README.md",
+      "sha": "c138173796149c3d30cc2bbdb0ff5b06c3941a35",
+      "url": "https://github.com/pubky/pubky-noise/blob/c138173796149c3d30cc2bbdb0ff5b06c3941a35/pubky-noise/README.md#L28-L80"
     },
     {
       "anchor": "session-snapshots-and-encrypted-backup",
       "repo": "pubky/pubky-noise",
-      "path": "pubky-noise/README.md#encrypted-homeserver-backup",
-      "sha": "17aed35",
-      "url": "https://github.com/pubky/pubky-noise/blob/17aed3577411410ddfd7fdf1254d4e56fbd3d6bf/pubky-noise/README.md#encrypted-homeserver-backup"
+      "path": "pubky-noise/README.md",
+      "sha": "v0.1.0",
+      "url": "https://github.com/pubky/pubky-noise/blob/v0.1.0/pubky-noise/README.md#encrypted-homeserver-backup"
     },
     {
       "anchor": "handshake-write-failures-and-errors",
       "repo": "pubky/pubky-noise",
-      "path": "pubky-noise/README.md#error-handling",
-      "sha": "17aed35",
-      "url": "https://github.com/pubky/pubky-noise/blob/17aed3577411410ddfd7fdf1254d4e56fbd3d6bf/pubky-noise/README.md#error-handling"
+      "path": "pubky-noise/README.md",
+      "sha": "c138173796149c3d30cc2bbdb0ff5b06c3941a35",
+      "url": "https://github.com/pubky/pubky-noise/blob/c138173796149c3d30cc2bbdb0ff5b06c3941a35/pubky-noise/README.md#L648-L738"
+    },
+    {
+      "anchor": "unreleased-on-master-request-bounds",
+      "repo": "pubky/pubky-noise",
+      "path": "pubky-noise/src/request_policy.rs",
+      "sha": "c138173796149c3d30cc2bbdb0ff5b06c3941a35",
+      "url": "https://github.com/pubky/pubky-noise/blob/c138173796149c3d30cc2bbdb0ff5b06c3941a35/pubky-noise/src/request_policy.rs#L21-L89"
+    },
+    {
+      "anchor": "unreleased-on-master-request-bounds",
+      "repo": "pubky/pubky-noise",
+      "path": "pubky-noise/src/lib.rs",
+      "sha": "c138173796149c3d30cc2bbdb0ff5b06c3941a35",
+      "url": "https://github.com/pubky/pubky-noise/blob/c138173796149c3d30cc2bbdb0ff5b06c3941a35/pubky-noise/src/lib.rs#L224-L227"
+    },
+    {
+      "anchor": "unreleased-on-master-request-bounds",
+      "repo": "pubky/pubky-noise",
+      "path": "e2e/src/tests/pubky_noise/request_bounds.rs",
+      "sha": "c138173796149c3d30cc2bbdb0ff5b06c3941a35",
+      "url": "https://github.com/pubky/pubky-noise/blob/c138173796149c3d30cc2bbdb0ff5b06c3941a35/e2e/src/tests/pubky_noise/request_bounds.rs#L136-L487"
     },
     {
       "anchor": "paykit-cross-app-payments",
       "repo": "pubky/paykit-rs",
-      "path": "paykit-sdk/README.md; README.md",
-      "sha": "47f405e",
-      "url": "https://github.com/pubky/paykit-rs/blob/47f405e/paykit-sdk/README.md"
-    },
-    {
-      "anchor": "paykit-cross-app-payments (republish_identity)",
-      "repo": "pubky/paykit-rs",
-      "path": "paykit-ffi/README.md#pubky-session-bootstrap",
-      "sha": "47f405e",
-      "url": "https://github.com/pubky/paykit-rs/blob/47f405e/paykit-ffi/README.md#pubky-session-bootstrap"
-    },
-    {
-      "anchor": "storage-layout-app-scoped",
-      "repo": "pubky/paykit-rs",
-      "path": "paykit-lib/README.md",
-      "sha": "47f405e",
-      "url": "https://github.com/pubky/paykit-rs/blob/47f405e/paykit-lib/README.md"
+      "path": "paykit-sdk/README.md",
+      "sha": "5320c76237ca0cbedea2efa2bbaf0d9b5260c48a",
+      "url": "https://github.com/pubky/paykit-rs/blob/5320c76237ca0cbedea2efa2bbaf0d9b5260c48a/paykit-sdk/README.md"
     },
     {
       "anchor": "public-payment-endpoints",
       "repo": "pubky/paykit-rs",
-      "path": "paykit-lib/README.md#quick-start",
-      "sha": "47f405e",
-      "url": "https://github.com/pubky/paykit-rs/blob/47f405e/paykit-lib/README.md"
+      "path": "paykit-lib/README.md",
+      "sha": "5320c76237ca0cbedea2efa2bbaf0d9b5260c48a",
+      "url": "https://github.com/pubky/paykit-rs/blob/5320c76237ca0cbedea2efa2bbaf0d9b5260c48a/paykit-lib/README.md"
     },
     {
       "anchor": "encrypted-link-private-channel",
       "repo": "pubky/paykit-rs",
       "path": "paykit-lib/README.md",
-      "sha": "47f405e",
-      "url": "https://github.com/pubky/paykit-rs/blob/47f405e/paykit-lib/README.md"
+      "sha": "5320c76237ca0cbedea2efa2bbaf0d9b5260c48a",
+      "url": "https://github.com/pubky/paykit-rs/blob/5320c76237ca0cbedea2efa2bbaf0d9b5260c48a/paykit-lib/README.md"
     },
     {
       "anchor": "private-messages-payment-requests-allowances-receipts",
       "repo": "pubky/paykit-rs",
-      "path": "paykit-lib/README.md; CHANGELOG.md#unreleased; specs/",
-      "sha": "47f405e",
-      "url": "https://github.com/pubky/paykit-rs/blob/47f405e/CHANGELOG.md"
+      "path": "CHANGELOG.md",
+      "sha": "5320c76237ca0cbedea2efa2bbaf0d9b5260c48a",
+      "url": "https://github.com/pubky/paykit-rs/blob/5320c76237ca0cbedea2efa2bbaf0d9b5260c48a/CHANGELOG.md#L8-L60"
     },
     {
       "anchor": "mobile-bindings-paykit-ffi-paykit-react-native",
       "repo": "pubky/paykit-rs",
-      "path": "paykit-react-native/README.md#security; README.md#development; CHANGELOG.md",
-      "sha": "47f405e",
-      "url": "https://github.com/pubky/paykit-rs/blob/47f405e/paykit-react-native/README.md#security"
-    },
-    {
-      "anchor": "mobile-bindings-paykit-ffi-paykit-react-native (npm 404)",
-      "repo": "npm registry",
-      "path": "@synonymdev/react-native-paykit",
-      "sha": "checked-2026-11-12",
-      "url": "https://registry.npmjs.org/@synonymdev%2freact-native-paykit"
+      "path": "paykit-react-native/README.md",
+      "sha": "5320c76237ca0cbedea2efa2bbaf0d9b5260c48a",
+      "url": "https://github.com/pubky/paykit-rs/blob/5320c76237ca0cbedea2efa2bbaf0d9b5260c48a/paykit-react-native/README.md"
     },
     {
       "anchor": "upstream-sources-of-truth",
       "repo": "pubky/agent-skills",
-      "path": "skills/pubky/references/{shipped-vs-planned,concepts,sdk-rust,auth}.md; skills/pubky-mobile/references/{native-ffi,react-native}.md",
-      "sha": "038f17c"
+      "path": "skills/pubky/references/sdk-rust.md",
+      "sha": "3977f41675cac8a2e24a0d311de45db0a8352ec6"
     }
   ],
   "snippet": {
-    "total": 5,
-    "pass": 5,
+    "total": 7,
+    "pass": 7,
     "fail": 0,
     "unverifiable": 0,
     "failing": []
   },
   "factCheck": {
-    "supported": 10,
-    "refuted": 1,
+    "supported": 27,
+    "refuted": 0,
     "caveated": 2,
     "unsupported": 0
   },
   "guardrailViolations": [],
-  "wordCount": 6550,
+  "wordCount": 8738,
   "substance": {
     "ok": true,
     "reasons": []

@@ -3,17 +3,18 @@
 How a mobile app gets a capability-scoped **grant** from the **Pubky Ring** authenticator without
 ever holding the user's key. This page covers Ring-specific behavior: deeplinks, x-callbacks, QR and
 animated migrate-frame input, scoped encryption keys, the expected signer (`spk`) and revocation.
-For shared protocol, follow these links:
+Shared protocol lives elsewhere:
 
-- **Grant model, relays, `pubkyauth://` intent table, authenticator side:**
+- **Grant model, relays, `pubkyauth://` intent and parameter table, authenticator side:**
   [`auth.md` § Grant auth model](../../pubky/references/auth.md#grant-auth-model),
   [§ Relays](../../pubky/references/auth.md#relays),
   [§ deep links](../../pubky/references/auth.md#pubkyauth-deep-links),
   [§ Authenticator side](../../pubky/references/auth.md#authenticator-side-approving-requests).
-  `auth.md` may lag the newest SDK. For `spk` (`pubky` 0.18.0), see
-  [§ Require a specific identity](#require-a-specific-identity-spk) and upstream
-  [`docs/AUTH.md`](https://github.com/pubky/pubky-homeserver/blob/main/docs/AUTH.md). For `af`,
-  `epk` and `e`, see upstream
+- **`spk` semantics and the JS/Rust API:**
+  [`auth.md` § Require a specific identity](../../pubky/references/auth.md#require-a-specific-identity-spk).
+  This page keeps only the Ring and React Native specifics ([below](#require-a-specific-identity-spk)).
+- **`af`, `epk` and `e`:** [`auth.md` § Scoped encryption keys](../../pubky/references/auth.md#scoped-encryption-keys)
+  and upstream
   [`docs/scoped-encryption-keys.md`](https://github.com/pubky/pubky-homeserver/blob/main/docs/scoped-encryption-keys.md).
 - **Capability syntax, and why to avoid root `/:rw`:** [`auth.md` § Capabilities](../../pubky/references/auth.md#capabilities).
 - **Identity, key string formats, homeserver model:** [`concepts.md`](../../pubky/references/concepts.md).
@@ -38,33 +39,45 @@ Ring [`docs/input-formats.md`](https://github.com/pubky/pubky-ring/blob/main/doc
 
 ## Versions and drift
 
-- **Checked against Pubky Ring main `f2f8c2d` (2026-11-11).** Native version: iOS
-  `MARKETING_VERSION` **2.0.1**, Android `versionName "2.0"` (versionCode 29). `package.json` says
-  0.0.32, so do not read the app version from it. A store release may lag `main`.
+- **Checked against Pubky Ring main `d8a0a6b` (2026-11-30).** Native version: iOS
+  `MARKETING_VERSION` **2.1** (build 7), Android `versionName "2.1"` (versionCode 32).
+  `package.json` says 0.0.32, so do not read the app version from it.
+- **Latest release: [v2.1](https://github.com/pubky/pubky-ring/releases/tag/v2.1)** (GitHub release
+  2026-11-25, APK assets; store rollout not checked). Everything here is in v2.1 unless marked
+  **main only**.
+  - First released in v2.1: `spk` (#400), selective encryption approval (#387), the auth flow
+    redesign (#401), optional device authentication (#402), developer settings restricted to
+    development builds (#393), and removal of the identity notice from auth views (#407). **v2.0 and
+    older have none of these**, so users who have not updated see a different consent flow and
+    ignore `spk`.
+  - **Main only (7 commits after v2.1, in no release):** the QR scan gate (`2a681d2`), Authorized
+    Apps ordering (`b763d80`), stable default pubky names (`d8a0a6b`) and an iOS scanner freeze fix
+    (`67b5343`). The rest are a dependency bump and merge commits.
 - Ring pins **`@synonymdev/react-native-pubky` 0.15.0** (still npm `latest`; no newer RN release).
-  It wraps `pubky-core-ffi` `cecd67c`, which pins `pubky` **0.16.1**.
+  It is built from `pubky-core-ffi` (head `cecd67c`, which locks `pubky` **0.16.1**). RN ships
+  prebuilt binaries and pins no FFI commit, so the exact FFI commit is an inference.
 - crates.io `pubky` and npm `@synonymdev/pubky` are at **0.18.0** (2026-11-09). `spk` first ships
   there, so **RN apps do not have it yet** ([below](#require-a-specific-identity-spk)).
-- **Snippet status:** `pubky-knowledge-base-v2` has no RN or Ring snippets, so nothing here is
-  KB-CI-verified. The RN snippets **type-check under strict `tsc` against the published 0.15.0
-  typings** and were **not run** (native bridge). The JS `spk` snippet was **executed against a
-  local testnet**. Everything is pre-1.0. If this page disagrees with your installed typings, trust
-  the typings.
-- **Ring's README is user-facing only.** The integration reference is
+- **Snippet status:** `pubky-knowledge-base-v2` has no RN or Ring snippets, and
+  `pubky-homeserver/examples` has only `javascript` and `rust`, so nothing here is KB-CI-verified. The
+  RN snippets **type-check under strict `tsc` against the published 0.15.0 typings** and were **not
+  run** (native bridge). Everything is pre-1.0. If this page disagrees with your installed typings,
+  trust the typings.
+- **Ring's README is user-facing only** (install links: App Store, Google Play `to.pubky.ring`,
+  GitHub APKs). The integration reference is
   [`docs/input-formats.md`](https://github.com/pubky/pubky-ring/blob/main/docs/input-formats.md).
   Where that doc and Ring's code disagree, this page says so (`secret_export`, legacy direct signup,
   nested callbacks).
-- **`docs/AUTH.md`** documents the x-callback params and `spk`. Otherwise it still describes only the
-  legacy `pubkyauth:///?relay&caps&secret` URL and legacy `AuthToken`. It does not mention `cid`,
-  `cpk`, `af` or `epk`.
-- **Not released, do not use:** delegated (parent/child) grants
-  ([`docs/delegated-grants.md`](https://github.com/pubky/pubky-homeserver/blob/main/docs/delegated-grants.md),
-  homeserver `8612a64`) are on homeserver `main` only, in no release (not in v0.18.0), and Ring does
-  not support them.
-- **Removed:** Ring `9d1a888` (2026-09-22) deleted the `pubkyring://session?x-success=…` root-grant
-  hand-off. Use the scoped grant flow.
-- To check whether a release contains a commit, run `git merge-base --is-ancestor <commit> <tag>`
-  against fetched tags, or check crates.io. A local clone may have only old tags.
+- **`docs/AUTH.md`** documents the x-callback params and `spk` (its `spk` section names
+  `signin_grant` and the grant exchange). Otherwise it describes only the legacy
+  `pubkyauth:///?relay&caps&secret` URL and legacy `AuthToken`. It does not describe the grant model,
+  `cid`, `cpk`, `af`, `epk`, `e` or `parent_grant`.
+- **Not released, do not use:** delegated (parent/child) grants and the `pubkyauth://parent_grant`
+  link. Homeserver and SDK support are on `main` only (not in 0.18.0), and **Ring has no handling
+  for them** at `d8a0a6b`. See
+  [`auth.md` § Unreleased: parent and child grants](../../pubky/references/auth.md#unreleased-parent-and-child-grants).
+- **Removed:** Ring `9d1a888` (2026-09-22, already absent in v2.0) deleted the
+  `pubkyring://session?x-success=…` root-grant hand-off. Use the scoped grant flow.
 
 ## Two roles: pick the right one
 
@@ -93,7 +106,7 @@ const authRes = await authWithCapabilities(
 - The approved string is comma-separated `scope:actions`. An empty string authenticates with no
   capabilities.
 - The request must cover every approved scope and action. You may narrow scopes and drop actions,
-  including `e`. Native validation rejects a malformed or excessive approval before anything reaches
+  including `e`. The SDK rejects a selection outside the original request before anything reaches
   the relay.
 - Client identity, relay channel and approval format stay as the link requested
   ([`scoped-encryption-keys.md` § Select capabilities](https://github.com/pubky/pubky-homeserver/blob/main/docs/scoped-encryption-keys.md#select-capabilities-on-the-signing-device)).
@@ -101,8 +114,8 @@ const authRes = await authWithCapabilities(
 ## Request a scoped grant via Ring (primary path)
 
 The react-native-pubky 0.15.0 README `startAuthFlow`/`awaitAuthApproval` example with the cookie
-variants removed. Type-checked strict against 0.15.0 (inside an async function, because of the
-top-level `return`); not run.
+variants removed (an authored trim, not a byte copy). Type-checked strict against 0.15.0 (inside an
+async function, because of the top-level `return`); not run.
 
 ```react-native
 import { startAuthFlow, awaitAuthApproval } from '@synonymdev/react-native-pubky';
@@ -135,8 +148,8 @@ authenticators, `parseDeepLink`, `parseAuthUrl`, `auth`, `authWithCapabilities`.
 Ring-relevant type facts (0.15.0):
 
 - `SessionInfo` is `GrantSessionInfo`. Its `homeserver`, `client_id`, `grant_id`,
-  `token_expires_at`, `grant_expires_at` and `created_at` fields were added in **0.14.1** (`91e0fcc`).
-  `pubky` and `homeserver` are **bare z32**.
+  `token_expires_at`, `grant_expires_at` and `created_at` fields were added in `19b10fd` (#43) and
+  released in **0.14.1**. `pubky` and `homeserver` are **bare z32**.
 - `GrantInfo.capabilities` (from `listGrants`) is one comma-joined **string**, not an array.
 - `GrantAuthFlowConfig` has **no** `expectedSigner` field. Setting `homeserver` selects signup.
   `approvalFormat` is `'bareGrant' | 'signedApprovalV1'`. `xSource`/`xSuccess`/`xError`/`xCancel`
@@ -148,7 +161,8 @@ Gotchas:
 
 - **`clientId`:** see [`auth.md` § Grant auth model](../../pubky/references/auth.md#grant-auth-model).
   Ring **does not show it on the consent sheet**. It does show it in the Authorized Apps list, the
-  grant detail screen and the revoke sheet, so keep it stable and human-readable.
+  grant detail screen and the revoke sheet, so keep it stable, human-readable and **consistently
+  cased** ([ordering](#store-and-revoke-the-grant_secret)).
 - **The simple helper is fixed.** `startAuthFlow`/`startGrantAuthFlow` always use the SDK default
   relay, the `signin` kind and the bare-grant format. Use `startGrantAuthFlowWithConfig` to pick a
   relay, sign up through the flow (`homeserver`/`signupToken`), request `signedApprovalV1`, attach
@@ -163,61 +177,40 @@ Gotchas:
 
 ## Require a specific identity (`spk`)
 
-`spk` on `pubkyauth://signin_grant` names the identity that must approve. The semantics are
-canonical in [`docs/AUTH.md`](https://github.com/pubky/pubky-homeserver/blob/main/docs/AUTH.md):
+`spk` on `pubkyauth://signin_grant` names the identity that must approve. Semantics, privacy
+tradeoffs and the JS/Rust API (`expectedSigner` / `.expected_signer(..)`, `pubky` and
+`@synonymdev/pubky` **0.18.0+**) are canonical in
+[`auth.md` § Require a specific identity](../../pubky/references/auth.md#require-a-specific-identity-spk).
+In short: it is a constraint, not a hint; sign-in only; the value is the bare 52-char z32 key
+(`publicKey.z32()`), never `pubky<z32>` or `pk:<z32>`; send it only when the app already knows the
+user.
 
-- The value must be exactly the canonical 52-char z-base-32 key (`publicKey.z32()`). Prefixed forms
-  (`pubky…`, `pk:…`), URL-shaped values and noncanonical encodings are rejected. At most one `spk`.
-- It is a **constraint, not a hint**. The authenticator uses that key or nothing. The app's flow
-  rejects an approval whose `iss` differs, before the grant exchange and also after a restore. The
-  user is still asked to approve.
-- Authenticators that predate `spk` ignore it and show their picker. The app-side check then rejects
-  an approval from any other key.
-- **Accepted tradeoffs:** any app can name any pubky. An authenticator with several keys opens the
-  named one without asking, so the user must notice which account was chosen. An app can **probe
-  whether Ring holds a key**: a held key leads to the consent screen, then `x-cancel` on deny or
-  timeout; a missing key leads to a local error and **no callback**.
-
-**SDK support:** `pubky` 0.18.0 and `@synonymdev/pubky` 0.18.0 only. Rust:
-`GrantAuthFlowBuilder::expected_signer(self, public_key: PublicKey) -> Self`. JS: the
-`expectedSigner` option of `startGrantAuthFlow` (parsed links expose
-`SigninGrantDeepLink.expectedSigner`). Sign-up flows reject it (`an expected signer applies to
-sign-in flows only`). **Web/JS** form, verbatim from the
-[JS SDK README § Require the signed-in identity](https://github.com/pubky/pubky-homeserver/blob/main/pubky-sdk/bindings/js/pkg/README.md):
-
-```js
-const flow = await pubky.startGrantAuthFlow(caps, AuthFlowKind.signin(), {
-  clientId: "my-cool-app.example",
-  expectedSigner: session.info.publicKey.z32(),
-});
-```
-
-Executed with `@synonymdev/pubky` 0.18.0 against a local testnet. The link carried the bare-z32
-`spk`, approval by the expected key produced a session for that pubky, and approval by another key
-was rejected (`this sign-in request is for a different key`). Needs **>= 0.18.0**. In TypeScript,
-type `caps` as `Capabilities`, because a plain `string` fails with TS2345. On `Pubky.testnet()` the
-flow still defaulted to the public relay `https://httprelay.pubky.app/inbox`, not the local one.
+**Which Ring honors it:** **v2.1 and later** (`59f1163`, PR #400). **v2.0 and older ignore `spk`**
+and show the picker, so the user can approve with another key. The app-side check in the 0.18.0 SDK
+then rejects that approval. Always handle the mismatch with a clear "sign in as X" message.
 
 **React Native cannot use `spk` yet.** react-native-pubky 0.15.0 wraps `pubky` 0.16.1 and has no
-`expectedSigner`. **Do not hand-append `&spk=` to an RN flow URL.** Ring would honor it, but the
+`expectedSigner`. **Do not hand-append `&spk=` to an RN flow URL.** Ring v2.1 would honor it, but the
 0.16.1 flow would not reject an approval from another key, so the app-side guarantee is missing.
 Instead, after approval compare `session.pubky` (bare z32) with the expected identity in **z32
 form**, and on a mismatch discard the grant (`signOut` it).
 
-**What Ring does with `spk`** (`59f1163`; code reading):
+**What Ring v2.1+ does with `spk`** (code reading):
 
-- Ring reads `spk` only on `signin_grant`. An empty, malformed (not `/^[z32]{51}[yo]$/`) or repeated
-  `spk` makes the whole link **Unknown**.
+- Ring reads `spk` only on `signin_grant`. An empty, malformed (not
+  `/^[ybndrfg8ejkmcpqxot1uwisza345h769]{51}[yo]$/`) or repeated `spk` makes the whole link
+  **Unknown**.
 - Ring reads `spk` from the still-encoded query, and it must equal the `spk` in the fully decoded URL
   that Ring signs. An `spk` hidden inside an encoded callback (`%26spk%3D`) invalidates the request.
 - Ring opens that pubky directly, with no picker, even when it holds several. If Ring lacks it, the
   toast is "Pubky not in this Ring". If Ring holds it but cannot authorize with it, the toast is
-  "Pubky not set up". **No fallback to another pubky and no x-callback** in either case, so set your
-  own timeout.
+  "Pubky not set up". The toast does not auto-hide. **No fallback to another pubky and no
+  x-callback** in either case, so set your own timeout. This also lets an app probe whether Ring
+  holds a key (an accepted upstream tradeoff).
 - The per-pubky scanner, the picker and Auto Auth refuse to sign a request for another pubky ("This
   request is for {pubky}. Approve it with that pubky.").
 - AUTH.md says the approval screen should show that the app chose the identity. Ring removed that
-  notice (`f2f8c2d`). Its consent shows only the identity row (name plus key).
+  notice (`f2f8c2d`, #407). Its consent shows only the identity row (name plus key).
 - For `signup_grant`, Ring never carries `spk` into the rebuilt `signin_grant`.
 
 ## Resumable flows (survive an app kill)
@@ -289,34 +282,37 @@ delete `pendingFlow`, so stale PoP and HPKE secrets do not stay in storage.
 
 ## Scoped encryption keys (`e`, `pubky` 0.16+)
 
-The model and its risks are canonical upstream in
-[`docs/scoped-encryption-keys.md`](https://github.com/pubky/pubky-homeserver/blob/main/docs/scoped-encryption-keys.md)
-and in [`auth.md` § Scoped encryption keys](../../pubky/references/auth.md#scoped-encryption-keys);
-RN API: [`react-native.md`](./react-native.md#custom-grant-proofs-and-scoped-encryption-keys). For a
-Ring integration:
+Model, risks, permanence (revocation does not take keys back; `e` on a directory covers every file
+below it) and the rollout order (homeservers, then signers, then apps; no fallback to a bare grant)
+are canonical in [`auth.md` § Scoped encryption keys](../../pubky/references/auth.md#scoped-encryption-keys)
+and upstream
+[`docs/scoped-encryption-keys.md`](https://github.com/pubky/pubky-homeserver/blob/main/docs/scoped-encryption-keys.md);
+RN API: [`react-native.md`](./react-native.md#custom-grant-proofs-and-scoped-encryption-keys).
+Request the narrowest scope. For a Ring integration:
 
 - Request `e` on a scope (for example `/pub/chat/:rwe`) **and** set
   `approvalFormat: 'signedApprovalV1'`. Without it, `startGrantAuthFlowWithConfig` fails with
-  `encryption key permission requires af=v1` and produces no link.
+  `encryption key permission requires af=v1` and produces no link. Ring v2.0 and older cannot open
+  `af=v1` links.
 - After approval, `grantEncryptionKeyScopes(grant_secret)` returns `null` for a bare grant and `[]`
   for a signed approval with no keys. `deriveGrantEncryptionKey(grant_secret, path)` returns a
-  32-byte base64 key for an approved **file** path, `null` for a bare grant, and fails with
-  `OutsideScope` or `DirectoryPath` for an unapproved or directory path.
-- **Ring has one "Allow access to encrypted data" switch for the whole request, default ON, and it
-  renders only in the "Show Details" view** (setting `alwaysShowAuthDetails`, default off). A user
-  who swipes from the default summary **approves the full request, including `e`, without seeing the
-  switch**. Declining strips `e` from **every** scope, keeps `r`/`w`, and drops scopes left with no
-  actions. **Handle `[]`.** The details-view warning ("Make sure you trust the service, browser, and
-  device… Removing access later won’t take back shared encryption keys.") is not shown on the default
-  summary.
-- **Keys are permanent.** They derive from the identity secret. Revoking or expiring the grant does
-  not take them back, and there is no rotation. A key for a directory covers every file below it, and
-  `e` on `/` yields every key the user will ever have. Request the narrowest scope.
-- **Roll out in this order: homeservers, then signers, then apps.** Older homeservers reject grants
-  containing `e`. Older signers cannot open `af=v1` links, because they have no `secret`. The SDK does
-  not fall back to a bare grant.
-- **Silent hang:** if the approval exceeds the relay body limit, the relay returns HTTP 413 and the
-  app is never notified. Poll with your own timeout. Do not use an unbounded await.
+  32-byte base64 key for an approved **file** path and `null` for a bare grant. For an unapproved or
+  directory path it fails with a validation error whose message is `no bundled key covers requested
+  path …` or `file content keys require a file path, got directory …` (from `pubky-common` 0.16.1).
+  Branch on `isErr()`. The Rust variant names (`OutsideScope`, `DirectoryPath`) do not reach RN, so
+  do not match on them.
+- **Ring (v2.1+) has one "Allow access to encrypted data" switch for the whole request, default ON,
+  and it renders only in the "Show Details" view** (setting `alwaysShowAuthDetails`, default off). A
+  user who swipes from the default summary **approves the full request, including `e`, without
+  seeing the switch**. Declining strips `e` from **every** scope, keeps `r`/`w`, and drops scopes
+  left with no actions. **Handle `[]`.** The details-view warning ("Make sure you trust the service,
+  browser, and device… Removing access later won’t take back shared encryption keys.") is not shown
+  on the default summary.
+- **Silent hang:** if the approval exceeds the relay body limit, the relay returns HTTP 413 to the
+  signer. The app receives neither the approval nor the error, so its flow waits until it expires or
+  is cancelled. The upstream guide gives a 2 KiB default body limit for `http-relay` 0.7 and
+  `pubky-testnet`, so many `e` scopes can hit it in local testing. Poll with your own timeout. Do
+  not use an unbounded await.
 - Encrypting data with these keys is **your own crypto**. Encrypted storage is not a shipped
   primitive. See
   [`shipped-vs-planned.md` § App-side ciphertext](../../pubky/references/shipped-vs-planned.md#app-side-ciphertext-is-your-own-crypto).
@@ -352,6 +348,15 @@ How revocation reaches your app through Ring:
 - **Users revoke your app in Ring's Authorized Apps list.** It lists third-party grants (`client_id`,
   issue date, expiry or "Never expires", permissions) and hides grants belonging to Ring's own stored
   sessions and its management session. **Expect your grant to disappear.**
+- **List order (main only, `b763d80`; v2.1 shows the homeserver's undefined order).** Grants are
+  grouped by `client_id` in **case-sensitive code-unit order** (not alphabetical), newest first
+  within a client, then by `grant_id`
+  ([`grantOrder.ts`](https://github.com/pubky/pubky-ring/blob/d8a0a6b682388d8574c3a03829918b360c63712d/src/utils/grantOrder.ts#L5-L17)).
+  Several grants under one `clientId` show as adjacent rows. Client ids that differ only by case
+  sort apart, so never vary the casing.
+- **No parent/child grouping.** Ring groups by `client_id` only. The `kind`/`parent_id` listing
+  fields are unreleased
+  ([`auth.md` § Unreleased](../../pubky/references/auth.md#unreleased-parent-and-child-grants)).
 - **Signing Ring out of a homeserver does not revoke your grant.** It revokes only Ring's own grants
   (through a temporary management grant, also revoked). The public mapping, server data and other
   apps' access stay. Switching homeservers in Ring does not move app data
@@ -365,31 +370,37 @@ How revocation reaches your app through Ring:
   - `403`: your capability does not cover that path or action. **Keep the secret** and fix the
     request, or ask for a wider grant.
   - Keep a sign-out option in your own app as well.
-- Legacy `AUTH.md` tokens have no delegation (the issuer is always the pubky). Delegated grants are
-  unreleased ([Versions](#versions-and-drift)).
 
 ## Deeplink schemes and intents
 
 Ring registers both `pubkyauth://` and `pubkyring://` on iOS and Android. The SDK marks `pubkyring`
 deprecated but still parses it. **Emit `pubkyauth://` for auth and signup links.** `migrate`,
 `invite` and Ring's `secret_export` use `pubkyring://`. Full link list:
-[`input-formats.md` § Links](https://github.com/pubky/pubky-ring/blob/main/docs/input-formats.md#links).
+[`input-formats.md` § Links](https://github.com/pubky/pubky-ring/blob/main/docs/input-formats.md#links),
+which also says: "Prefer SDK-generated auth links to manually assembled URLs."
 
-The intent is the URL **host**. An empty host (`pubkyauth:///?…`) means `signin`. The canonical
-intent and parameter table is in [`auth.md` § deep links](../../pubky/references/auth.md#pubkyauth-deep-links).
-What Ring does with each intent:
+The intent is the URL **host**; an empty host (`pubkyauth:///?…`) means `signin`. Parameters per
+intent: [`auth.md` § deep links](../../pubky/references/auth.md#pubkyauth-deep-links). What Ring
+`d8a0a6b` does with each:
 
-| Intent (host) | Required params | What Ring `f2f8c2d` does |
-| :-- | :-- | :-- |
-| `signin_grant` | `caps`, `relay`, `cid`, `cpk`, plus **either** `secret` (bare grant) **or** `af=v1` + `epk` (signed approval); optional `spk` | Shows auth consent. With `spk`, see [above](#require-a-specific-identity-spk). |
-| `signup_grant` | `signin_grant` params + `hs` [+`st`, per server policy]; no `spk` | Creates a key, signs up, then shows consent. |
-| `signin` (legacy cookie; also `pubkyauth:///?`) | `caps`, `relay`, `secret` | Shows auth consent. |
-| `signup` (legacy cookie) | `caps`, `relay`, `secret`, `hs` [+`st`] | Signs up, then shows consent. |
-| `direct_signup` | `hs` [+`st`] | Creates an account with no app authorization. **Use this for account-only links.** |
-| `secret_export` | `secret` | Routes to Import, which **fails** (code reading, not run). |
+| Intent (host) | What Ring does |
+| :-- | :-- |
+| `signin_grant` | Shows auth consent. With `spk`, see [above](#require-a-specific-identity-spk). |
+| `signup_grant` | Creates a key, signs up, then shows consent. `spk` is ignored. |
+| `signin` (legacy cookie; also `pubkyauth:///?`) | Shows auth consent. |
+| `signup` (legacy cookie) | Signs up, then shows consent. |
+| `direct_signup` | Creates an account with no app authorization. **Use this for account-only links.** |
+| `secret_export` | Routes to Import, which **fails** (code reading, not run). |
+| `parent_grant` | **Unreleased. Do not emit.** Not handled; ends as **Unknown** (`pubky` 0.16.1 rejects the unknown host; inference from code, not run). |
 
 - **`secret` in an auth link is the relay transport secret, not the user's key.** Secret-export and
   migration links do carry identity recovery material.
+- **`hs`, `cpk` and `spk` must be the bare z-base-32 key (`publicKey.z32()`), not the `pubky<z32>`
+  display string.**
+- **`parent_grant` ("Accounts to Ring") exists only on homeserver/SDK `main`.** Upstream's rollout
+  order is homeservers, then SDK and native bindings, then Ring. Details:
+  [`auth.md` § Unreleased](../../pubky/references/auth.md#unreleased-parent-and-child-grants) and
+  [`docs/delegated-grants.md`](https://github.com/pubky/pubky-homeserver/blob/main/docs/delegated-grants.md).
 - **`secret_export` conflicts with Ring's docs.** `input-formats.md` describes it as working. In code,
   Ring imports `details.secret` as-is: the FFI re-encodes it as base64url without padding, and Ring's
   key derivation hex-decodes
@@ -400,39 +411,25 @@ What Ring does with each intent:
   `signup`, so native parsing fails first. Ring's unit test mocks the parser. **Emit
   `direct_signup`.**
 
-Relay-channel rules for grant links
-([`query_params.rs`](https://github.com/pubky/pubky-homeserver/blob/main/pubky-sdk/src/actors/auth/deep_links/query_params.rs),
-[`grant_relay_channel.rs`](https://github.com/pubky/pubky-homeserver/blob/main/pubky-sdk/src/actors/auth/deep_links/grant_relay_channel.rs)):
-
-- `af` is optional; absent means bare grant, `af=v1` means `SignedApprovalV1`. Any other value, an
-  empty value or a duplicate `af` is rejected.
-- `epk` is a 32-byte X25519 HPKE public key, base64url without padding. With `epk`, omit `secret`.
-  Both together are rejected, and so is `af=v1` without `epk`.
-- `secret` is 32 bytes, base64url, no padding.
-- **`hs`, `cpk` and `spk` must be the bare z-base-32 key (`publicKey.z32()`), not the `pubky<z32>`
-  display string.**
-
-Ring's own transport check is stricter. A grant link counts only if it has `relay` **and** either
-`secret` **or** both `approval_format === 'signed_approval_v1'` and `ephemeral_public_key`. A link
+**Ring's transport check is stricter than the SDK parser.** A grant link counts only if it has
+`relay` **and** either `secret` **or** both `approval_format === 'signed_approval_v1'` and
+`ephemeral_public_key` (so `epk` without `af=v1`, which `pubky` 0.16.1 accepts, is rejected). A link
 that fails falls through: a signin-type link becomes **Unknown**; a signup-type link with `hs` is
 **downgraded to DirectSignup**, so Ring creates the account but does no app authorization and your
 flow never completes.
 
-Example links from SDK unit tests, for recognition only. **Never build these by hand.** Use the URL
-your flow returns, because `cpk` (and `epk`) must match keys the flow holds.
+**Never build grant links by hand.** Use the URL your flow returns, because `cpk` (and `epk`) must
+match keys the flow holds. A recognition example is in
+[`auth.md` § deep links](../../pubky/references/auth.md#pubkyauth-deep-links).
 
-```text
-pubkyauth://signin_grant?caps=/pub/pubky.app/:rw&relay=https://httprelay.pubky.app/inbox/&secret=kqnceEMgrNQM_xi06oQXjA3cJHX_RQmw1BY6JE1bse8&cid=franky.pubky.app&cpk={client_pk_z32}
-pubkyauth://signin_grant?caps=/:rw&relay=http://localhost/inbox&cid=test.app&cpk={client_pk_z32}&af=v1&epk={base64url_32_bytes}
-```
-
-Parsing notes:
+Parsing notes for authenticators:
 
 - In 0.15.0, `PubkyAuthDetails` and `PubkyDeepLinkDetails` have `approval_format`
   (`'bare_grant' | 'signed_approval_v1'`) and `ephemeral_public_key`, and `secret` is optional on
-  both. Authenticators must not assume `secret` is present.
+  both. Do not assume `secret` is present.
 - Before parsing, Ring normalizes malformed input (stray `pubkyring://` prefixes, `pubkyauth///`,
-  `pubkyring://signin|signup|direct_signup`). **Do not rely on this. Emit well-formed URLs.**
+  `pubkyring://signin|signup|direct_signup`, `pubkyauth://<route>/?`). **Do not rely on this. Emit
+  well-formed URLs.**
 
 ## x-callback return to your app
 
@@ -445,30 +442,35 @@ key. Parameter semantics:
 | :-- | :-- |
 | `x-source` | Parsed but **not displayed**. The consent title is always "Authorize". |
 | `x-success` | Opened unchanged after success. |
-| `x-error` | Opened with `errorCode` and `errorMessage` appended, for non-device-auth failures. |
-| `x-cancel` | Opened unchanged after a deny, the 60 s consent timeout, or closing/back-navigating the sheet. |
+| `x-error` | Opened with `errorCode` and `errorMessage` query params appended (`?` or `&` as needed, URL-encoded), for non-device-auth failures. |
+| `x-cancel` | Opened unchanged after a deny, the 60 s consent timeout, or closing/back-navigating the consent sheet. Only the consent sheet opens it. |
 
-**`x-error` can be followed by `x-cancel`.** After an `AUTH_FAILED`/`AUTH_ERROR` x-error, the consent
-sheet stays open (the request is not marked finished), so the 60 s timer later also opens `x-cancel`
-(code reading). Treat both as hints only.
+**`x-error` can be followed by `x-cancel`.** After an `AUTH_FAILED` x-error, the consent sheet stays
+open (the request is not marked finished), so the 60 s timer later also opens `x-cancel` (code
+reading). Treat both as hints only.
 
-**When Ring sends no callback at all:**
+**When Ring sends no callback at all** (not exhaustive; anything that stops before the consent sheet
+sends none):
 
 - The `spk` pubky is missing or not set up (toast only).
+- Without `spk`, Ring has no authorizable pubky (toast only), or the user dismisses the pubky picker.
+  (Ring uses a single authorizable pubky directly and shows the picker only when it holds several.)
+- Building the consent payload fails (toast only).
 - The user cancels the device-auth prompt (silent). Other device-auth errors (unavailable, busy,
   failed) show a toast but do **not** open `x-error`. You may hear nothing until the 60 s timeout
   opens `x-cancel` (code reading, not run).
-- Your scheme is not registered. `Linking.openURL` fails, Ring ignores the error, and the user stays
-  in Ring.
+- Your scheme is not registered. `Linking.openURL` fails, Ring only logs a warning, and the user
+  stays in Ring.
 
 Other rules:
 
 - **Do not put nested queries containing `&` in callbacks on auth or signup links.** From code
-  reading, not a run, and it **contradicts `input-formats.md`**, which says encoding the nested URL as
-  one value makes it survive. Ring decodes the **whole** input with `decodeURIComponent` up to 3
-  times, then the native parser splits the query on `&`. So
-  `x-cancel=bitkit%3A%2F%2Fcb%3Fnonce%3Dabc%26reason%3Duser` is cut to `bitkit://cb?nonce=abc`. Only
-  invite links use Ring's decode-once parser on the still-encoded query.
+  reading, not a run, and it **contradicts both `input-formats.md`** (encode the nested URL as one
+  value and it survives) **and `AUTH.md`** (authenticators decode exactly once). Ring decodes the
+  **whole** input with `decodeURIComponent` up to 3 times, then the native parser splits the query
+  on `&`. So `x-cancel=bitkit%3A%2F%2Fcb%3Fnonce%3Dabc%26reason%3Duser` is cut to
+  `bitkit://cb?nonce=abc`. Only invite links use Ring's decode-once parser on the still-encoded
+  query.
 - `callback` is still parsed as a fallback for `x-success`. Emit `x-success`.
 - Callbacks are **untrusted navigation hints**, not proof of approval. Put a nonce in them and check
   it. Only a session returned by `awaitAuthApproval`/`pollGrantAuthFlow` proves approval.
@@ -483,21 +485,27 @@ subsequent steps and UI/callback success, but does not undo a grant already issu
 Ring aborts `performAuth` when it goes to the background (unless an OS prompt is active), and the
 60 s timer or a sheet dismissal can open `x-cancel` while authorization is in flight. **Your app can
 get `x-cancel`, or no callback, and still receive an approval over the relay.** Treat the relay result
-as authoritative. Do not cancel the flow just because `x-cancel` arrived; keep polling until your own
+as authoritative. Do not cancel the flow because `x-cancel` arrived; keep polling until your own
 deadline.
 
 ## What Ring does when a link arrives (predicting UX and timeouts)
 
-Ring internals at `f2f8c2d`; they can change without notice.
+Ring internals at `d8a0a6b` (v2.1+ unless marked); they can change without notice.
 
 - **Consent sheet (default summary).**
-  - Without `spk`, a pubky must be selected in Ring. With `spk`, Ring opens that pubky.
+  - Pubky selection: with `spk`, that pubky; otherwise the only authorizable pubky, or a picker when
+    there are several.
   - The title is always "Authorize" ("Authorized" after success). `cid` and `x-source` are not shown.
-    The identity row shows the pubky's name and key.
+    The identity row shows the pubky's **stored name** (long names truncated to the first and last 8
+    characters) and key. Unnamed pubkys show `pubky #N`. On v2.1 that label comes from list position
+    and changes when pubkys are reordered or deleted; on main (`d8a0a6b`) it is stored once and stays
+    stable. Bitkit-adopted pubkys show `pubky #N (Bitkit)`. Do not key anything on this name.
   - The summary reads "A service is requesting permission to {read|edit|read and edit|access} your
-    <scope> data[, including encrypted data]." The scope label is the `/pub/<seg>/` or `/priv/<seg>/`
-    path segment, so **name your scope folder meaningfully**. Other paths show raw. If any scope is
-    `/`, the summary reads "all your data".
+    <scope> data[, including encrypted data]." The scope label is the `/pub/<seg>/` path segment, so
+    **name your `/pub` scope folder meaningfully**. (`/priv/<seg>/` is labeled the same way, but
+    `/priv` is alpha and not for production; see
+    [`shipped-vs-planned.md` § `/priv`](../../pubky/references/shipped-vs-planned.md#priv-private-storage-alpha).)
+    Other paths show raw. If any scope is `/`, the summary reads "all your data".
   - An identity-only request (no actions) reads "A service wants to verify your pubky identity."
   - **Approval is swipe-to-authorize** ("Swipe To Authorize"), not a tap.
 - **"Show Details" view** (opt-in, or always when `alwaysShowAuthDetails` is on; default off). It
@@ -510,7 +518,7 @@ Ring internals at `f2f8c2d`; they can change without notice.
 - **Device authentication (optional, off by default, including on upgrade).** When on, every
   authorization requires an OS user-presence check (iOS LocalAuthentication; Android BiometricPrompt
   with credential fallback). Cancellation, unavailability or lockout never approves. It also disables
-  Auto Auth. See
+  Auto Auth. It does not revoke existing remote grants. See
   [`security.md` § Optional device authentication](https://github.com/pubky/pubky-ring/blob/main/docs/security.md#optional-device-authentication).
 - **Auto Auth is development-only.** It requires `__DEV__`, device auth off and the setting on, so
   **release builds always show the consent sheet**. With Auto Auth active, Ring calls
@@ -545,10 +553,12 @@ Ring internals at `f2f8c2d`; they can change without notice.
 
 ## QR and clipboard input
 
-Ring's general scanner and paste accept a deeplink, a 12-word BIP39 phrase, a secret key, an invite
-(`XXXX-XXXX-XXXX` or `pubkyring://invite/XXXX-XXXX-XXXX`), and (QR only) animated migrate frames.
-Parse order, per [`input-formats.md`](https://github.com/pubky/pubky-ring/blob/main/docs/input-formats.md)
-and [`inputParser.ts`](https://github.com/pubky/pubky-ring/blob/main/src/utils/inputParser.ts):
+Ring has **no general scanner**. One parser
+([`inputParser.ts`](https://github.com/pubky/pubky-ring/blob/main/src/utils/inputParser.ts) `parseInput`,
+documented in [`input-formats.md`](https://github.com/pubky/pubky-ring/blob/main/docs/input-formats.md))
+handles camera QR, paste and gallery images. It recognizes a deeplink, a 12-word BIP39 phrase, a
+secret key, an invite (`XXXX-XXXX-XXXX` or `pubkyring://invite/XXXX-XXXX-XXXX`) and animated migrate
+frames, in this order:
 
 1. Trim and decode (the whole input, up to 3 `decodeURIComponent` passes).
 2. Migration frames.
@@ -557,22 +567,48 @@ and [`inputParser.ts`](https://github.com/pubky/pubky-ring/blob/main/src/utils/i
 5. A recovery phrase or secret key, including a lowercased 12-word retry.
 6. Unknown.
 
-Screen-specific validation runs afterwards. Consequences:
+Each screen then applies its own allow-list (`d8a0a6b`):
 
-- **Ring's Setup (homeserver invite) scanner and paste accept only direct-signup links, invites**
-  and, for custom non-Synonym servers, opaque plain tokens. They reject Signup and Auth links. In
-  Setup, a `direct_signup` link only fills a draft (server plus invite) for the current pubky.
-  New-key onboarding happens when `direct_signup` arrives by deeplink or through the general scanner.
-  App-authorization links must go through the general scanner or a deeplink.
+| Scanner / input | Accepts |
+| :-- | :-- |
+| A pubky's **Authorize** scanner (`AuthScanner`, opened from a pubky card or detail) | Everything; routes each action |
+| Add Pubky → **Scan QR** (`AddPubkyScanner`, signup mode) | Signup, DirectSignup, Invite. Rejects auth links (invalid-invite toast). |
+| Add Pubky → **Import** | Import (phrase or secret key), Migrate |
+| Settings → **Migrate** (`MigrateScanner`) | Migrate frames only |
+| Setup (homeserver invite) scanner and paste (`homeserverSignupInput`) | Direct-signup links, invites and, for custom non-Synonym servers, opaque plain tokens. Rejects signup and auth links. A `direct_signup` link here only fills a draft (server plus invite) for the current pubky. |
+
+Consequences:
+
+- **A `signin_grant` QR must be scanned from a pubky's Authorize scanner or arrive as a deeplink.**
+  The Add Pubky scanner rejects it.
+- **New-key onboarding** (`direct_signup`, `signup_grant`) works by deeplink, the Add Pubky scanner
+  or the Authorize scanner.
+- The scanner's gallery button decodes a QR from a **photo-library image** (first decoded value only;
+  not mentioned in `input-formats.md`).
 - **Encrypted `.pkarr` recovery files** are imported through Ring's file-import flow with a
   passphrase. Do not paste them.
 
+**Rescanning your auth QR after a failed scan** (offline, invalid link):
+
+- **v2.1 and older:** the scanner ignores a code identical to the last one read until it is closed.
+  The user must close and reopen the scanner to retry the same QR.
+- **Main only (`2a681d2`,
+  [`scanGate.ts`](https://github.com/pubky/pubky-ring/blob/d8a0a6b682388d8574c3a03829918b360c63712d/src/components/Camera/scanGate.ts)):**
+  a per-scanner gate ignores every read until the previous handler settles, and ignores a handled
+  value until it has been out of view for **2 s** (a code held in view is handled once). Any other
+  value is handled at once. The user retries by pointing away for about 2 s and back. Closing the
+  scanner resets the gate. Gallery picks skip the cooldown; a pick made while a scan is still
+  running is refused with "Still handling the last scan".
+- **Do not rotate or regenerate your QR quickly to work around this.** A new flow URL per rotation
+  replaces the pending flow ([one global slot](#request-a-scoped-grant-via-ring-primary-path)).
+
 ## Key migration: animated QR (`pubkyring://migrate`)
 
-Ring shows one frame per key and cycles them with `AnimatedQR`. Byte copy of Ring `f2f8c2d`
-[`MigrateQRCode.tsx`](https://github.com/pubky/pubky-ring/blob/main/src/screens/MigrateQRCode.tsx)
-(unchanged frame format). Type-checked strict inside a component; generated frames round-tripped
-through a replica of Ring's parser.
+Ring shows one frame per key and cycles them with `AnimatedQR`. Verbatim from Ring `d8a0a6b`
+[`MigrateQRCode.tsx`](https://github.com/pubky/pubky-ring/blob/d8a0a6b682388d8574c3a03829918b360c63712d/src/screens/MigrateQRCode.tsx#L132-L165)
+(L132-136 and L159-165; whitespace-normalised, JSX collapsed into one comment line; file unchanged
+since `f2f8c2d`). Type-checked strict inside a component; generated frames round-tripped through
+Ring's own migrate parsing code.
 
 ```react-native
 const migrateFormattedData = useMemo(() => {
@@ -591,15 +627,23 @@ const migrateFormattedData = useMemo(() => {
   values are cleared when hidden, and unreadable keys are reported. A privacy cover hides the screen
   when the app goes inactive on iOS; Android uses `FLAG_SECURE`. Adopted pubkys are skipped. If you
   produce or consume these frames, take the same precautions and never log them.
-- **What Ring accepts on receive:** `pubkyring://migrate?` (or `migrate/?`) with integer `index` and
-  `total` and a non-empty `key`. The camera stays open across frames. Each key is tried as a
-  lowercased mnemonic first, then as a secret key. Because Ring decodes the whole input first, a `key`
-  containing `&` or `+` is cut or altered (`a&b+c` parses as `a`). Real mnemonics and hex secrets
-  round-trip.
+- **What Ring accepts on receive:** `pubkyring://migrate?` (or `migrate/?`) with integer `index`
+  (zero-based) and `total` and a non-empty `key`. The camera stays open across frames, and imports
+  are deduplicated by frame index. Each key is tried as a lowercased mnemonic first, then as a secret
+  key. Because Ring decodes the whole input first, a `key` containing `&` or `+` is cut or altered
+  (`a&b+c` parses as `a`). Real mnemonics and hex secrets round-trip.
+- **Frame timing:** Ring shows each frame for 200 ms, easing to 600 ms over 60 s. On main (scan
+  gate), a frame already handled is ignored while it keeps reappearing within 2 s, and a frame that
+  arrives while another is being handled is accepted on a later appearance. The gate remembers at
+  most 32 handled values.
+- **A gallery image carries one frame only** (one value is read per pick), so a multi-key migration
+  needs the live camera or one pick per frame (untested).
 - **`AnimatedQR` props:** `data: {value}[]`; `cycleInterval` (default 600 ms); optional
   `startCycleInterval`, easing to `cycleInterval` over `transitionDuration` (default 5000 ms); `size`
   (default 250).
 
 Backup *restore* and cloud backup are **not shipped**
-([`shipped-vs-planned.md`](../../pubky/references/shipped-vs-planned.md)). Migrate moves keys between
-devices. It is not a backup service.
+([`shipped-vs-planned.md`](../../pubky/references/shipped-vs-planned.md)). Ring's README line "Back
+up and restore keys using recovery phrases or password-protected files" means **local key import**
+in Ring, not homeserver data restore: "A key backup protects your identity; it does not back up the
+data stored by your apps." Migrate moves keys between devices. It is not a backup service.

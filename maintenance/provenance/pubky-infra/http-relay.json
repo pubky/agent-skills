@@ -2,146 +2,139 @@
   "path": "skills/pubky-infra/references/http-relay.md",
   "role": "normal",
   "accept": true,
-  "generatedAt": "2026-11-12T08:25:14.580Z",
+  "generatedAt": "2026-12-02T15:16:35.688Z",
   "sourcesUsed": [
     {
       "repo": "http-relay",
-      "sha": "f35c7f9d86a88f67988776cf4c768c64393a0839"
+      "sha": "a7be0f4fe6125bda7bec6a71a979be9cf9761268"
     }
   ],
   "provenance": [
     {
-      "anchor": "version-and-upstream",
+      "anchor": "Version and upstream",
       "repo": "pubky/http-relay",
       "path": "CHANGELOG.md",
-      "sha": "f35c7f9",
-      "url": "https://github.com/pubky/http-relay/blob/f35c7f9/CHANGELOG.md#L9-L87"
+      "sha": "a7be0f4",
+      "url": "https://github.com/pubky/http-relay/blob/a7be0f4/CHANGELOG.md#L9-L106"
     },
     {
-      "anchor": "version-and-upstream",
+      "anchor": "Version and upstream",
       "repo": "pubky/pubky-homeserver",
       "path": "Cargo.toml",
-      "sha": "8612a64",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/8612a64/Cargo.toml#L61"
+      "sha": "ebc4e28",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e28/Cargo.toml#L60"
     },
     {
-      "anchor": "run-the-binary",
+      "anchor": "Run the binary",
       "repo": "pubky/http-relay",
       "path": "README.md",
-      "sha": "f35c7f9",
-      "url": "https://github.com/pubky/http-relay/blob/f35c7f9/README.md#L61-L89"
+      "sha": "a7be0f4",
+      "url": "https://github.com/pubky/http-relay/blob/a7be0f4/README.md#L61-L89"
     },
     {
-      "anchor": "run-the-binary",
+      "anchor": "Run the binary",
       "repo": "pubky/http-relay",
       "path": "src/main.rs",
-      "sha": "f35c7f9",
-      "url": "https://github.com/pubky/http-relay/blob/f35c7f9/src/main.rs#L14-L134"
+      "sha": "a7be0f4",
+      "url": "https://github.com/pubky/http-relay/blob/a7be0f4/src/main.rs#L16-L131"
     },
     {
-      "anchor": "run-the-binary",
+      "anchor": "Run the binary",
       "repo": "pubky/http-relay",
       "path": "src/server.rs",
-      "sha": "f35c7f9",
-      "url": "https://github.com/pubky/http-relay/blob/f35c7f9/src/server.rs#L416-L433"
+      "sha": "a7be0f4",
+      "url": "https://github.com/pubky/http-relay/blob/a7be0f4/src/server.rs#L416-L433"
     },
     {
-      "anchor": "deploy-behind-a-reverse-proxy",
+      "anchor": "Deploy behind a reverse proxy",
       "repo": "pubky/http-relay",
       "path": "DEPLOY.md",
-      "sha": "f35c7f9",
-      "url": "https://github.com/pubky/http-relay/blob/f35c7f9/DEPLOY.md#L6-L241"
+      "sha": "a7be0f4",
+      "url": "https://github.com/pubky/http-relay/blob/a7be0f4/DEPLOY.md#L6-L252"
     },
     {
-      "anchor": "client-ips---trusted-proxy",
+      "anchor": "Client IPs (--trusted-proxy)",
       "repo": "pubky/http-relay",
       "path": "src/client_ip.rs",
-      "sha": "f35c7f9",
-      "url": "https://github.com/pubky/http-relay/blob/f35c7f9/src/client_ip.rs"
+      "sha": "a7be0f4",
+      "url": "https://github.com/pubky/http-relay/blob/a7be0f4/src/client_ip.rs#L89-L122"
     },
     {
-      "anchor": "run-in-docker",
+      "anchor": "Run in Docker",
       "repo": "pubky/http-relay",
       "path": "Dockerfile",
-      "sha": "f35c7f9",
-      "url": "https://github.com/pubky/http-relay/blob/f35c7f9/Dockerfile"
+      "sha": "a7be0f4",
+      "url": "https://github.com/pubky/http-relay/blob/a7be0f4/Dockerfile"
     },
     {
-      "anchor": "embed-as-a-rust-library",
-      "repo": "pubky/http-relay",
-      "path": "src/lib.rs",
-      "sha": "f35c7f9",
-      "url": "https://github.com/pubky/http-relay/blob/f35c7f9/src/lib.rs"
-    },
-    {
-      "anchor": "embed-as-a-rust-library",
+      "anchor": "Embed as a Rust library",
       "repo": "pubky/http-relay",
       "path": "Cargo.toml",
-      "sha": "f35c7f9",
-      "url": "https://github.com/pubky/http-relay/blob/f35c7f9/Cargo.toml#L33-L52"
+      "sha": "a7be0f4",
+      "url": "https://github.com/pubky/http-relay/blob/a7be0f4/Cargo.toml#L32-L52"
     },
     {
-      "anchor": "inbox-api",
+      "anchor": "Embed as a Rust library",
+      "repo": "pubky/pubky-homeserver",
+      "path": "pubky-testnet/Cargo.toml",
+      "sha": "ebc4e28",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e28/pubky-testnet/Cargo.toml#L19-L20"
+    },
+    {
+      "anchor": "Inbox API",
       "repo": "pubky/http-relay",
       "path": "src/endpoint.rs",
-      "sha": "f35c7f9",
-      "url": "https://github.com/pubky/http-relay/blob/f35c7f9/src/endpoint.rs#L57-L200"
+      "sha": "a7be0f4",
+      "url": "https://github.com/pubky/http-relay/blob/a7be0f4/src/endpoint.rs#L160-L199"
     },
     {
-      "anchor": "inbox-api",
-      "repo": "pubky/http-relay",
-      "path": "src/http_relay/inbox_handler.rs",
-      "sha": "v0.7.0",
-      "url": "https://github.com/pubky/http-relay/blob/v0.7.0/src/http_relay/inbox_handler.rs#L78"
-    },
-    {
-      "anchor": "delivery-semantics",
-      "repo": "pubky/http-relay",
-      "path": "src/waiting_list.rs",
-      "sha": "f35c7f9",
-      "url": "https://github.com/pubky/http-relay/blob/f35c7f9/src/waiting_list.rs#L300-L344"
-    },
-    {
-      "anchor": "security-inbox-ids-are-bearer-secrets",
+      "anchor": "Security: inbox IDs are bearer secrets",
       "repo": "pubky/http-relay",
       "path": "src/inbox.rs",
-      "sha": "f35c7f9",
-      "url": "https://github.com/pubky/http-relay/blob/f35c7f9/src/inbox.rs#L3-L12"
+      "sha": "a7be0f4",
+      "url": "https://github.com/pubky/http-relay/blob/a7be0f4/src/inbox.rs#L3-L12"
     },
     {
-      "anchor": "limits",
+      "anchor": "Limits",
       "repo": "pubky/http-relay",
-      "path": "DEPLOY.md",
-      "sha": "f35c7f9",
-      "url": "https://github.com/pubky/http-relay/blob/f35c7f9/DEPLOY.md#L73-L119"
+      "path": "src/wait_permits.rs",
+      "sha": "a7be0f4",
+      "url": "https://github.com/pubky/http-relay/blob/a7be0f4/src/wait_permits.rs#L1-L12"
     },
     {
-      "anchor": "persistence",
+      "anchor": "Persistence",
       "repo": "pubky/http-relay",
       "path": "src/storage/sqlite.rs",
-      "sha": "f35c7f9",
-      "url": "https://github.com/pubky/http-relay/blob/f35c7f9/src/storage/sqlite.rs#L1-L75"
+      "sha": "a7be0f4",
+      "url": "https://github.com/pubky/http-relay/blob/a7be0f4/src/storage/sqlite.rs#L1-L96"
     },
     {
-      "anchor": "cors",
+      "anchor": "CORS",
       "repo": "pubky/http-relay",
       "path": "src/server.rs",
-      "sha": "f35c7f9",
-      "url": "https://github.com/pubky/http-relay/blob/f35c7f9/src/server.rs#L295-L299"
+      "sha": "a7be0f4",
+      "url": "https://github.com/pubky/http-relay/blob/a7be0f4/src/server.rs#L295-L299"
     },
     {
-      "anchor": "legacy-link-deprecated",
-      "repo": "pubky/http-relay",
-      "path": "src/link.rs",
-      "sha": "f35c7f9",
-      "url": "https://github.com/pubky/http-relay/blob/f35c7f9/src/link.rs#L28-L79"
+      "anchor": "How Pubky uses it",
+      "repo": "pubky/pubky-homeserver",
+      "path": "pubky-sdk/src/actors/auth/relay/http_relay_inbox_channel.rs",
+      "sha": "ebc4e28",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e28/pubky-sdk/src/actors/auth/relay/http_relay_inbox_channel.rs#L13"
     },
     {
-      "anchor": "how-pubky-uses-it",
+      "anchor": "How Pubky uses it",
+      "repo": "pubky/pubky-docker",
+      "path": "docker-compose.yml",
+      "sha": "7af018f",
+      "url": "https://github.com/pubky/pubky-docker/blob/7af018f/docker-compose.yml#L167"
+    },
+    {
+      "anchor": "How Pubky uses it",
       "repo": "pubky/pubky-homeserver",
       "path": "pubky-testnet/src/static_testnet.rs",
-      "sha": "8612a64",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/8612a64/pubky-testnet/src/static_testnet.rs#L339-L349"
+      "sha": "ebc4e28",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e28/pubky-testnet/src/static_testnet.rs#L329-L339"
     }
   ],
   "snippet": {
@@ -152,15 +145,23 @@
     "failing": []
   },
   "factCheck": {
-    "supported": 36,
+    "supported": 27,
     "refuted": 0,
     "caveated": 8,
     "unsupported": 0
   },
   "guardrailViolations": [
-    "Soft §4 (link, don't mirror): the CLI flags table restates the README options table (README L74-L89) row by row, and the status-code table restates the README per-endpoint Responses lists (README L151-L225). Both are drift-prone API detail. They are tolerable only because each row adds code-verified notes (413 that the README omits, NonZero limits, the long-poll scope) and links upstream. Consider trimming the rows that only repeat the README and keeping the code-derived deltas. No planned or unshipped Pubky feature is presented as available, there is no /priv or Nexus /v0 content, and no public-key string usage to check."
+    "Shipped-vs-planned: no violation. The draft presents no planned feature as available (no /priv, encrypted-data primitive, mirroring, backup restore, cloud backup or two-way sync), and makes no stable-sounding claim about Nexus /v0, /pub paths or app-specs. It explicitly says the relay does not encrypt and defers payload encryption to the SDK via auth.md#relays.",
+    "Public-key strings: not applicable. The draft contains no publicKey.toString() / z32() usage.",
+    "False provenance (stale source): '`pubky-core` still pins `0.7`.' rests on a stale local clone. pubky/pubky-core is the renamed pubky/pubky-homeserver repo (GitHub API and git ls-remote both resolve it to pubky-homeserver main b456f8a); the clone at /Users/jason/.cache/pubky-agent-skills/upstream/pubky-core is frozen at d6c5afc from 2026-06-29. The sentence presents it as an independent, current repo.",
+    "Inaccurate provenance statement: Docker footnote says 'The image build was not run; ... the 0.8.0 relay accepted the container arguments', but the recorded snippet result shows the image was built from a7be0f4 (v0.8.1) and both lines executed end to end.",
+    "Stale provenance: five footnotes say snippets were 'executed locally against 0.8.0' (CLI run, health check, relay start behind Nginx, library snippet, inbox curls) while the recorded runs for this draft were all against 0.8.1.",
+    "Unlabelled inference (no upstream provenance): 'As PID 1 in a `scratch` container it ignores SIGTERM, so `docker stop` sends SIGKILL after 10s.' Only the ctrl_c() wait (main.rs L131) is sourced; the PID-1/SIGTERM behaviour is Linux and Docker behaviour, and only the --stop-signal SIGINT path was executed. Mark it as inferred or link main.rs L131.",
+    "Unlabelled inference (no upstream provenance): 'Don't use standard base64: its `/` splits the path and hits the wrong route.' Correct for axum's single-segment {id} match, but not stated upstream, and endpoint.rs L18-L19 lists base64-encoded keys as a typical ID pattern. Label it as inferred.",
+    "Missing provenance links (facts verified, links absent): the pubky-docker bullet (docker-compose.yml L167 vs .env-sample L27/L36), the SDK constants bullet (pubky-sdk/src/actors/auth/relay/http_relay_inbox_channel.rs L13, http_relay_link_channel.rs L17-L18), and the '`pubky-testnet` and `pubky-sdk` use [\"server\", \"link-compat\"]' sentence (pubky-testnet/Cargo.toml L20; pubky-sdk/Cargo.toml L76 is a dev-dependency). The CORS 'mirrors Origin and allows credentials' statement links server.rs but not tower-http, which is where that behaviour is defined.",
+    "Mirrored API detail (borderline under CLAUDE.md section 4, not blocking): the CLI flags table re-copies the README options table (L74-L89) and main.rs defaults; the builder setter list re-copies docs.rs; the status-code table re-copies README L151-L225 and openapi.yaml. Each carries a pinned permalink and adds operator notes upstream lacks (413, Retry-After semantics, 0.8.1 waiting-ID bound), so they are defensible, but the setter list in particular could be reduced to a docs.rs link plus the three non-obvious notes (port 0 default, ipnet not re-exported, limit 0 fails at run())."
   ],
-  "wordCount": 3286,
+  "wordCount": 4335,
   "substance": {
     "ok": true,
     "reasons": []

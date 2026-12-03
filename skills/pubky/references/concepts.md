@@ -19,20 +19,27 @@ Ed25519 public key (the identity)
 ## Versions and sources
 
 - **Current release: 0.18.0** (2026-11-09) for Rust [`pubky`](https://docs.rs/pubky/0.18.0/pubky/), JS/WASM
-  [`@synonymdev/pubky`](https://www.npmjs.com/package/@synonymdev/pubky), and the homeserver. Releases since 0.16.2:
-  **0.17.1** (2026-10-26) and **0.18.0**. There is **no 0.17.0** release on GitHub or npm (a `chore: v0.17.0` commit exists,
-  but the published version is 0.17.1). React Native and UniFFI are covered by the `pubky-mobile` skill.
-- **KB snippets are CI-checked against 0.14.0** (`@synonymdev/pubky` 0.14.0 on `main`; Rust `pubky =0.14.0` only at
-  permalink `bb7232d`, since `main` no longer has Rust snippets). The KB removed most snippet files on 2026-10-02.
-  Snippets lifted from those files link to the **permalink**
-  [`bb7232d`](https://github.com/pubky/pubky-knowledge-base-v2/tree/bb7232d5e8ebebc61c55945bedc87d83d2d6bc26/snippets/js/src),
-  because their `blob/main` URLs now return 404. Only `snippets/js/src/developer-guide.ts` remains on `main`.
-- **KB docs are flat:** `https://pubky.org/<page>/`, for example [security-model](https://pubky.org/security-model/)
-  and [pkarr](https://pubky.org/pkarr/). Old `explore/...` paths are gone.
+  [`@synonymdev/pubky`](https://www.npmjs.com/package/@synonymdev/pubky), and the homeserver. As of 2026-12-01 nothing newer is
+  published on GitHub, npm, or crates.io; commits on `main` after the tag are **unreleased**
+  ([Stability](#stability-and-known-limits)). Releases since 0.16.2: **0.17.1** (2026-10-26) and **0.18.0**. There is
+  **no 0.17.0** release (a `chore: v0.17.0` commit exists; the published version is 0.17.1). React Native and UniFFI are covered
+  by the `pubky-mobile` skill.
 - **Pin exact versions** and check signatures against docs.rs or the JS README for that version. Minor releases break
   APIs. v0.17.1 rejects `HEAD` on token and SSE endpoints and takes the client IP from the TCP peer or PROXY protocol.
   v0.18.0 makes storage paths plain names ([Path rules](#path-rules)) and accepts only numeric event cursors
   ([Event streams](#event-streams)). See the [release notes](https://github.com/pubky/pubky-homeserver/releases).
+- **Link homeserver docs at the `v0.18.0` tag, not `main`.** Several docs on `main` already describe unreleased behaviour
+  (child grants, private-stream expiry).
+- **KB docs are flat:** `https://pubky.org/<page>/`, for example [security-model](https://pubky.org/security-model/)
+  and [pkarr](https://pubky.org/pkarr/). Old `explore/...` paths only redirect to the flat pages, and the homeserver root README
+  still links some of them; link the flat URL.
+- **KB snippets:** the KB CI type-checks its one remaining snippet file,
+  [`snippets/js/src/developer-guide.ts`](https://github.com/pubky/pubky-knowledge-base-v2/blob/9b6ee9de312d4c47efc350af37a95195964817e4/snippets/js/src/developer-guide.ts),
+  against `@synonymdev/pubky` pinned to exactly **0.18.0** (since 2026-11-19). The KB deleted its other snippet files on
+  2026-10-02. Snippets adapted from the deleted `troubleshooting.ts` link to the **permalink**
+  [`bb7232d`](https://github.com/pubky/pubky-knowledge-base-v2/tree/bb7232d5e8ebebc61c55945bedc87d83d2d6bc26/snippets/js/src)
+  (their `blob/main` URLs return 404); they were only ever CI-checked at **0.14.0**. Rust KB snippets exist only at that
+  permalink (`pubky =0.14.0`).
 - **Snippet verification:** unless a caption says otherwise, every snippet below was **executed against a local testnet on
   0.18.0** (`pubky =0.18.0` / `@synonymdev/pubky` 0.18.0). Rust snippets are clippy-clean (`-D warnings`) and JS snippets pass
   `tsc --noEmit`. Captions note where a snippet also ran on, or fails on, the older 0.12.0 pin.
@@ -42,13 +49,14 @@ Ed25519 public key (the identity)
 An identity **is** an Ed25519 keypair. Its z-base-32 public key is the permanent identity (a "pubky"). There are no
 accounts, no passwords, and no server-side recovery.
 
-- **Whoever holds the private key is the identity.** If every copy of the key is lost, the identity cannot be recovered. A leaked key
-  is a permanent compromise: changing homeservers or revoking app sessions does **not** make it safe again.
+- **Whoever holds the private key is the identity.** Lose every copy and the identity is gone. A leaked key is a permanent
+  compromise: changing homeservers or revoking app sessions does **not** make it safe again
+  ([KB key custody](https://pubky.org/security-model/#key-custody)).
 - **Apps should not hold user keys.** Get access through an authenticator (Pubky Ring), which issues a **grant** for the access
   the user approves. The app never receives the private key. See [`auth.md`](auth.md).
-  - `signer.signin()` on a raw keypair creates a **root session** (`/:rw`, no encryption keys), which carries account-level
-    privileges. Only key managers and trusted first-party account tools should do that.
-  - **Signup is not the app's job in real flows.** Assume the user already has an account, and send them to separate onboarding if not.
+  - `signer.signin()` on a raw keypair creates a **root session** (`/:rw`, no encryption keys) with account-level privileges.
+    Only key managers and trusted first-party account tools should do that.
+  - **Signup is not the app's job in real flows.** Assume the user already has an account; send them to separate onboarding if not.
 - **JS `Keypair`:** `Keypair.random()`, `Keypair.fromSecret(Uint8Array(32))`, `keypair.secret()` (the raw 32-byte secret; never
   log, transmit, or store it unencrypted), `keypair.publicKey` (a getter), `keypair.createRecoveryFile(passphrase)` (returns a
   `Uint8Array`), and `Keypair.fromRecoveryFile(bytes, passphrase)`.
@@ -106,7 +114,7 @@ fn main() -> Result<()> {
 }
 ```
 
-<sub>Source: [`examples/rust/keygen.rs`](https://github.com/pubky/pubky-homeserver/blob/v0.18.0/examples/rust/keygen.rs), unchanged from v0.12.0 through v0.18.0. Clippy-clean on `pubky-common =0.18.0` and executed under a pseudo-TTY. The file it wrote round-tripped through `decrypt_recovery_file` to the same public key, and a wrong passphrase errored. It also compiles on 0.12.0. Dependencies: `anyhow`, `clap` (derive), `pubky-common`, `rpassword = "7"`. To skip the direct `pubky-common` dependency, use the re-exports `pubky::Keypair` and `pubky::recovery_file`. `rpassword::read_password` needs a TTY: piped stdin fails with `Device not configured (os error 6)`.</sub>
+<sub>Source: [`examples/rust/keygen.rs`](https://github.com/pubky/pubky-homeserver/blob/v0.18.0/examples/rust/keygen.rs), byte-identical at v0.18.0 and unchanged since v0.12.0. Clippy-clean on `pubky-common =0.18.0` and executed under a pseudo-TTY. The file it wrote round-tripped through `decrypt_recovery_file` to the same public key, and a wrong passphrase errored. It also compiles on 0.12.0. Dependencies: `anyhow`, `clap` (derive), `pubky-common`, `rpassword = "7"`. To skip the direct `pubky-common` dependency, use the re-exports `pubky::Keypair` and `pubky::recovery_file`. `rpassword::read_password` needs a TTY: piped stdin fails with `Device not configured (os error 6)`.</sub>
 
 > **Recovery-file caveat (from reading the code, not stated upstream).** The format is the spec line `pubky.org/recovery`
 > (decrypt also accepts the legacy `pkarr.org/recovery`), a newline, then the encrypted 32-byte secret. Encryption is
@@ -154,7 +162,7 @@ await session.storage.putJson(path, { message: "Hello Pubkyverse!" });
 const data = await session.storage.getJson(path);
 ```
 
-<sub>Source (KB CI type-checked, 0.14.0): [`snippets/js/src/developer-guide.ts`](https://github.com/pubky/pubky-knowledge-base-v2/blob/44fcaed5b122464fef97ce8e0f7909d13d0ee350/snippets/js/src/developer-guide.ts), with the DOM rendering trimmed. Executed against a local testnet on 0.18.0 and 0.12.0, with imports added; the read-back was asserted equal to the write. **Adapted:** upstream logs `signer.publicKey.z32()` as "Your pubky", but anything a person reads must use `toString()` (`pubky<z32>`); see [Public-key string formats](#public-key-string-formats). The testnet homeserver key is always `8pinxxgqs41n4aididenw5apqp1urfmzdztr8jt4abrkdn435ewo`. On first signup, a console **404** for `http://localhost:15411/<user-key>` is expected: the SDK checks for an existing PKARR record before publishing one. Testnet setup: [`testing-and-testnet.md`](testing-and-testnet.md).</sub>
+<sub>Source (KB CI type-checked, 0.18.0): [`snippets/js/src/developer-guide.ts#L17-L44`](https://github.com/pubky/pubky-knowledge-base-v2/blob/9b6ee9de312d4c47efc350af37a95195964817e4/snippets/js/src/developer-guide.ts#L17-L44), with the region markers and DOM rendering removed. Executed against a local testnet on 0.18.0 and 0.12.0, with imports added; the read-back was asserted equal to the write. **Adapted:** upstream logs `signer.publicKey.z32()` as "Your pubky", but anything a person reads must use `toString()` (`pubky<z32>`); see [Public-key string formats](#public-key-string-formats). The testnet homeserver key is always `8pinxxgqs41n4aididenw5apqp1urfmzdztr8jt4abrkdn435ewo`. On first signup, a console **404** for `http://localhost:15411/<user-key>` is expected: the SDK checks for an existing PKARR record before publishing one. Testnet setup: [`testing-and-testnet.md`](testing-and-testnet.md).</sub>
 
 ### Public-key string formats
 
@@ -242,29 +250,29 @@ const bytes = await pubky.publicStorage.getText(resource);
 
 <sub>Source: [`examples/javascript/3-storage.mjs`](https://github.com/pubky/pubky-homeserver/blob/v0.18.0/examples/javascript/3-storage.mjs). Executed against a local testnet on 0.18.0 and 0.12.0, in both address forms. `a` holds the parsed CLI args. In TypeScript, `resource` must be typed `Address`: a plain `string` from `toString()` fails with TS2322. `getText` returns a string despite the variable name `bytes`; use `getBytes` for bytes.</sub>
 
-JS storage surface at 0.18.0 (full reference: [JS README](https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/bindings/js/pkg/README.md#storage) and [`sdk-js.md`](sdk-js.md)):
-- `PublicStorage` has `get`, `getJson`, `getText`, `getBytes`, `exists`, `stats`, and `list(addr, cursor=null, reverse=false, limit?, shallow=false)`.
-  - `stats` returns a `ResourceStats` with **camelCase, optional** fields, or **`undefined`** when the entry is missing. See
-    [`stats.rs`](https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/bindings/js/src/actors/storage/stats.rs). The
-    JS README comment that shows snake_case fields and `null` is still stale at 0.18.0.
-  - A `list` address **must end with `/`**.
-- `SessionStorage` adds `putJson`, `putText`, `putBytes`, `putBlob(path, Blob | File)`, and `delete`, plus the
-  [lock helpers](#storage-locks). `putBlob` (0.17.1+) uploads without copying the contents into WASM memory, so prefer it
-  for files and large payloads.
+JS storage gotchas at 0.18.0 (method list: [JS README](https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/bindings/js/pkg/README.md#storage) and [`sdk-js.md`](sdk-js.md#storage-operations)):
+- `stats` returns a `ResourceStats` with **camelCase, optional** fields, or **`undefined`** when the entry is missing
+  ([`stats.rs`](https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/bindings/js/src/actors/storage/stats.rs)). The JS
+  README comment showing snake_case fields and `null` is stale.
+- A `list` address **must end with `/`**.
+- Prefer `SessionStorage.putBlob(path, Blob | File)` (0.17.1+) for files and large payloads: it uploads without copying the
+  contents into WASM memory.
 
 ### Path rules
 
 Paths are validated by [`StoragePath`](https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-common/src/storage_path.rs):
 
-- **Absolute.** At most **255 bytes** per segment and **972 bytes** in total, measured as decoded UTF-8. This leaves room for the 52-byte
-  tenant key in a 1024-byte object key.
-- **A path is the file's plain name (0.18.0+, breaking, #797).** Write `/pub/app/My File.txt`, not `/pub/app/My%20File.txt`. The SDK
+- **Absolute.** At most **255 bytes** per segment and **972 bytes** in total, measured as decoded UTF-8 (room for the 52-byte
+  tenant key in a 1024-byte object key).
+- **A path is the file's plain name (SDK 0.18.0+, breaking, #797).** Write `/pub/app/My File.txt`, not `/pub/app/My%20File.txt`. The SDK
   percent-encodes only when it builds the HTTP URL. Rust `ResourcePath::as_str()`, `Display`, and `to_pubky_url()`, and JS
-  `resource.path`, `toPubkyUrl()`, `list()` entries, and `event.resource.path` all return plain names. Listings and events return
-  `pubky://<user><path>` with the plain name; pass that value back unchanged as a listing cursor.
+  `resource.path`, `toPubkyUrl()`, `list()` entries, and `event.resource.path` all return plain names.
+- **Listings and event lines carry the stored name unencoded on every homeserver version.** The server has always formatted them as
+  `pubky://<user><stored name>`; the OpenAPI documents this since 0.18.0. What changed in 0.18.0 is the SDK. Pass a listed value back
+  unchanged as a listing cursor.
 - `%` is literal, so URL-decode **before** you construct a path.
-- **Migration gotcha:** files that SDK v0.6 to v0.17 wrote under a name HTTP encoding escapes (for example `pub/my file.txt`) are
-  stored as `pub/my%20file.txt` and are **not renamed**. From SDK 0.18, read them at the stored name, `pub/my%20file.txt`.
+- **Migration gotcha:** SDK v0.6 to v0.17 stored names that HTTP encoding escapes in encoded form, so `pub/my file.txt` was stored as
+  `pub/my%20file.txt`, and is **not renamed**. From SDK 0.18, read such files at the stored name, `pub/my%20file.txt`.
 - **Rejected:** control characters, backslashes, trailing Unicode whitespace, and `..` that climbs above the root (`TraversalAboveRoot`).
 - **Scope coverage (`covers_path`, 0.16.0+):** a directory scope covers itself and its descendants; a file scope covers only itself.
   `/pub/app/` covers `/pub/app/file` but **not** `/pub/app` and **not** `/pub/app-evil/file`. Always end directory scopes with `/`.
@@ -281,6 +289,8 @@ Paths are validated by [`StoragePath`](https://github.com/pubky/pubky-homeserver
 - **Store each independently edited record in its own file**, for example `/pub/myapp/posts/001.json` and `002.json`. A write replaces
   the whole file, so this keeps updates small, lets you load records on demand via LIST, and reduces write conflicts. Keep fields in
   one file when they are read and updated as a unit.
+- **In directory names you will list with `shallow`, use no regex metacharacter other than `.`** (avoid `+ * ? $ | ( ) [`) while
+  released homeservers carry the LIST bug in [the homeserver model](#the-homeserver-model).
 
 > The `/pub` layout is **not stabilized**. These scope conventions describe current practice only.
 
@@ -301,7 +311,7 @@ Paths are validated by [`StoragePath`](https://github.com/pubky/pubky-homeserver
 > [KB private storage](https://pubky.org/private-storage/).
 
 **HTTP caching of `/priv` (0.18.0+):**
-- **Successful private file reads** (`GET`/`HEAD` returning 200 or 304) carry `Cache-Control: private, no-cache`. A browser may keep the
+- **Successful private file reads** (`GET`/`HEAD` returning 200 or 304) carry `Cache-Control: private, no-cache`: a browser may keep the
   body but must revalidate it with the ETag.
 - **Every other private response** (errors, directory listings, `/events-stream`) is `no-store`. Shared caches never store either kind.
 - **`Vary`:** `/storage/{user_z32}/priv/...` varies on `Authorization` and `Cookie`. The deprecated `/priv/...` route and `/events-stream`
@@ -313,7 +323,7 @@ Paths are validated by [`StoragePath`](https://github.com/pubky/pubky-homeserver
 ## PKARR resolution
 
 PKARR associates a public key with **signed discovery records** distributed through the Mainline DHT. Posts and profiles stay on
-the homeserver, never in the DHT. A record's signature proves **who authorized the discovery record**. It does **not** authenticate
+the homeserver, never in the DHT. A record's signature proves **who authorized the discovery record**; it does **not** authenticate
 the files that host serves. Upstream: [KB pkarr](https://pubky.org/pkarr/) and
 [pkarr introduction](https://github.com/pubky/pkarr/blob/main/docs/introduction.md#the-trade-offs).
 
@@ -321,6 +331,9 @@ the files that host serves. Upstream: [KB pkarr](https://pubky.org/pkarr/) and
   **1104 bytes**. The signature is Ed25519 over the bencoded seq/timestamp and the DNS packet (BEP44). Clients accept a packet only
   when its timestamp is newer than the cached one, its signature is valid, and its DNS packet parses. See the
   [design doc](https://github.com/pubky/pkarr/blob/main/design/base.md).
+- **PKDNS is a separate DNS server** for public-key domains (the 52-character z32 key; subdomains are supported). It serves only
+  `A`, `AAAA`, `TXT`, `CNAME`, and `MX` records. That limit is the PKDNS server's, **not** the SDK's: the SDK resolves the
+  HTTPS/SVCB `_pubky` records itself. See [KB pkdns](https://pubky.org/pkdns/).
 
 > **Operational limits that change your code**
 > - **Records are ephemeral.** DHT nodes drop unrefreshed records after a few hours, so republish them (see
@@ -371,7 +384,7 @@ signer.pkdns().get_homeserver().await?;
   `Ok(None)` means no record or no `_pubky` target. Errors: `Pkarr` (resolution failed) and `PkarrError::InvalidRecord` (the existing
   target is malformed). Publishing without a keypair returns `Authentication`.
 - **Publishing with `None` and no existing host does nothing.** Both `publish_homeserver_force(None)` and
-  `publish_homeserver_if_stale(None)` log that no existing host was found for the user and the publish is skipped, then return `Ok(())`.
+  `publish_homeserver_if_stale(None)` log that no existing host was found, skip the publish, and return `Ok(())`.
   Pass an explicit homeserver, or run `signup` first.
 - **Staleness:** `DEFAULT_STALE_AFTER` is **1 hour**. `set_stale_after` is a builder-style `#[must_use] const fn`, not a setter, so assign
   the result: `let pkdns = pkdns.set_stale_after(d);`.
@@ -412,7 +425,7 @@ function invalidateHomeserver(userPublicKey: string): void {
 }
 ```
 
-<sub>Adapted from the KB snippet (CI type-checked, 0.14.0) [`troubleshooting.ts#L112-L131`](https://github.com/pubky/pubky-knowledge-base-v2/blob/bb7232d5e8ebebc61c55945bedc87d83d2d6bc26/snippets/js/src/troubleshooting.ts#L112-L131) (permalink; the file has since been deleted). Executed on 0.18.0 against a local testnet: cache miss, hit, invalidation, and an unknown user returning `undefined`. **Version gotcha:** on SDK 0.12.0, `getHomeserverOf` for an unpublished key **throws** a `PkarrError` ("resolve query received no responses") instead of returning `undefined`, so the `if (!homeserver)` branch works as written only on newer SDKs. Upstream keys the cache by the raw input string, so `<z32>` and `pubky<z32>` for the same user become two entries. Its entries also never expire, so after a [migration](#trust-model-and-credible-exit) they keep pointing at the old homeserver. This version stores the z32 string and builds a fresh `PublicKey` per hit, because some JS calls consume their `PublicKey` argument (see [Republishing](#republishing)).</sub>
+<sub>Adapted from the KB snippet (CI type-checked, 0.14.0) [`troubleshooting.ts#L112-L131`](https://github.com/pubky/pubky-knowledge-base-v2/blob/bb7232d5e8ebebc61c55945bedc87d83d2d6bc26/snippets/js/src/troubleshooting.ts#L112-L131) (permalink; the file has since been deleted). Executed on 0.18.0 against a local testnet: cache miss, a hit via the other string form (`<z32>` and `pubky<z32>` share one entry), invalidation, TTL expiry, and an unknown user returning `undefined`. **Version gotcha:** on SDK 0.12.0, `getHomeserverOf` for an unpublished key **throws** a `PkarrError` ("resolve query received no responses") instead of returning `undefined`, so the `if (!homeserver)` branch works as written only on newer SDKs. Upstream keys the cache by the raw input string (so `<z32>` and `pubky<z32>` become two entries) and never expires entries (so after a [migration](#trust-model-and-credible-exit) they keep pointing at the old homeserver). This version stores the z32 string and builds a fresh `PublicKey` per hit, because some JS calls consume their `PublicKey` argument (see [Republishing](#republishing)).</sub>
 
 Route PKARR through specific relays (browsers require relays):
 
@@ -426,16 +439,20 @@ const client = new Client({
 const pubky = Pubky.withClient(client);
 ```
 
-<sub>Source (KB CI type-checked, 0.14.0): [`developer-guide.ts`](https://github.com/pubky/pubky-knowledge-base-v2/blob/44fcaed5b122464fef97ce8e0f7909d13d0ee350/snippets/js/src/developer-guide.ts). On 0.18.0 it type-checks and the constructors run. It makes no network call and was not run against the mainnet relays. **Gotcha:** `pkarr.relays` **replaces** the default relays rather than appending to them, so list every relay you want. Config shape: `{ maxErrorBodyBytes?: number, pkarr?: { relays?: string[], requestTimeout?: number } }`, where `requestTimeout` is the relay HTTP timeout in ms.</sub>
+<sub>Source (KB CI type-checked, 0.18.0): [`developer-guide.ts#L68-L74`](https://github.com/pubky/pubky-knowledge-base-v2/blob/9b6ee9de312d4c47efc350af37a95195964817e4/snippets/js/src/developer-guide.ts#L68-L74); imports are `Client` and `Pubky` from `@synonymdev/pubky`. Type-checks and the constructors run on 0.18.0 and 0.12.0; it makes no network call and was not run against the mainnet relays. **Gotcha:** `pkarr.relays` **replaces** the default relays rather than appending to them, so list every relay you want. Config options (including `requestTimeout` for the relay HTTP timeout): [`sdk-js.md`](sdk-js.md#wasm-needs-pkarr-relays).</sub>
 
 ### Republishing
 
-**JS `pkdns.publishHomeserverForce` and `publishHomeserverIfStale` consume a `PublicKey` argument** by moving it into WASM. After
-the first call, that JS object is a null handle: reusing it throws `null pointer passed to rust`. Build a fresh `PublicKey` for every
-explicit call.
+**JS `pkdns.publishHomeserverForce` and `publishHomeserverIfStale` consume a `PublicKey` argument** by moving it into WASM. After the
+call, that JS object is a null handle, and reusing it fails in two different ways (observed on 0.18.0):
+- Calling a method on it (for example `z32()`) throws `null pointer passed to rust`.
+- **Passing it to `publish*` again does not throw.** The null handle is read as no argument, so an intended explicit-host (migration)
+  publish **silently** becomes a reuse-the-existing-host publish.
+
+Build a fresh `PublicKey` for every explicit call.
 
 **Pass an explicit host only for the initial or migration publish.** An explicit host on a periodic `IfStale` tick re-asserts that
-host whenever the record is over 1 h old. A long-running process then silently reverts a migration the user made from another
+host whenever the record is over 1 h old, so a long-running process silently reverts a migration the user made from another
 device. For periodic refresh, call `publishHomeserverIfStale()` with **no argument**: it reuses the host already in the record, as the
 SDK's own post-signin publish does.
 
@@ -458,33 +475,33 @@ setInterval(
 ); // Hourly; IfStale publishes only once the 1 h staleness window has passed
 ```
 
-<sub>Adapted from [`troubleshooting.ts#L17-L33`](https://github.com/pubky/pubky-knowledge-base-v2/blob/bb7232d5e8ebebc61c55945bedc87d83d2d6bc26/snippets/js/src/troubleshooting.ts#L17-L33) (KB, 0.14.0, permalink). Upstream reuses `homeserverPk` on every call, which breaks after the first. It also uses a 2 h interval with no error handling. `signer` and `homeserverPk` are declared elsewhere. Executed on 0.18.0 and 0.12.0 against a local testnet, with `setInterval` shimmed to fire once. The force publish with a fresh `PublicKey` and the no-argument `publishHomeserverIfStale()` both succeeded, `homeserverPk` stayed usable, and `getHomeserverOf` then resolved to the homeserver.</sub>
+<sub>Adapted from [`troubleshooting.ts#L17-L33`](https://github.com/pubky/pubky-knowledge-base-v2/blob/bb7232d5e8ebebc61c55945bedc87d83d2d6bc26/snippets/js/src/troubleshooting.ts#L17-L33) (KB, 0.14.0, permalink). Upstream passes the same `homeserverPk` on every call, so every call after the first silently degrades to the no-argument form; it also uses a 2 h interval with no error handling. `signer` and `homeserverPk` are declared elsewhere. Executed on 0.18.0 and 0.12.0 against a local testnet, with `setInterval` shimmed to fire once. The force publish with a fresh `PublicKey` and the no-argument `publishHomeserverIfStale()` both succeeded, `homeserverPk` stayed usable, and `getHomeserverOf` then resolved to the homeserver.</sub>
 
 **Who republishes user records.** By default the homeserver republishes its users' keys every **4 h**
-(`[pkdns] user_keys_republisher_interval = 14400`). It publishes over the DHT, plus the relays in
+(`[pkdns] user_keys_republisher_interval = 14400`), over the DHT plus the relays in
 `dht_relay_nodes = ["https://pkarr.pubky.app", "https://pkarr.pubky.org"]`. It republishes a packet only when that packet's `_pubky`
-target is the homeserver itself. Users who point elsewhere are skipped, and their data is not removed. Publishing directly from cache
-is disabled. A 4 h interval is slower than both the 1 h SDK staleness default and the "few hours" retention, so don't rely on
-server-side refresh alone. Operating a homeserver: [`pubky-infra`](../../pubky-infra/SKILL.md) and
+target is the homeserver itself; users who point elsewhere are skipped, and their data is not removed. Publishing directly from cache
+is disabled. 4 h is slower than both the 1 h SDK staleness default and the "few hours" retention (the KB suggests about hourly for
+active keys), so don't rely on server-side refresh alone. Operating a homeserver:
+[`pubky-infra`](../../pubky-infra/SKILL.md) and
 [`REPUBLISHING.md`](https://github.com/pubky/pubky-homeserver/blob/v0.18.0/docs/REPUBLISHING.md).
 
 ## The homeserver model
 
 A **homeserver** stores and serves user data, with one tenant per public key. Users choose their homeserver and can move at any time.
 It provides public-key signup and signin, third-party app authorization, WebDAV-like file storage (`PUT`/`GET`/`DELETE` plus listing),
-PKARR/PKDNS publishing, event streams, and admin and metrics endpoints for operators. It serves files while the user's device is
-offline. It does **not** decide feeds or ranking; apps and indexers do. Upstream:
-[homeserver README](https://github.com/pubky/pubky-homeserver/blob/main/README.md#what-is-a-homeserver) and
+PKARR/PKDNS publishing, event streams, storage locking, and admin and metrics endpoints for operators. It serves files while the
+user's device is offline. It does **not** decide feeds or ranking; apps and indexers do. Upstream:
+[homeserver README](https://github.com/pubky/pubky-homeserver/blob/v0.18.0/README.md#what-is-a-homeserver) and
 [KB homeserver](https://pubky.org/homeserver/).
 
-- **Default listen sockets:** PubkyTLS `127.0.0.1:6287`, ICANN HTTP `127.0.0.1:6286` (clear-text; the browser and localhost fallback),
-  admin `127.0.0.1:6288` (enabled), and metrics `127.0.0.1:6289` (disabled). The testnet runs a PKARR relay on **15411** and an HTTP relay
-  on **15412**. **The admin interface is privileged, so keep it private.** Apps use the client API through the SDK. Running one:
-  [`pubky-infra`](../../pubky-infra/SKILL.md). These defaults are unchanged at v0.18.0.
-- **Operator changes that affect apps behind proxies:** since v0.17.1 the homeserver takes the client IP (used for rate limits) from
-  the TCP peer or PROXY protocol, not forwarding headers. v0.18.0 adds opt-in trusted client-IP headers; the defaults are
-  `icann_client_identity` and `pubky_client_identity` in `mode = "direct"`. Configuring these is covered in
-  [`pubky-infra`](../../pubky-infra/SKILL.md).
+- **Default listen sockets (unchanged at v0.18.0):** PubkyTLS `127.0.0.1:6287`, ICANN HTTP `127.0.0.1:6286` (clear-text; the browser and
+  localhost fallback), admin `127.0.0.1:6288` (enabled), and metrics `127.0.0.1:6289` (disabled). The testnet runs a PKARR relay on
+  **15411** and an HTTP relay on **15412**. **The admin interface is privileged, so keep it private.** Apps use the client API through
+  the SDK. Running one: [`pubky-infra`](../../pubky-infra/SKILL.md).
+- **Behind proxies:** since v0.17.1 the homeserver takes the client IP (used for rate limits) from the TCP peer or PROXY protocol, not
+  forwarding headers. v0.18.0 adds opt-in trusted client-IP headers (`icann_client_identity` and `pubky_client_identity`, default
+  `mode = "direct"`); configuring them is in [`pubky-infra`](../../pubky-infra/SKILL.md).
 - **`HEAD` returns 405 (v0.17.1+)** on `/signup_tokens/{token}`, the admin `/generate_signup_token`, and both `/events-stream` endpoints.
   `HEAD` on storage and websites is unchanged.
 - **Internals apps never touch:** user files live in a file store (local disk by default, or an object store), and PostgreSQL holds the
@@ -506,19 +523,30 @@ offline. It does **not** decide feeds or ranking; apps and indexers do. Upstream
   | 507 | Quota exceeded | Surface it to the user, with usage from [`GET /account`](#your-own-account-and-quota). If you send `Content-Length`, the quota is checked before streaming starts. |
 
 - **`DELETE`** returns 204, 404 if the entry is missing, and 412/423 for lock conflicts.
-- **LIST** is a `GET` on a path ending in `/`. It returns newline-separated `pubky://<user><path>` lines whose paths are **not
-  percent-encoded** (0.18.0+). It takes `limit`, `cursor` (a bare entry path or a `pubky://` URL, **as a listing returned it**),
+- **LIST** is a `GET` on a path ending in `/`. It returns newline-separated `pubky://<user><path>` lines carrying the stored name
+  unencoded ([Path rules](#path-rules)). It takes `limit`, `cursor` (a bare entry path or a `pubky://` URL, **as a listing returned it**),
   `shallow`, and `reverse`.
   - `limit` defaults to **100** and is **clamped to 1000** in code; the OpenAPI `maximum: 65535` is not honored.
   - Ordering is **lexicographic by path** (`COLLATE "C"`), **not** by time. `reverse` reverses it.
+  - **`shallow` gotcha on released homeservers (≤ v0.18.0; from running the v0.18.0 SQL expression in PostgreSQL, not stated
+    upstream).** The server interpolates the listed directory path into a PostgreSQL regex. If the directory name contains a regex
+    metacharacter other than `.`, a shallow LIST returns wrong entries or fails:
+    - `+`, `*`, `?`, `$`: full descendant paths come back instead of one de-duplicated child folder.
+    - `|`: corrupted paths.
+    - `(`, `)`, `[`: the regex is invalid, so the LIST fails with a server error.
+    - `.` (as in `/pub/pubky.app/`) and a lone `{` list correctly.
+
+    The fix ([#837](https://github.com/pubky/pubky-homeserver/commit/743fe1e)) is **unreleased**. Until it ships, avoid those
+    characters in directory names you list with `shallow=true`, or list deep and collapse client-side.
 - **429 is normal.** Rate-limiter responses carry `Retry-After: <seconds>`, and the header is CORS-exposed. Since v0.15.0 the server also
-  returns 429 when its storage backend rate-limits a request, with `Retry-After: 1` (the object store's per-object mutation limit). Still
-  fall back to backoff when the header is absent.
-- **In released versions (through v0.18.0) there is no hard per-request body cap to rely on** (from reading the code, not stated
-  upstream). Tenant routes declare a `DefaultBodyLimit` of 100 MiB, but the streaming `PUT` handler reads the raw body, which that
-  limit does not cover. Quotas (507) and operator policy or proxies are what actually limit uploads. Claims of a 10 MB / 413 default do
-  not match the code. `main` enforces 100 MiB with **413** on both `PUT` routes, but that is **unreleased**
-  ([Stability](#stability-and-known-limits)), so don't depend on a 413 yet.
+  returns 429 when its storage backend rate-limits a request, with `Retry-After: 1` (the object store's per-object mutation limit). Fall
+  back to backoff when the header is absent.
+- **There is no hard per-request body cap to rely on, at v0.18.0 or on `main`** (from reading the code, not stated upstream). Tenant
+  routes declare a `DefaultBodyLimit` of 100 MiB, but the streaming `PUT` handler reads the raw body, which that limit does not
+  cover. Quotas (507) and operator policy or proxies are what actually limit uploads. Claims of a 10 MB / 413 default do not match
+  the code. A 100 MiB / **413** cap landed on `main` (#808) and was **reverted**
+  ([#859](https://github.com/pubky/pubky-homeserver/commit/85dac0b)) before any release. The homeserver itself never returns 413 for a
+  large upload; a fronting proxy may.
 
 ```ts
 function statusCodeOf(error: unknown): number | undefined {
@@ -552,13 +580,14 @@ async function putWithRetry(
 }
 ```
 
-<sub>Source (KB CI type-checked, 0.14.0): [`troubleshooting.ts#L68-L98`](https://github.com/pubky/pubky-knowledge-base-v2/blob/bb7232d5e8ebebc61c55945bedc87d83d2d6bc26/snippets/js/src/troubleshooting.ts#L68-L98) (permalink). Executed on 0.18.0 against a local testnet: the write read back correctly, and `statusCodeOf` extracted 404 from a real `RequestError`. Its `data` was `{reason:"Http",statusCode:404}` on 0.18.0 and `{statusCode}` on 0.12.0, so the check works on both. The 429 branch was not exercised, because the testnet does not rate-limit. `statusCodeOf` is not an SDK export; see [`sdk-js.md`](sdk-js.md#error-handling). The snippet uses a linear delay and **ignores `Retry-After`**; honor the header when it is present.</sub>
+<sub>Source (KB CI type-checked, 0.14.0): [`troubleshooting.ts#L68-L98`](https://github.com/pubky/pubky-knowledge-base-v2/blob/bb7232d5e8ebebc61c55945bedc87d83d2d6bc26/snippets/js/src/troubleshooting.ts#L68-L98) (permalink). Executed on 0.18.0 against a local testnet: the write read back correctly, and `statusCodeOf` extracted 404 from a real `RequestError` (its `data` was `{reason:"Http",statusCode:404}` on 0.18.0 and `{statusCode}` on 0.12.0, so the check works on both). The testnet does not rate-limit, so the 429 branch ran only against a stub session (two 429s then success: three calls, linear backoff). `statusCodeOf` is not an SDK export; see [`sdk-js.md`](sdk-js.md#error-handling). The snippet **ignores `Retry-After`**; honor the header when it is present.</sub>
 
 **Error categories (0.17.1+).** A JS `RequestError` carries `RequestErrorData` with a `reason` (`Http`, `Timeout`, `Connection`,
-`TlsVerification`, `Body`, `Decode`, `InvalidRequest`, `Other`) and, for HTTP failures, `statusCode`. Browser Fetch may only report `Other`.
-A grant refresh failure is a separate `CredentialRefreshError`, with `data: { statusCode }` only when the refresh endpoint responded.
-**A reason describes the failure, not whether retrying a write is safe:** a timeout does not prove the write was not committed.
-Rust: `errors::RequestError::kind`. Details: [`sdk-js.md`](sdk-js.md#error-handling) and the
+`TlsVerification` (0.18.0+), `Body`, `Decode`, `InvalidRequest`, `Other`) and, for HTTP failures, `statusCode`. Browser Fetch may only
+report `Other`. A grant refresh failure is a separate `CredentialRefreshError`, with `data: { statusCode }` only when the refresh endpoint
+responded. **A reason describes the failure, not whether retrying a write is safe:** a timeout does not prove the write was not
+committed. Rust: `errors::RequestError::kind`. At 0.18.0 an oversized listing response is `RequestError::Validation`. The SDK never
+retries by itself. Details: [`sdk-js.md`](sdk-js.md#error-handling) and the
 [SDK README](https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/README.md#request-errors).
 
 ### Your own account and quota
@@ -579,13 +608,14 @@ const account = await session.grant.account();
 console.log(account.usedBytes, account.quota.effective.storageQuotaMb);
 ```
 
-<sub>Source: [JS README](https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/bindings/js/pkg/README.md) (0.18.0). Executed on 0.18.0 against a local testnet with a root session from `signinBlocking`; it printed `usedBytes` and `quota.effective`. It **fails to type-check on 0.12.0** (TS2339: `account` does not exist on `GrantSession`). Under strict TS, `session.grant` is `GrantSession | undefined` (cookie sessions have none), so guard it before you call `account()`. Status codes and schema: [`openapi-client.yml`](https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-homeserver/openapi-client.yml). Requesting `/:r` exposes the user's whole tree to your app, so ask for it only if you need the account view.</sub>
+<sub>Source: [JS README](https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/bindings/js/pkg/README.md) (0.18.0). Executed on 0.18.0 against a local testnet with a root session from `signinBlocking`; it printed `usedBytes` and `quota.effective`. It **fails on 0.12.0** (`account` does not exist on `GrantSession`). Under strict TS, `session.grant` is `GrantSession | undefined` (cookie sessions have none), so guard it: `const account = await session.grant?.account();` plus an `undefined` check. Requesting `/:r` exposes the user's whole tree to your app, so ask for it only if you need the account view.</sub>
 
 ### Static websites
 
 Since v0.17.1 a homeserver serves each user's static sites from their **public** storage, chosen by the `Host` header. A homeserver that
-serves sites lists the `/info` feature `websites`. This is on by default. When an operator sets `[drive] websites = false`, requests fall
-through to the normal client API and `/info` omits `websites`. Spec: [`WEBSITES.md`](https://github.com/pubky/pubky-homeserver/blob/v0.18.0/docs/WEBSITES.md).
+serves sites lists the `/info` feature `websites`. This is on by default; when an operator sets `[drive] websites = false`, requests fall
+through to the normal client API and `/info` omits `websites`. Spec: [`WEBSITES.md`](https://github.com/pubky/pubky-homeserver/blob/v0.18.0/docs/WEBSITES.md);
+overview: [KB homeserver, static websites](https://pubky.org/homeserver/#static-websites).
 
 | `Host` | Site folder |
 | :-- | :-- |
@@ -597,11 +627,12 @@ through to the normal client API and `/info` omits `websites`. Spec: [`WEBSITES.
 - **Content types are the ones stored at upload**, and every response sends `X-Content-Type-Options: nosniff` and
   `Cache-Control: no-cache`. Store HTML with an HTML content type.
 - **Hosts are case-insensitive, so label folders must be lowercase.** The owner comes from `Host` alone; `pubky-host` is ignored.
-- **Only `GET`/`HEAD` reach a site.** Paths whose first segment is `account`, `auth`, `events`, `events-stream`, `info`, `priv`, `pub`,
-  `session`, `signup`, `signup_tokens`, or `storage` stay on the client API, so a site can't use those as top-level folders.
+- **Only `GET`/`HEAD` reach a site.** A site cannot use client-API route names as top-level folders; the list is in
+  [`WEBSITES.md`](https://github.com/pubky/pubky-homeserver/blob/v0.18.0/docs/WEBSITES.md#paths-that-stay-on-the-api).
 - An unknown user returns 404. A disabled user returns 403.
-- **Limits:** no Range requests, so Safari cannot play `<video>` from a site. Opening `https://<user-key>/` needs a key-aware browser
-  and a PKARR record pointing the user key at the homeserver, and **the SDK has no helper to publish that record yet**.
+- **Limits:** no Range requests, so Safari cannot play `<video>` from a site. Opening `https://<user-key>/` needs a browser that
+  supports PKARR discovery and TLS verification of public-key addresses (PubkyTLS, raw public keys), plus a signed PKARR record
+  pointing the user key at the homeserver. Ordinary browsers do neither today, and **the SDK has no helper to publish that record yet**.
 
 ### Storage locks
 
@@ -615,10 +646,12 @@ ordinary operations never lock.
   `UNLOCK` with an unknown token returns 409, a `lockinfo` body over 16 KiB returns 413, and a homeserver without lock support returns 405.
 - A write that presents the token keeps the lock alive until the write ends. **An unlocked write holds nothing:** a `LOCK` taken while
   the write is still streaming does not stop it.
-- **JS:** `session.storage.lock`, `putTextLocked`, `putBytesLocked`, `putBlobLocked` (0.17.1+), `deleteLocked`, `refreshLock`, and
-  `unlock`. There is **no `putJsonLocked`**. While a lock lives, a plain `putJson`/`putText`/`putBytes`/`putBlob`/`delete` on that path
-  rejects with 423. If `lock()` rejects without a status code, the lock may still be held until it times out, and the path answers 423
-  meanwhile. The KB [sdk.md](https://pubky.org/sdk/#storage-locking) still says JS lacks these helpers; that is stale since 0.15.0.
+- **Your app owns the lock lifecycle and retries;** the SDK only sends the requests and carries the token.
+- **JS gotchas:** there is **no `putJsonLocked`** (`putBlobLocked` exists since 0.17.1). While a lock lives, a plain
+  `putJson`/`putText`/`putBytes`/`putBlob`/`delete` on that path rejects with 423. If `lock()` rejects without a status code, the lock may
+  still be held until it times out, and the path answers 423 meanwhile. Helper list, usage, and renewal:
+  [`sdk-js.md`](sdk-js.md#locks-optional), [KB storage locking](https://pubky.org/sdk/#storage-locking), and the
+  [typedoc `lock` API](https://pubky.github.io/pubky-homeserver/js-sdk-typedoc/classes/SessionStorage.html#lock).
 - **Not "Pubky Locks".** The KB page [Pubky Locks](https://pubky.org/pubky-locks/) describes a separate paid-content application service
   ([pubky/locks](https://github.com/pubky/locks)) whose Lock Server can read the content it serves. It is not a homeserver primitive, is
   unrelated to these WebDAV locks, and is not protocol-level encrypted or guarded data (still **planned**).
@@ -632,14 +665,15 @@ storage.put_locked(&lock, state).await?;
 storage.unlock(&lock).await?;
 ```
 
-<sub>Source: rustdoc example for [`StorageLock`](https://docs.rs/pubky/0.18.0/pubky/struct.StorageLock.html#example) (`no_run`), byte-identical to the 0.18.0 doc example. Executed on 0.18.0 against a local testnet: lock (30 s timeout), get, `put_locked`, and unlock all succeeded, and a plain `put` worked after unlock. **Requires `pubky >= 0.13.0`**: on 0.12.0 it fails to compile (`no method named lock` / `put_locked` / `unlock`). `session` is a `PubkySession`; add `use std::time::Duration;`.</sub>
+<sub>Source: rustdoc example for [`StorageLock`](https://docs.rs/pubky/0.18.0/pubky/struct.StorageLock.html#example) (`no_run`), byte-identical to the 0.18.0 doc example. Executed on 0.18.0 against a local testnet: lock (30 s timeout), get, `put_locked`, and unlock all succeeded, and a plain `put` worked after unlock. **Requires `pubky >= 0.13.0`** (on 0.12.0 the `lock`, `put_locked`, and `unlock` methods do not exist; not re-checked this run). `session` is a `PubkySession`; add `use std::time::Duration;`.</sub>
 
 ### Transport and wire addressing
 
 **Let the SDK build requests.** Choose endpoints or set headers yourself only for deliberate raw HTTP.
 
-- **PubkyTLS** is TLS with Raw Public Keys (RFC 7250): the server's Ed25519 key is verified directly, with no X.509 CA chain. **ICANN**
-  endpoints use standard HTTPS. Transport encryption protects the connection, **not** your data from the homeserver that handles it.
+- **PubkyTLS** is TLS with Raw Public Keys (RFC 7250): the server's Ed25519 key is verified directly, with no X.509 CA chain
+  ([KB glossary](https://pubky.org/glossary/#pubkytls)). **ICANN** endpoints use standard HTTPS. Transport encryption protects the
+  connection, **not** your data from the homeserver that handles it.
   - **A rejected server certificate surfaces as `TlsVerification` (0.18.0+).** After a legitimate homeserver key rotation, a stale
     PKARR cache produces the same error, so it does not prove interception on its own. Re-resolve the homeserver (and drop your own
     cached entry) before treating it as an attack.
@@ -655,8 +689,7 @@ storage.unlock(&lock).await?;
 - **Legacy owner-relative routes (deprecated, still served):** the owner comes from `pubky-host`, then `Host`, then `?pubky-host=`.
 - **Feature detection:** `GET /info` returns `{"features":[...]}`: stable, opaque identifiers. Clients **must ignore unknown values**.
   - At 0.18.0 the list is `path-addressed-storage`, `grant-proof-logout`, and `webdav-locks`, plus `websites` when the operator leaves
-    `[drive] websites` enabled (the default).
-  - `grant-delegation` exists only on unreleased `main`.
+    `[drive] websites` enabled (the default). `grant-delegation` exists only on unreleased `main`.
   - The SDK reads `/info` with a 16 KiB body cap and a 5 s timeout, and caches features for 60 s.
   - **Since SDK 0.18.0, a failed `/info` fetch keeps the last known features** and retries after 5 s. Earlier SDKs could fall back to
     legacy addressing after one transient `/info` error.
@@ -665,7 +698,7 @@ storage.unlock(&lock).await?;
     owner as **z32**.
 - **Deprecation clock:** the first stable SDK release with path addressing was v0.12.0 (2026-09-14). Legacy removal comes up for review no
   earlier than **2027-09-14**, and still requires an explicit review. Keep the fallback until then. See
-  [`STORAGE_ADDRESSING_MIGRATION.md`](https://github.com/pubky/pubky-homeserver/blob/main/docs/STORAGE_ADDRESSING_MIGRATION.md).
+  [`STORAGE_ADDRESSING_MIGRATION.md`](https://github.com/pubky/pubky-homeserver/blob/v0.18.0/docs/STORAGE_ADDRESSING_MIGRATION.md).
 - **SDK client limits (0.13.0+):** HTTP error bodies are captured up to **4096 bytes** by default. Change this with Rust
   `PubkyHttpClient::builder().max_error_body_bytes(n)` or JS `new Client({ maxErrorBodyBytes })`; `0` skips the body and uses the status
   reason. Event streams default to effectively **unbounded** per-event size, so set Rust `.max_event_bytes(n)` or JS `.maxEventBytes(n)`
@@ -699,10 +732,14 @@ let response = client.request_async(Method::GET, url).await?.send().await?;
 
 - **PKARR decides where an identity lives,** but only as clients re-resolve it. Records expire, lookups fail, and caches (DHT, relay,
   and app caches such as `homeserverCache` above) delay hosting changes. A new discovery record does **not** recover missing files.
-- **Migrating today:** sign up on the new homeserver, re-upload the data **manually**, then update the record with
-  `publish_homeserver_force` / `publishHomeserverForce`.
-- **Pubky Backup** (desktop) keeps local snapshots of published homeserver data. Re-upload is manual. Seamless restore and mirroring
-  are **planned**.
+- **Migrating today:** sign up on the new homeserver, copy the data there **manually**, then update the record with
+  `publish_homeserver_force` / `publishHomeserverForce`. There is no automatic migration or failover.
+- **Pubky Backup** (desktop) keeps local copies and snapshots of **homeserver files**: an identity's public files by public key,
+  and its private files only after the user signs in to Pubky Backup and approves read access in Pubky Ring (`/priv` itself is
+  still alpha). It copies files as stored, so encrypted files stay encrypted. Signing out stops private sync and leaves existing
+  copies on disk. **Restoring to a homeserver is a manual upload.** Backup restore, cloud backup, two-way sync, and homeserver
+  mirroring with failover are **planned, not shipped** ([KB Pubky Backup](https://pubky.org/pubky-backup/),
+  [KB censorship resistance](https://pubky.org/censorship-resistance/)).
 - Identity separation makes credible exit possible, but with few providers and migration tools it may not yet be fully practical
   ([KB credible exit](https://pubky.org/credible-exit/)).
 
@@ -730,7 +767,7 @@ const response = await fetch(
 const posts = await response.json();
 ```
 
-<sub>Source (KB CI type-checked, 0.14.0): [`developer-guide.ts`](https://github.com/pubky/pubky-knowledge-base-v2/blob/44fcaed5b122464fef97ce8e0f7909d13d0ee350/snippets/js/src/developer-guide.ts). Executed as a **read-only `GET` against live Nexus** (not the testnet) on 2026-11-12: HTTP 200 with an array of 10 post views (`details`, `counts`, `tags`, `relationships`, `bookmark`).</sub>
+<sub>Source (KB CI type-checked, 0.18.0): [`developer-guide.ts#L80-L83`](https://github.com/pubky/pubky-knowledge-base-v2/blob/9b6ee9de312d4c47efc350af37a95195964817e4/snippets/js/src/developer-guide.ts#L80-L83). Executed verbatim as a **read-only `GET` against live Nexus** (not the testnet) on 2026-12-01: HTTP 200 with an array of 10 post views (`details`, `counts`, `tags`, `relationships`, `bookmark`), matching the live `/v0` OpenAPI (`limit` 1–50, default 10).</sub>
 
 > **Nexus `/v0` is unstable.** Expect breaking changes, and don't hardcode response shapes. Swagger is authoritative:
 > <https://nexus.pubky.app/swagger-ui/>. To run Nexus, see [`pubky-infra`](../../pubky-infra/SKILL.md). For read-only Cypher over the
@@ -750,7 +787,16 @@ These are what indexers consume. Parameters are authoritative in
 - **Cursors are numeric event IDs only (0.18.0+, breaking, #753).** Both endpoints, and the admin `/events-stream`, reject legacy Base32
   timestamp cursors with **400**. The default cursor is `0`. Persist the numeric cursor you last processed; if you only have a legacy
   cursor, restart from `0` and make event handling idempotent, since events repeat.
-- Event URLs carry **plain** (not percent-encoded) paths since 0.18.0 (see [Path rules](#path-rules)).
+- Event URLs carry the stored name unencoded, as listings do ([Path rules](#path-rules)).
+- **Private (`/priv`, alpha) streams: build reconnect-with-cursor now.**
+  - **Unreleased on `main`** ([#876](https://github.com/pubky/pubky-homeserver/commit/859da31)): a stream that includes a private path
+    closes when the credential that opened it is revoked or expires. It closes **as a whole**, including any public paths in it, and
+    **without an error event**. A bearer lasts at most one hour and refreshing it does not extend an open stream, so a long-lived
+    private subscriber must reconnect at least hourly (`token_expires_at` gives the deadline) and resume from its last cursor.
+    Public-only and cookie streams are unaffected.
+  - **At v0.18.0** the stream does not close at expiry: per that fix's commit message, a private stream opened with a grant bearer
+    could outlive its credential until the client reconnected. Don't rely on either behaviour. Treat a silent close as normal,
+    re-authenticate, and resume from the last cursor you processed.
 
 ### SDK actors and the social write flow
 
@@ -766,8 +812,12 @@ These are what indexers consume. Parameters are authoritative in
 
 The JS package initializes WASM before it exposes any API, and it needs Node 20+.
 
-**Social write flow:** build the object per [`app-specs.md`](app-specs.md), `PUT` it to your homeserver, and the homeserver emits an
-event. Indexers pick it up; others read it via Nexus or directly via public storage.
+**Social write flow** ([KB architecture](https://pubky.org/architecture/)):
+1. The authenticator (Pubky Ring) issues a grant, and the app exchanges the grant plus a proof-of-possession for a bearer token
+   ([`auth.md`](auth.md)).
+2. The app builds the object per [`app-specs.md`](app-specs.md) and `PUT`s it under `/pub/pubky.app/...` on the user's homeserver.
+3. The homeserver emits an event. Indexers such as Nexus poll the event feed and index it.
+4. Others read it via Nexus (`GET /v0/stream/posts`, unstable) or directly via public storage.
 
 ## Authentication
 
@@ -777,11 +827,21 @@ event. Indexers pick it up; others read it via Nexus or directly via public stor
   Use grant auth for new code and migrate existing code now; see
   [`docs/v0.10-migration`](https://github.com/pubky/pubky-homeserver/tree/v0.18.0/docs/v0.10-migration). Grant-only features such as
   [`GET /account`](#your-own-account-and-quota) return 401 to cookie sessions.
+- **A grant** is a signed authorization bound to the app's proof-of-possession (PoP) key. Its capabilities authorize storage reads,
+  writes, or delivery of scoped encryption keys. The grant expires; delivered encryption keys do not.
 - **Capabilities** have the form `<scope>:<actions>`; `/:rw` covers both roots.
-- **The `e` action (0.16.0+)** lets the signer deliver scoped content keys with the grant. It grants **no** HTTP storage access: it is
-  client-side key delivery, **not** encrypted storage on the homeserver. The keys are **permanent**: revoking or expiring the grant does
-  not take them back, and they cannot be rotated. Requesting `e` on `/` hands over every key the user will ever have, and older
-  homeservers reject grants containing `e`.
+- **The `e` action (0.16.0+)** lets the signer deliver scoped content keys with the grant: symmetric keys derived from the identity
+  secret and the approved storage paths. It grants **no** HTTP storage access: it is client-side key delivery, **not** encrypted
+  storage on the homeserver (encrypted or guarded data as a general primitive is still **planned**).
+  - **The keys are permanent.** Revoking or expiring the grant does not take them back, and they cannot be rotated. An app that
+    received a key can decrypt content encrypted under it, **including future content**.
+  - **Request the narrowest scopes you need.** Requesting `e` on `/` hands over every key the user will ever have. Older homeservers
+    reject grants containing `e`.
+  - **Saved signed approvals hold the encryption keys as plaintext in IndexedDB.** Scripts on the same origin, and anyone with a copy
+    of the browser profile, can read them, even when the delegated signing key is non-extractable. Treat session exports and saved
+    records as sensitive key material.
+  - Upstream: [KB security model, scoped encryption keys](https://pubky.org/security-model/#scoped-encryption-keys) and
+    [`scoped-encryption-keys.md`](https://github.com/pubky/pubky-homeserver/blob/v0.18.0/docs/scoped-encryption-keys.md).
 
 Never collect a user's secret key or recovery material in an app (see [Identity](#identity-the-ed25519-keypair)). Grant flows,
 capabilities, `pubkyauth` URLs, signup tokens, session lifecycle, and scoped encryption keys are in [`auth.md`](auth.md).
@@ -792,27 +852,45 @@ capabilities, `pubkyauth` URLs, signup tokens, session lifecycle, and scoped enc
   on: `/priv` is alpha, and encryption, mirroring, and backup restore are planned.
 - **Everything is pre-1.0:** the `/pub` layout is not stabilized, Nexus `/v0` is unstable, and app-specs are v0.x. Pin `pubky` /
   `@synonymdev/pubky` to an exact version (current: **0.18.0**).
-- **Unreleased on `main` after v0.18.0. Do not document these as available:**
-  - child grants and the `/info` feature `grant-delegation` (#792, breaking; caps a parent grant's lifetime at two years)
-  - a 100 MiB upload cap on both `PUT` routes, including streams without `Content-Length`, returning **413** (#808)
-  - the WASM SDK applying `request_timeout` per request and bounding internal body reads (#725)
-  - the signup service reporting concurrent signups for the same key as a conflict (#777)
-  - refactors of deep-link query parsing (#815) and file listing (#814)
+- **Unreleased on `main` after v0.18.0.** The full list is the
+  [compare view](https://github.com/pubky/pubky-homeserver/compare/v0.18.0...main). **Do not document or depend on any of it as
+  available.** The items that will change app code:
+  - **Child (delegated) grants** and redirect sign-in from Pubky Accounts (#792, #805, #831, #852; breaking). They add the `/info`
+    feature `grant-delegation` and `POST /auth/grant/reconnect`. The doc `docs/delegated-grants.md` exists only on `main`.
+  - **Upload controls on `PUT`:** a per-user concurrent upload limit (extra uploads get **429** with `Retry-After`; #861) and **408**
+    after 60 s without body data, keeping the previous file (#865). Connections that send no first request within 10 s are closed (#855).
+  - **SDK errors (breaking):** `RequestError::Server` gains `retry_after` (#853); byte-limit overflows become `RequestError::Oversized` /
+    JS reason `Oversized`; mid-stream SSE failures become `RequestError::Transport` (#819).
+  - **Private event streams** close when their credential is revoked or expires (#876; see [Event streams](#event-streams)).
+  - **The `shallow` LIST regex fix** (#837; see the LIST gotcha in [the homeserver model](#the-homeserver-model)).
+  - **`/info` 404 handling:** a 404 counts as an answer and clears the cached features.
+  - **Reverted, never released:** the 100 MiB / 413 upload cap (#808, reverted by #859).
 - **Stale sources to avoid.** The [pubky-ai-kit](https://github.com/pubky/pubky-ai-kit/blob/5654d0d27218/pubky-dev-context.md)
-  core-architecture section is out of date. It says `/priv` is not formalized, claims a 10 MB / 413 payload default (that matches
-  Synonym's public-homeserver policy of 1 GB per user with a 10 MB per-file ceiling, not the code, and not `main`'s unreleased 100 MiB
-  cap), says all sessions share one cookie, uses `startAuthFlow()` (now `startCookieAuthFlow`; the grant flow is `startGrantAuthFlow`),
-  and describes 3-minute AuthTokens. Still valid there: its scope conventions, the shared-facade advice, blobs carrying a MIME type,
-  PostgreSQL holding only metadata, and 429 being normal.
+  core-architecture section (unchanged since 2026-05-27) is out of date. It:
+  - says `/priv` is not formalized (it shipped as **alpha** in homeserver v0.10.0);
+  - claims a 10 MB / 413 default per-request limit, which the same document attributes to Synonym's public-homeserver policy
+    (1 GB per user, 10 MB per file); it does not match the code at v0.18.0 or on `main`;
+  - says Pubky Backup covers public `/pub` data only (the KB now documents private-file backup after sign-in through Ring);
+  - says all sessions share one cookie, uses `startAuthFlow()` (now `startCookieAuthFlow`; the grant flow is `startGrantAuthFlow`),
+    and describes 3-minute AuthTokens (superseded by grant and bearer auth).
+
+  Still valid there: its scope conventions, the three path forms, the public-key string formats, the shared-facade advice, blobs
+  carrying a MIME type, PostgreSQL holding only metadata, 429 being normal, and the Nexus component list.
 - Gotchas in brief:
-  - Storage paths are plain names since 0.18.0, and older files with escaped names keep their `%XX` names ([Path rules](#path-rules)).
+  - Storage paths are plain names since SDK 0.18.0, and older files with escaped names keep their `%XX` names ([Path rules](#path-rules)).
   - Event cursors must be numeric since 0.18.0 ([Event streams](#event-streams)).
-  - JS `pkdns.publish*` consumes its `PublicKey` argument, and an explicit host on a periodic `IfStale` can revert migrations ([Republishing](#republishing)).
+  - Private event streams need reconnect-with-cursor logic ([Event streams](#event-streams)).
+  - JS `pkdns.publish*` consumes its `PublicKey` argument; reusing it silently drops the explicit host. An explicit host on a periodic
+    `IfStale` can revert migrations ([Republishing](#republishing)).
   - `pkarr.relays` replaces the default relays.
   - LIST clamps `limit` at 1000 and orders by path.
-  - Released homeservers have no reliable body-size cap.
+  - On homeservers up to v0.18.0, `shallow` LIST returns wrong entries or a server error for directory names containing a regex
+    metacharacter other than `.` (`+ * ? $ | ( ) [`) ([the homeserver model](#the-homeserver-model)).
+  - Homeservers have no reliable per-request body-size cap. The homeserver itself never returns 413 for a large upload; a fronting
+    proxy may.
   - A 409 can mean "read again and retry" ([the homeserver model](#the-homeserver-model)).
   - Private file bodies can outlive sign-out in the browser cache ([Storage roots and access](#storage-roots-and-access)).
+  - Delivered `e` keys are permanent and are stored as plaintext in IndexedDB ([Authentication](#authentication)).
 
 ## Upstream references
 
@@ -821,12 +899,15 @@ capabilities, `pubkyauth` URLs, signup tokens, session lifecycle, and scoped enc
 - **Homeserver client API:** [`openapi-client.yml`](https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-homeserver/openapi-client.yml) ·
   [`PRIVATE_STORAGE.md`](https://github.com/pubky/pubky-homeserver/blob/v0.18.0/docs/PRIVATE_STORAGE.md) ·
   [`WEBSITES.md`](https://github.com/pubky/pubky-homeserver/blob/v0.18.0/docs/WEBSITES.md) ·
-  [`STORAGE_ADDRESSING_MIGRATION.md`](https://github.com/pubky/pubky-homeserver/blob/main/docs/STORAGE_ADDRESSING_MIGRATION.md) ·
+  [`STORAGE_ADDRESSING_MIGRATION.md`](https://github.com/pubky/pubky-homeserver/blob/v0.18.0/docs/STORAGE_ADDRESSING_MIGRATION.md) ·
   [`REPUBLISHING.md`](https://github.com/pubky/pubky-homeserver/blob/v0.18.0/docs/REPUBLISHING.md) ·
   [`scoped-encryption-keys.md`](https://github.com/pubky/pubky-homeserver/blob/v0.18.0/docs/scoped-encryption-keys.md) ·
   [releases](https://github.com/pubky/pubky-homeserver/releases)
 - **PKARR:** [pkarr introduction](https://github.com/pubky/pkarr/blob/main/docs/introduction.md) · [design](https://github.com/pubky/pkarr/blob/main/design/base.md)
-- **Knowledge base:** [architecture](https://pubky.org/architecture/) · [security model](https://pubky.org/security-model/) ·
-  [authentication](https://pubky.org/authentication/) · [pkarr](https://pubky.org/pkarr/) · [mainline-dht](https://pubky.org/mainline-dht/) ·
+- **Knowledge base:** [architecture](https://pubky.org/architecture/) · [homeserver](https://pubky.org/homeserver/) ·
+  [security model](https://pubky.org/security-model/) · [authentication](https://pubky.org/authentication/) ·
+  [pkarr](https://pubky.org/pkarr/) · [pkdns](https://pubky.org/pkdns/) · [mainline-dht](https://pubky.org/mainline-dht/) ·
+  [SDK](https://pubky.org/sdk/#storage-paths) · [Pubky Backup](https://pubky.org/pubky-backup/) ·
+  [credible exit](https://pubky.org/credible-exit/) · [glossary](https://pubky.org/glossary/) ·
   [app architectures](https://pubky.org/app-architectures/) · [developer guide](https://pubky.org/developer-guide/)
 - **Nexus:** [repo](https://github.com/pubky/pubky-nexus) · [Swagger](https://nexus.pubky.app/swagger-ui/)

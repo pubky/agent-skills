@@ -2,15 +2,15 @@
   "path": "skills/pubky-infra/references/dns-and-relays.md",
   "role": "normal",
   "accept": true,
-  "generatedAt": "2026-11-12T08:25:14.580Z",
+  "generatedAt": "2026-12-02T15:16:35.688Z",
   "sourcesUsed": [
     {
       "repo": "pkdns",
-      "sha": "2d21258a71d725ce56eeedca104d8cc26050bf71"
+      "sha": "bc8dc0f54793f80d62c7c9c2d82c4bdd149f9353"
     },
     {
       "repo": "pkarr",
-      "sha": "1fe1b2e9b013438998dd5491f6d169bb9b580d39"
+      "sha": "5fb961a7091dddef6a6415976f3b824dfc3d1f46"
     },
     {
       "repo": "mainline",
@@ -19,130 +19,141 @@
   ],
   "provenance": [
     {
-      "anchor": "pkdns-resolver",
+      "anchor": "Self-sovereign DNS and relays (operator)",
+      "repo": "pubky/agent-skills",
+      "path": "skills/pubky/references/concepts.md",
+      "sha": "3977f41675cac8a2e24a0d311de45db0a8352ec6"
+    },
+    {
+      "anchor": "pkdns resolver",
       "repo": "pubky/pkdns",
       "path": "README.md",
-      "sha": "2d21258a71d725ce56eeedca104d8cc26050bf71",
-      "url": "https://github.com/pubky/pkdns/blob/master/README.md"
+      "sha": "v0.7.1"
     },
     {
-      "anchor": "cli",
-      "repo": "pubky/pkdns",
-      "path": "server/src/main.rs",
-      "sha": "a39d2b4a613a5775405ef8998e7efc498f23e4b7",
-      "url": "https://github.com/pubky/pkdns/blob/v0.7.1/server/src/main.rs"
-    },
-    {
-      "anchor": "config-pkdns-dirpkdnstoml",
+      "anchor": "Config: <pkdns-dir>/pkdns.toml",
       "repo": "pubky/pkdns",
       "path": "server/src/config/config_file.rs",
-      "sha": "a39d2b4a613a5775405ef8998e7efc498f23e4b7",
-      "url": "https://github.com/pubky/pkdns/blob/v0.7.1/server/src/config/config_file.rs"
+      "sha": "v0.7.1",
+      "url": "https://github.com/pubky/pkdns/blob/v0.7.1/server/src/config/config_file.rs#L216-L246"
     },
     {
-      "anchor": "dns-over-https",
+      "anchor": "DNS-over-HTTPS",
       "repo": "pubky/pkdns",
-      "path": "docs/dns-over-https.md",
-      "sha": "a39d2b4a613a5775405ef8998e7efc498f23e4b7",
-      "url": "https://github.com/pubky/pkdns/blob/v0.7.1/docs/dns-over-https.md"
+      "path": "server/src/dns_over_https/server.rs",
+      "sha": "v0.7.1",
+      "url": "https://github.com/pubky/pkdns/blob/v0.7.1/server/src/dns_over_https/server.rs#L40-L59"
     },
     {
-      "anchor": "docker",
+      "anchor": "Docker",
       "repo": "pubky/pkdns",
       "path": "compose.yaml",
-      "sha": "2d21258a71d725ce56eeedca104d8cc26050bf71",
-      "url": "https://github.com/pubky/pkdns/blob/master/compose.yaml"
+      "sha": "bc8dc0f54793f80d62c7c9c2d82c4bdd149f9353"
     },
     {
-      "anchor": "verify-and-log",
+      "anchor": "Verify and log",
       "repo": "pubky/pkdns",
       "path": "servers.txt",
-      "sha": "2d21258a71d725ce56eeedca104d8cc26050bf71",
-      "url": "https://github.com/pubky/pkdns/blob/master/servers.txt"
+      "sha": "bc8dc0f54793f80d62c7c9c2d82c4bdd149f9353"
     },
     {
-      "anchor": "pkdns-cli-publish-your-own-records",
+      "anchor": "Verify and log (forward/bootstrap)",
+      "repo": "pubky/pkdns",
+      "path": "server/src/resolution/pkd/pkarr_resolver.rs",
+      "sha": "v0.7.1",
+      "url": "https://github.com/pubky/pkdns/blob/v0.7.1/server/src/resolution/pkd/pkarr_resolver.rs#L110-L145"
+    },
+    {
+      "anchor": "pkdns-cli (publish your own records)",
       "repo": "pubky/pkdns",
       "path": "cli/src/cli.rs",
-      "sha": "a39d2b4a613a5775405ef8998e7efc498f23e4b7",
-      "url": "https://github.com/pubky/pkdns/blob/v0.7.1/cli/src/cli.rs"
+      "sha": "v0.7.1"
     },
     {
       "anchor": "pkarr-relay",
       "repo": "pubky/pkarr",
       "path": "relay/README.md",
-      "sha": "345230027f17b94a322df385d8ce7b3dac294de3",
-      "url": "https://github.com/pubky/pkarr/releases/tag/v9.0.0"
+      "sha": "5fb961a7091dddef6a6415976f3b824dfc3d1f46"
     },
     {
-      "anchor": "install-and-run",
+      "anchor": "Release vs main",
+      "repo": "pubky/pkarr",
+      "path": "relay/src/rate_limiting.rs",
+      "sha": "5fb961a7091dddef6a6415976f3b824dfc3d1f46"
+    },
+    {
+      "anchor": "Install and run",
       "repo": "pubky/pkarr",
       "path": "relay/src/main.rs",
-      "sha": "345230027f17b94a322df385d8ce7b3dac294de3",
-      "url": "https://github.com/pubky/pkarr/blob/v9.0.0/relay/src/main.rs"
+      "sha": "5fb961a7091dddef6a6415976f3b824dfc3d1f46"
     },
     {
-      "anchor": "config",
+      "anchor": "Config",
       "repo": "pubky/pkarr",
       "path": "relay/src/config.example.toml",
-      "sha": "345230027f17b94a322df385d8ce7b3dac294de3",
-      "url": "https://github.com/pubky/pkarr/blob/v9.0.0/relay/src/config.example.toml"
+      "sha": "v9.0.0"
     },
     {
-      "anchor": "http-api",
+      "anchor": "Config (unsafe run fns)",
       "repo": "pubky/pkarr",
-      "path": "relay/src/response.rs",
-      "sha": "345230027f17b94a322df385d8ce7b3dac294de3",
-      "url": "https://github.com/pubky/pkarr/blob/v9.0.0/relay/src/response.rs"
+      "path": "relay/src/lib.rs",
+      "sha": "v9.0.0",
+      "url": "https://github.com/pubky/pkarr/blob/v9.0.0/relay/src/lib.rs#L248-L262"
     },
     {
-      "anchor": "docker-and-health",
+      "anchor": "Trusted proxy on main",
+      "repo": "pubky/pkarr",
+      "path": "docs/relay-deployment.md",
+      "sha": "5fb961a7091dddef6a6415976f3b824dfc3d1f46"
+    },
+    {
+      "anchor": "HTTP API",
+      "repo": "pubky/pkarr",
+      "path": "relay/src/error.rs",
+      "sha": "v9.0.0"
+    },
+    {
+      "anchor": "Docker and health",
       "repo": "pubky/pkarr",
       "path": "docker-compose.yml",
-      "sha": "345230027f17b94a322df385d8ce7b3dac294de3",
-      "url": "https://github.com/pubky/pkarr/blob/v9.0.0/docker-compose.yml"
+      "sha": "5fb961a7091dddef6a6415976f3b824dfc3d1f46"
     },
     {
-      "anchor": "public-relays",
+      "anchor": "Security contract",
+      "repo": "pubky/pkarr",
+      "path": "SECURITY_CONTRACT.md",
+      "sha": "5fb961a7091dddef6a6415976f3b824dfc3d1f46"
+    },
+    {
+      "anchor": "Public relays",
       "repo": "pubky/pkarr",
       "path": "relays.txt",
-      "sha": "345230027f17b94a322df385d8ce7b3dac294de3",
-      "url": "https://github.com/pubky/pkarr/blob/v9.0.0/relays.txt"
+      "sha": "5fb961a7091dddef6a6415976f3b824dfc3d1f46"
     },
     {
-      "anchor": "pointing-clients-at-relays",
+      "anchor": "Pointing clients at relays",
       "repo": "pubky/pkarr",
       "path": "pkarr/src/client/builder.rs",
-      "sha": "345230027f17b94a322df385d8ce7b3dac294de3",
-      "url": "https://github.com/pubky/pkarr/blob/v9.0.0/pkarr/src/client/builder.rs"
+      "sha": "5fb961a7091dddef6a6415976f3b824dfc3d1f46",
+      "url": "https://github.com/pubky/pkarr/blob/5fb961a7091dddef6a6415976f3b824dfc3d1f46/pkarr/src/client/builder.rs#L202-L263"
     },
     {
-      "anchor": "pointing-clients-at-relays",
+      "anchor": "Pointing clients at relays (pubky SDK pkarr version)",
       "repo": "pubky/pubky-homeserver",
       "path": "Cargo.toml",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/main/Cargo.toml"
+      "sha": "3566222"
     },
     {
-      "anchor": "republishing",
+      "anchor": "Republishing",
       "repo": "pubky/pkarr",
-      "path": "docs/integration.md",
-      "sha": "345230027f17b94a322df385d8ce7b3dac294de3",
-      "url": "https://github.com/pubky/pkarr/blob/v9.0.0/docs/integration.md#updating-a-published-packet"
+      "path": "pkarr/src/client/cache.rs",
+      "sha": "5fb961a7091dddef6a6415976f3b824dfc3d1f46"
     },
     {
-      "anchor": "republishing",
-      "repo": "pubky/pkarr",
-      "path": "pkarr/src/types/timestamp.rs",
-      "sha": "345230027f17b94a322df385d8ce7b3dac294de3",
-      "url": "https://github.com/pubky/pkarr/blob/v9.0.0/pkarr/src/types/timestamp.rs"
-    },
-    {
-      "anchor": "mainline-the-dht-node",
+      "anchor": "mainline (the DHT node)",
       "repo": "pubky/mainline",
       "path": "README.md",
-      "sha": "f362949c731158112d6e0b4b0a25ecf059bee490",
-      "url": "https://github.com/pubky/mainline"
+      "sha": "f362949c731158112d6e0b4b0a25ecf059bee490"
     }
   ],
   "snippet": {
@@ -153,15 +164,13 @@
     "failing": []
   },
   "factCheck": {
-    "supported": 19,
+    "supported": 47,
     "refuted": 0,
     "caveated": 5,
     "unsupported": 0
   },
-  "guardrailViolations": [
-    "pkdns section: 'This upstream README warning (added in #129) also covers the public servers in servers.txt and the public DoH endpoint', and in Verify and log: 'the README warning says not to rely on them'. This attributes to upstream a statement it does not make. The warning names only pkdns, and README line 20 still promotes the hosted servers for trying pkdns. Present it as our inference."
-  ],
-  "wordCount": 4465,
+  "guardrailViolations": [],
+  "wordCount": 6077,
   "substance": {
     "ok": true,
     "reasons": []

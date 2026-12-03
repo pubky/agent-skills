@@ -2,152 +2,152 @@
   "path": "skills/pubky-infra/references/local-stack.md",
   "role": "normal",
   "accept": true,
-  "generatedAt": "2026-10-26T14:07:49.115Z",
+  "generatedAt": "2026-12-02T15:16:35.688Z",
   "sourcesUsed": [
     {
       "repo": "pubky-docker",
-      "sha": "bb01419b3c1443ac32b85cc42d78bd801e04e63b"
+      "sha": "7af018f323717d33ce49ebca3e6b9d501923c594"
     }
   ],
   "provenance": [
     {
-      "anchor": "intro",
-      "repo": "pubky/pubky-docker",
-      "path": "Readme.md",
-      "sha": "bb01419",
-      "url": "https://github.com/pubky/pubky-docker/blob/bb01419/Readme.md#L3-L5"
-    },
-    {
-      "anchor": "local-development-only",
-      "repo": "pubky/pubky-docker",
-      "path": "Readme.md",
-      "sha": "bb01419",
-      "url": "https://github.com/pubky/pubky-docker/blob/bb01419/Readme.md#L7-L23"
-    },
-    {
-      "anchor": "local-development-only",
+      "anchor": "full-local-stack-pubky-docker",
       "repo": "pubky/pubky-docker",
       "path": "docker-compose.yml",
-      "sha": "bb01419",
-      "url": "https://github.com/pubky/pubky-docker/blob/bb01419/docker-compose.yml"
+      "sha": "7af018f323717d33ce49ebca3e6b9d501923c594",
+      "url": "https://github.com/pubky/pubky-docker/blob/7af018f323717d33ce49ebca3e6b9d501923c594/docker-compose.yml#L6-L225"
+    },
+    {
+      "anchor": "local-development-only",
+      "repo": "pubky/pubky-docker",
+      "path": "Readme.md",
+      "sha": "7af018f323717d33ce49ebca3e6b9d501923c594",
+      "url": "https://github.com/pubky/pubky-docker/blob/7af018f323717d33ce49ebca3e6b9d501923c594/Readme.md#L3-L23"
+    },
+    {
+      "anchor": "local-development-only",
+      "repo": "pubky/pubky-knowledge-base-v2",
+      "path": "src/content/docs/pubky-docker.md",
+      "sha": "9b6ee9de312d4c47efc350af37a95195964817e4",
+      "url": "https://github.com/pubky/pubky-knowledge-base-v2/blob/9b6ee9de312d4c47efc350af37a95195964817e4/src/content/docs/pubky-docker.md#L6-L12"
     },
     {
       "anchor": "quick-start-public-images",
       "repo": "pubky/pubky-docker",
       "path": "Readme.md",
-      "sha": "bb01419",
-      "url": "https://github.com/pubky/pubky-docker/blob/bb01419/Readme.md#L39-L57"
+      "sha": "7af018f323717d33ce49ebca3e6b9d501923c594",
+      "url": "https://github.com/pubky/pubky-docker/blob/7af018f323717d33ce49ebca3e6b9d501923c594/Readme.md#L39-L57"
     },
     {
       "anchor": "quick-start-public-images",
       "repo": "pubky/pubky-nexus",
-      "path": "Docker Hub synonymsoft/pubky-nexus tags",
+      "path": "nexus-common/src/config/watcher.rs",
       "sha": "716b64fc561a06dc3394a12eabe8c57ec6d6b074",
-      "url": "https://hub.docker.com/v2/repositories/synonymsoft/pubky-nexus/tags?page_size=100"
+      "url": "https://github.com/pubky/pubky-nexus/blob/716b64fc561a06dc3394a12eabe8c57ec6d6b074/nexus-common/src/config/watcher.rs#L37-L38"
     },
     {
       "anchor": "compose-profiles",
       "repo": "pubky/pubky-docker",
       "path": ".env-sample",
-      "sha": "bb01419",
-      "url": "https://github.com/pubky/pubky-docker/blob/bb01419/.env-sample#L5-L9"
+      "sha": "7af018f323717d33ce49ebca3e6b9d501923c594",
+      "url": "https://github.com/pubky/pubky-docker/blob/7af018f323717d33ce49ebca3e6b9d501923c594/.env-sample#L5-L9"
     },
     {
       "anchor": "image-tags-registry-and-network",
       "repo": "pubky/pubky-docker",
       "path": "docker-compose.yml",
-      "sha": "bb01419",
-      "url": "https://github.com/pubky/pubky-docker/blob/bb01419/docker-compose.yml#L27-L32"
+      "sha": "7af018f323717d33ce49ebca3e6b9d501923c594",
+      "url": "https://github.com/pubky/pubky-docker/blob/7af018f323717d33ce49ebca3e6b9d501923c594/docker-compose.yml#L27-L66"
     },
     {
       "anchor": "image-tags-registry-and-network",
-      "repo": "pubky/pubky-docker",
-      "path": "homeserver.entrypoint.sh",
-      "sha": "bb01419",
-      "url": "https://github.com/pubky/pubky-docker/blob/bb01419/homeserver.entrypoint.sh"
+      "repo": "pubky/pubky-homeserver",
+      "path": "pubky-testnet/src/static_testnet.rs",
+      "sha": "v0.18.0",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-testnet/src/static_testnet.rs#L396-L408"
     },
     {
       "anchor": "pubky-app-runtime-config",
       "repo": "pubky/pubky-app",
       "path": "src/libs/runtime-config/runtime-config.schema.ts",
-      "sha": "142f65de419a914e9f0edea926159c4b1c89653a",
-      "url": "https://github.com/pubky/pubky-app/blob/142f65de419a914e9f0edea926159c4b1c89653a/src/libs/runtime-config/runtime-config.schema.ts#L538-L539"
+      "sha": "c022bc69c12fc1a0b55f893b8b36be19149cc299",
+      "url": "https://github.com/pubky/pubky-app/blob/c022bc69c12fc1a0b55f893b8b36be19149cc299/src/libs/runtime-config/runtime-config.schema.ts#L535-L600"
     },
     {
       "anchor": "pubky-app-runtime-config",
-      "repo": "pubky/pubky-app",
-      "path": "docs/adr/0017-runtime-config-injection.md",
-      "sha": "142f65de419a914e9f0edea926159c4b1c89653a",
-      "url": "https://github.com/pubky/pubky-app/blob/142f65de419a914e9f0edea926159c4b1c89653a/docs/adr/0017-runtime-config-injection.md"
+      "repo": "pubky/pubky-docker",
+      "path": "docker-compose.yml",
+      "sha": "7af018f323717d33ce49ebca3e6b9d501923c594",
+      "url": "https://github.com/pubky/pubky-docker/blob/7af018f323717d33ce49ebca3e6b9d501923c594/docker-compose.yml#L131-L179"
     },
     {
       "anchor": "build-from-source",
       "repo": "pubky/pubky-homeserver",
-      "path": ".github/workflows/docker-build.yml",
-      "sha": "fd24bf0",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/fd24bf0/.github/workflows/docker-build.yml#L33-L38"
-    },
-    {
-      "anchor": "build-from-source",
-      "repo": "pubky/pubky-homeserver",
-      "path": "pubky-testnet/src/main.rs",
-      "sha": "fd24bf0",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/fd24bf0/pubky-testnet/src/main.rs#L7-L27"
+      "path": "Dockerfile",
+      "sha": "v0.18.0",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/Dockerfile#L48-L96"
     },
     {
       "anchor": "pubky-docker-clish",
       "repo": "pubky/pubky-docker",
       "path": "pubky-docker-cli.sh",
-      "sha": "bb01419",
-      "url": "https://github.com/pubky/pubky-docker/blob/bb01419/pubky-docker-cli.sh#L16-L357"
+      "sha": "7af018f323717d33ce49ebca3e6b9d501923c594",
+      "url": "https://github.com/pubky/pubky-docker/blob/7af018f323717d33ce49ebca3e6b9d501923c594/pubky-docker-cli.sh#L14-L371"
     },
     {
       "anchor": "manual-build-siblings-already-checked-out",
       "repo": "pubky/pubky-docker",
       "path": "Readme.md",
-      "sha": "bb01419",
-      "url": "https://github.com/pubky/pubky-docker/blob/bb01419/Readme.md#L59-L85"
+      "sha": "7af018f323717d33ce49ebca3e6b9d501923c594",
+      "url": "https://github.com/pubky/pubky-docker/blob/7af018f323717d33ce49ebca3e6b9d501923c594/Readme.md#L60-L86"
     },
     {
       "anchor": "ports-and-topology",
       "repo": "pubky/pubky-docker",
-      "path": "pubky-nexus-config-testnet.toml",
-      "sha": "bb01419",
-      "url": "https://github.com/pubky/pubky-docker/blob/bb01419/pubky-nexus-config-testnet.toml"
+      "path": "docker-compose.yml",
+      "sha": "7af018f323717d33ce49ebca3e6b9d501923c594",
+      "url": "https://github.com/pubky/pubky-docker/blob/7af018f323717d33ce49ebca3e6b9d501923c594/docker-compose.yml#L15-L257"
+    },
+    {
+      "anchor": "ports-and-topology",
+      "repo": "pubky/pubky-homeserver",
+      "path": "pubky-testnet/src/static_testnet.rs",
+      "sha": "v0.18.0",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-testnet/src/static_testnet.rs#L22-L147"
     },
     {
       "anchor": "ports-and-topology",
       "repo": "pubky/pubky-docker",
       "path": "list-component-versions.sh",
-      "sha": "bb01419",
-      "url": "https://github.com/pubky/pubky-docker/blob/bb01419/list-component-versions.sh#L126-L143"
+      "sha": "7af018f323717d33ce49ebca3e6b9d501923c594",
+      "url": "https://github.com/pubky/pubky-docker/blob/7af018f323717d33ce49ebca3e6b9d501923c594/list-component-versions.sh#L58-L227"
     },
     {
       "anchor": "credentials-and-signups",
       "repo": "pubky/pubky-docker",
-      "path": "homegate.config.toml",
-      "sha": "bb01419",
-      "url": "https://github.com/pubky/pubky-docker/blob/bb01419/homegate.config.toml#L10-L30"
+      "path": "homegate-prelude/mappings",
+      "sha": "7af018f323717d33ce49ebca3e6b9d501923c594",
+      "url": "https://github.com/pubky/pubky-docker/tree/7af018f323717d33ce49ebca3e6b9d501923c594/homegate-prelude/mappings"
     },
     {
       "anchor": "credentials-and-signups",
-      "repo": "pubky/pubky-homeserver",
-      "path": "pubky-homeserver/src/data_directory/config.default.toml",
-      "sha": "fd24bf0",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/fd24bf0/pubky-homeserver/src/data_directory/config.default.toml#L2"
+      "repo": "pubky/homegate",
+      "path": "src/infrastructure/config.rs",
+      "sha": "5b9b9a1b8012086a7555993f6d8d3f72625ed8e4",
+      "url": "https://github.com/pubky/homegate/blob/5b9b9a1b8012086a7555993f6d8d3f72625ed8e4/src/infrastructure/config.rs#L12-L174"
     },
     {
       "anchor": "data-persistence-and-reset",
       "repo": "pubky/pubky-homeserver",
-      "path": "pubky-testnet/src/static_testnet.rs",
-      "sha": "f60e502fb4fc6fc74ebf7dd14c95cfd86b10aea3",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/f60e502fb4fc6fc74ebf7dd14c95cfd86b10aea3/pubky-testnet/src/static_testnet.rs#L396-L408"
+      "path": "pubky-homeserver/src/data_directory/mock_data_dir.rs",
+      "sha": "v0.18.0",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-homeserver/src/data_directory/mock_data_dir.rs#L55-L65"
     },
     {
       "anchor": "where-to-go-next",
       "repo": "pubky/agent-skills",
-      "path": "skills/pubky/references/concepts.md",
-      "sha": "a4f0094e40ef6239231b87774c07fc91ca6c1b51"
+      "path": "skills/pubky/references/testing-and-testnet.md",
+      "sha": "3977f41675cac8a2e24a0d311de45db0a8352ec6"
     }
   ],
   "snippet": {
@@ -158,13 +158,13 @@
     "failing": []
   },
   "factCheck": {
-    "supported": 25,
+    "supported": 54,
     "refuted": 0,
-    "caveated": 7,
+    "caveated": 5,
     "unsupported": 0
   },
   "guardrailViolations": [],
-  "wordCount": 2379,
+  "wordCount": 3175,
   "substance": {
     "ok": true,
     "reasons": []

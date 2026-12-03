@@ -2,7 +2,7 @@
   "path": "skills/pubky-mobile/references/concepts-pointer.md",
   "role": "pointer",
   "accept": true,
-  "generatedAt": "2026-11-12T08:25:14.580Z",
+  "generatedAt": "2026-12-02T15:16:35.688Z",
   "sourcesUsed": [],
   "provenance": [
     {
@@ -15,9 +15,16 @@
     {
       "anchor": "SDKs and conventions",
       "repo": "pubky/react-native-pubky",
-      "path": "setup-rust.js",
+      "path": "package.json",
       "sha": "e47862450427e9c1bbf762094019e22db5b8a994",
-      "url": "https://github.com/pubky/react-native-pubky/blob/e47862450427e9c1bbf762094019e22db5b8a994/setup-rust.js"
+      "url": "https://github.com/pubky/react-native-pubky/blob/e47862450427e9c1bbf762094019e22db5b8a994/package.json"
+    },
+    {
+      "anchor": "SDKs and conventions",
+      "repo": "pubky/react-native-pubky",
+      "path": "setup-remote-ios-bindings.js",
+      "sha": "e47862450427e9c1bbf762094019e22db5b8a994",
+      "url": "https://github.com/pubky/react-native-pubky/blob/e47862450427e9c1bbf762094019e22db5b8a994/setup-remote-ios-bindings.js"
     },
     {
       "anchor": "SDKs and conventions",
@@ -29,9 +36,37 @@
     {
       "anchor": "SDKs and conventions",
       "repo": "pubky/pubky-core-ffi",
+      "path": "bindings/android/pubkycore.kt",
+      "sha": "cecd67c161ba9d2a9ada1a131a2df9279fde882a",
+      "url": "https://github.com/pubky/pubky-core-ffi/blob/cecd67c161ba9d2a9ada1a131a2df9279fde882a/bindings/android/pubkycore.kt#L2123"
+    },
+    {
+      "anchor": "SDKs and conventions",
+      "repo": "pubky/pubky-core-ffi",
       "path": "src/auth_flow.rs",
       "sha": "cecd67c161ba9d2a9ada1a131a2df9279fde882a",
       "url": "https://github.com/pubky/pubky-core-ffi/blob/cecd67c161ba9d2a9ada1a131a2df9279fde882a/src/auth_flow.rs"
+    },
+    {
+      "anchor": "SDKs and conventions",
+      "repo": "pubky/pubky-core-ffi",
+      "path": "src/utils.rs",
+      "sha": "cecd67c161ba9d2a9ada1a131a2df9279fde882a",
+      "url": "https://github.com/pubky/pubky-core-ffi/blob/cecd67c161ba9d2a9ada1a131a2df9279fde882a/src/utils.rs"
+    },
+    {
+      "anchor": "SDKs and conventions",
+      "repo": "pubky/pubky-core-ffi",
+      "path": "src/lib.rs",
+      "sha": "cecd67c161ba9d2a9ada1a131a2df9279fde882a",
+      "url": "https://github.com/pubky/pubky-core-ffi/blob/cecd67c161ba9d2a9ada1a131a2df9279fde882a/src/lib.rs#L942-L950"
+    },
+    {
+      "anchor": "SDKs and conventions",
+      "repo": "pubky/pubky-core-ffi",
+      "path": "src/rustls_init.rs",
+      "sha": "cecd67c161ba9d2a9ada1a131a2df9279fde882a",
+      "url": "https://github.com/pubky/pubky-core-ffi/blob/cecd67c161ba9d2a9ada1a131a2df9279fde882a/src/rustls_init.rs"
     },
     {
       "anchor": "SDKs and conventions",
@@ -41,11 +76,25 @@
       "url": "https://github.com/pubky/react-native-pubky/blob/e47862450427e9c1bbf762094019e22db5b8a994/android/src/main/java/com/pubky/PubkyModule.kt"
     },
     {
+      "anchor": "SDKs and conventions",
+      "repo": "pubky/pubky-homeserver",
+      "path": "pubky-sdk/src/actors/auth/grant/view.rs",
+      "sha": "3b615c3490f31e9e56ca3a8b9a9d3981cdaf2768",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/src/actors/auth/grant/view.rs#L127"
+    },
+    {
       "anchor": "Concept-to-method map",
       "repo": "pubky/pubky-core-ffi",
       "path": "src/lib.rs",
       "sha": "cecd67c161ba9d2a9ada1a131a2df9279fde882a",
       "url": "https://github.com/pubky/pubky-core-ffi/blob/cecd67c161ba9d2a9ada1a131a2df9279fde882a/src/lib.rs"
+    },
+    {
+      "anchor": "Concept-to-method map",
+      "repo": "pubky/pubky-core-ffi",
+      "path": "src/auth.rs",
+      "sha": "cecd67c161ba9d2a9ada1a131a2df9279fde882a",
+      "url": "https://github.com/pubky/pubky-core-ffi/blob/cecd67c161ba9d2a9ada1a131a2df9279fde882a/src/auth.rs"
     },
     {
       "anchor": "Concept-to-method map",
@@ -91,6 +140,20 @@
     },
     {
       "anchor": "Concept-to-method map",
+      "repo": "pubky/pubky-core-ffi",
+      "path": "bindings/ios/pubkycore.swift",
+      "sha": "cecd67c161ba9d2a9ada1a131a2df9279fde882a",
+      "url": "https://github.com/pubky/pubky-core-ffi/blob/cecd67c161ba9d2a9ada1a131a2df9279fde882a/bindings/ios/pubkycore.swift"
+    },
+    {
+      "anchor": "Concept-to-method map",
+      "repo": "pubky/pubky-core-ffi",
+      "path": "BINDING_PARITY.md",
+      "sha": "cecd67c161ba9d2a9ada1a131a2df9279fde882a",
+      "url": "https://github.com/pubky/pubky-core-ffi/blob/cecd67c161ba9d2a9ada1a131a2df9279fde882a/BINDING_PARITY.md"
+    },
+    {
+      "anchor": "Concept-to-method map",
       "repo": "pubky/react-native-pubky",
       "path": "src/index.tsx",
       "sha": "e47862450427e9c1bbf762094019e22db5b8a994",
@@ -98,10 +161,31 @@
     },
     {
       "anchor": "Concept-to-method map",
+      "repo": "pubky/react-native-pubky",
+      "path": "ios/PubkyBindings.swift",
+      "sha": "e47862450427e9c1bbf762094019e22db5b8a994",
+      "url": "https://github.com/pubky/react-native-pubky/blob/e47862450427e9c1bbf762094019e22db5b8a994/ios/PubkyBindings.swift"
+    },
+    {
+      "anchor": "Concept-to-method map",
+      "repo": "pubky/pubky-homeserver",
+      "path": "pubky-sdk/src/actors/auth/relay/auth_relay_listener.rs",
+      "sha": "7cd6015780b1798e540c034082685e3e11945332",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.16.1/pubky-sdk/src/actors/auth/relay/auth_relay_listener.rs#L147"
+    },
+    {
+      "anchor": "Concept-to-method map",
+      "repo": "pubky/pubky-homeserver",
+      "path": "pubky-sdk/src/actors/signer/session.rs",
+      "sha": "7cd6015780b1798e540c034082685e3e11945332",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.16.1/pubky-sdk/src/actors/signer/session.rs#L79-L122"
+    },
+    {
+      "anchor": "Concept-to-method map",
       "repo": "pubky/pubky-homeserver",
       "path": "pubky-homeserver/src/admin_server/app.rs",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/8612a646b2fc0dd26cbecaf3f62366d04d381b03/pubky-homeserver/src/admin_server/app.rs"
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b6381f4f5ca062c410beaad661bed0f9/pubky-homeserver/src/admin_server/app.rs"
     },
     {
       "anchor": "Not on the mobile surface",
@@ -123,6 +207,13 @@
       "path": "README.md",
       "sha": "e47862450427e9c1bbf762094019e22db5b8a994",
       "url": "https://github.com/pubky/react-native-pubky/blob/e47862450427e9c1bbf762094019e22db5b8a994/README.md#pubky-016-client-apis"
+    },
+    {
+      "anchor": "Ground truth",
+      "repo": "pubky/react-native-pubky",
+      "path": "src/index.tsx",
+      "sha": "e47862450427e9c1bbf762094019e22db5b8a994",
+      "url": "https://github.com/pubky/react-native-pubky/blob/e47862450427e9c1bbf762094019e22db5b8a994/src/index.tsx"
     }
   ],
   "snippet": {
@@ -133,13 +224,16 @@
     "failing": []
   },
   "factCheck": {
-    "supported": 35,
+    "supported": 41,
     "refuted": 0,
-    "caveated": 5,
+    "caveated": 6,
     "unsupported": 0
   },
-  "guardrailViolations": [],
-  "wordCount": 2134,
+  "guardrailViolations": [
+    "No planned or unshipped feature is presented as available. `/priv` carries the alpha / not-for-production / not-encrypted-from-the-operator caveat in both rows that mention it; recovery files, scoped keys and the Not-on-mobile list all state what is planned and not shipped; Nexus `/v0`, app-specs v0.x and the `/pub` layout all carry instability caveats. Public-key usage is consistent with the rule (bare z32 for keys, hostnames and URLs; display form left to the linked concepts.md section).",
+    "Provenance gap (not a planned-feature violation): the `/priv` row lists \"lock calls with a `/priv/...` path\" as part of the mobile surface. Upstream documents private paths for storage and event streams only (FFI README, BINDING_PARITY.md). Locks on `/priv` are inferred from `session_lock` reusing `session_path`; no upstream document, test or example backs them. Drop \"and lock\" or label it as inferred from code."
+  ],
+  "wordCount": 2358,
   "substance": {
     "ok": true,
     "reasons": []

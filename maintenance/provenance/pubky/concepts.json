@@ -2,7 +2,7 @@
   "path": "skills/pubky/references/concepts.md",
   "role": "canonical",
   "accept": true,
-  "generatedAt": "2026-11-12T08:25:14.580Z",
+  "generatedAt": "2026-12-02T15:16:35.688Z",
   "sourcesUsed": [
     {
       "repo": "pubky-ai-kit",
@@ -10,20 +10,26 @@
     },
     {
       "repo": "pubky-knowledge-base-v2",
-      "sha": "827fb3ad3a2f2775946130500a390b7b2bc81a52"
+      "sha": "9b6ee9de312d4c47efc350af37a95195964817e4"
     },
     {
       "repo": "pubky-homeserver",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03"
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9"
     }
   ],
   "provenance": [
     {
       "anchor": "versions-and-sources",
       "repo": "pubky/pubky-homeserver",
-      "path": "releases (v0.17.1, v0.18.0)",
+      "path": "pubky-sdk/README.md",
       "sha": "3b615c3490f31e9e56ca3a8b9a9d3981cdaf2768",
-      "url": "https://github.com/pubky/pubky-homeserver/releases/tag/v0.18.0"
+      "url": "https://github.com/pubky/pubky-homeserver/releases"
+    },
+    {
+      "anchor": "versions-and-sources",
+      "repo": "pubky/pubky-knowledge-base-v2",
+      "path": "snippets/js/package.json",
+      "sha": "9b6ee9de312d4c47efc350af37a95195964817e4"
     },
     {
       "anchor": "identity-the-ed25519-keypair",
@@ -36,57 +42,51 @@
       "anchor": "identity-the-ed25519-keypair",
       "repo": "pubky/pubky-homeserver",
       "path": "pubky-common/src/recovery_file.rs",
-      "sha": "3b615c3490f31e9e56ca3a8b9a9d3981cdaf2768",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-common/src/recovery_file.rs"
+      "sha": "3b615c3490f31e9e56ca3a8b9a9d3981cdaf2768"
     },
     {
       "anchor": "identity-the-ed25519-keypair",
       "repo": "pubky/pubky-knowledge-base-v2",
       "path": "snippets/js/src/developer-guide.ts",
-      "sha": "44fcaed5b122464fef97ce8e0f7909d13d0ee350",
-      "url": "https://github.com/pubky/pubky-knowledge-base-v2/blob/44fcaed5b122464fef97ce8e0f7909d13d0ee350/snippets/js/src/developer-guide.ts"
+      "sha": "9b6ee9de312d4c47efc350af37a95195964817e4",
+      "url": "https://github.com/pubky/pubky-knowledge-base-v2/blob/9b6ee9de312d4c47efc350af37a95195964817e4/snippets/js/src/developer-guide.ts#L17-L44"
     },
     {
-      "anchor": "addressing-and-the-pub-tree",
+      "anchor": "public-key-string-formats",
+      "repo": "pubky/pubky-homeserver",
+      "path": "pubky-sdk/bindings/js/src/wrappers/keys.rs",
+      "sha": "3b615c3490f31e9e56ca3a8b9a9d3981cdaf2768"
+    },
+    {
+      "anchor": "own-data-vs-another-users-data",
       "repo": "pubky/pubky-homeserver",
       "path": "pubky-sdk/README.md",
       "sha": "3b615c3490f31e9e56ca3a8b9a9d3981cdaf2768",
       "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/README.md#storage-api-session--public"
     },
     {
-      "anchor": "addressing-and-the-pub-tree",
+      "anchor": "own-data-vs-another-users-data",
       "repo": "pubky/pubky-homeserver",
       "path": "examples/javascript/3-storage.mjs",
-      "sha": "3b615c3490f31e9e56ca3a8b9a9d3981cdaf2768",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/examples/javascript/3-storage.mjs"
+      "sha": "3b615c3490f31e9e56ca3a8b9a9d3981cdaf2768"
     },
     {
       "anchor": "path-rules",
       "repo": "pubky/pubky-homeserver",
       "path": "pubky-common/src/storage_path.rs",
-      "sha": "3b615c3490f31e9e56ca3a8b9a9d3981cdaf2768",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-common/src/storage_path.rs"
+      "sha": "3b615c3490f31e9e56ca3a8b9a9d3981cdaf2768"
     },
     {
       "anchor": "storage-roots-and-access",
       "repo": "pubky/pubky-homeserver",
-      "path": "pubky-homeserver/README.md",
-      "sha": "3b615c3490f31e9e56ca3a8b9a9d3981cdaf2768",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-homeserver/README.md#caching-and-proxies"
+      "path": "docs/PRIVATE_STORAGE.md",
+      "sha": "3b615c3490f31e9e56ca3a8b9a9d3981cdaf2768"
     },
     {
       "anchor": "pkarr-resolution",
       "repo": "pubky/pkarr",
       "path": "design/base.md",
-      "sha": "1fe1b2e9b013438998dd5491f6d169bb9b580d39",
-      "url": "https://github.com/pubky/pkarr/blob/main/design/base.md"
-    },
-    {
-      "anchor": "finding-a-homeserver",
-      "repo": "pubky/pubky-homeserver",
-      "path": "pubky-sdk/README.md",
-      "sha": "3b615c3490f31e9e56ca3a8b9a9d3981cdaf2768",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/README.md#pkdns-pkarr"
+      "sha": "3dca3397409109f7da55d1c65ba7c3018dbfb5c7"
     },
     {
       "anchor": "finding-a-homeserver",
@@ -97,101 +97,60 @@
     },
     {
       "anchor": "republishing",
-      "repo": "pubky/pubky-knowledge-base-v2",
-      "path": "snippets/js/src/troubleshooting.ts",
-      "sha": "bb7232d5e8ebebc61c55945bedc87d83d2d6bc26",
-      "url": "https://github.com/pubky/pubky-knowledge-base-v2/blob/bb7232d5e8ebebc61c55945bedc87d83d2d6bc26/snippets/js/src/troubleshooting.ts#L17-L33"
-    },
-    {
-      "anchor": "republishing",
       "repo": "pubky/pubky-homeserver",
       "path": "docs/REPUBLISHING.md",
+      "sha": "3b615c3490f31e9e56ca3a8b9a9d3981cdaf2768"
+    },
+    {
+      "anchor": "the-homeserver-model",
+      "repo": "pubky/pubky-homeserver",
+      "path": "pubky-homeserver/src/persistence/sql/entities/entry/repository.rs",
       "sha": "3b615c3490f31e9e56ca3a8b9a9d3981cdaf2768",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/docs/REPUBLISHING.md"
+      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-homeserver/src/persistence/sql/entities/entry/repository.rs#L339"
     },
     {
       "anchor": "the-homeserver-model",
       "repo": "pubky/pubky-homeserver",
       "path": "pubky-homeserver/openapi-client.yml",
-      "sha": "3b615c3490f31e9e56ca3a8b9a9d3981cdaf2768",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-homeserver/openapi-client.yml"
-    },
-    {
-      "anchor": "your-own-account-and-quota",
-      "repo": "pubky/pubky-homeserver",
-      "path": "pubky-sdk/bindings/js/pkg/README.md",
-      "sha": "3b615c3490f31e9e56ca3a8b9a9d3981cdaf2768",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/bindings/js/pkg/README.md"
+      "sha": "3b615c3490f31e9e56ca3a8b9a9d3981cdaf2768"
     },
     {
       "anchor": "static-websites",
       "repo": "pubky/pubky-homeserver",
       "path": "docs/WEBSITES.md",
       "sha": "3b615c3490f31e9e56ca3a8b9a9d3981cdaf2768",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/docs/WEBSITES.md"
+      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/docs/WEBSITES.md#paths-that-stay-on-the-api"
     },
     {
       "anchor": "storage-locks",
       "repo": "pubky/pubky-homeserver",
       "path": "pubky-sdk/src/actors/storage/lock.rs",
-      "sha": "3b615c3490f31e9e56ca3a8b9a9d3981cdaf2768",
-      "url": "https://docs.rs/pubky/0.18.0/pubky/struct.StorageLock.html#example"
+      "sha": "3b615c3490f31e9e56ca3a8b9a9d3981cdaf2768"
     },
     {
       "anchor": "transport-and-wire-addressing",
       "repo": "pubky/pubky-homeserver",
-      "path": "pubky-sdk/src/client/http_targets/features.rs",
-      "sha": "3b615c3490f31e9e56ca3a8b9a9d3981cdaf2768",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/src/client/http_targets/features.rs"
-    },
-    {
-      "anchor": "transport-and-wire-addressing",
-      "repo": "pubky/pubky-homeserver",
-      "path": "pubky-homeserver/src/client_server/routes/info.rs",
-      "sha": "3b615c3490f31e9e56ca3a8b9a9d3981cdaf2768",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-homeserver/src/client_server/routes/info.rs"
-    },
-    {
-      "anchor": "trust-model-and-credible-exit",
-      "repo": "pubky/pubky-knowledge-base-v2",
-      "path": "src/content/docs (security-model, credible-exit)",
-      "sha": "bb7232d5e8ebebc61c55945bedc87d83d2d6bc26",
-      "url": "https://pubky.org/security-model/"
+      "path": "docs/STORAGE_ADDRESSING_MIGRATION.md",
+      "sha": "3b615c3490f31e9e56ca3a8b9a9d3981cdaf2768"
     },
     {
       "anchor": "homeserver-write-vs-nexus-read",
-      "repo": "pubky/pubky-nexus",
-      "path": "README.md",
-      "sha": "b0434269cbdd5122baf5190e0400900f8c3c5ed2",
-      "url": "https://github.com/pubky/pubky-nexus"
-    },
-    {
-      "anchor": "event-streams",
-      "repo": "pubky/pubky-homeserver",
-      "path": "pubky-homeserver/openapi-client.yml",
-      "sha": "3b615c3490f31e9e56ca3a8b9a9d3981cdaf2768",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-homeserver/openapi-client.yml"
-    },
-    {
-      "anchor": "sdk-actors-and-the-social-write-flow",
-      "repo": "pubky/pubky-homeserver",
-      "path": "pubky-sdk/README.md",
-      "sha": "3b615c3490f31e9e56ca3a8b9a9d3981cdaf2768",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/README.md#mental-model"
+      "repo": "pubky/pubky-knowledge-base-v2",
+      "path": "snippets/js/src/developer-guide.ts",
+      "sha": "9b6ee9de312d4c47efc350af37a95195964817e4",
+      "url": "https://github.com/pubky/pubky-knowledge-base-v2/blob/9b6ee9de312d4c47efc350af37a95195964817e4/snippets/js/src/developer-guide.ts#L80-L83"
     },
     {
       "anchor": "authentication",
       "repo": "pubky/pubky-homeserver",
-      "path": "docs/v0.10-migration",
-      "sha": "3b615c3490f31e9e56ca3a8b9a9d3981cdaf2768",
-      "url": "https://github.com/pubky/pubky-homeserver/tree/v0.18.0/docs/v0.10-migration"
+      "path": "docs/scoped-encryption-keys.md",
+      "sha": "3b615c3490f31e9e56ca3a8b9a9d3981cdaf2768"
     },
     {
       "anchor": "stability-and-known-limits",
-      "repo": "pubky/pubky-homeserver",
-      "path": "commits on main after v0.18.0",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03",
-      "url": "https://github.com/pubky/pubky-homeserver/commits/main"
+      "repo": "pubky/pubky-ai-kit",
+      "path": "pubky-dev-context.md",
+      "sha": "5654d0d272189aee00cd8e11c1ecb45dcc09a04a"
     }
   ],
   "snippet": {
@@ -202,13 +161,24 @@
     "failing": []
   },
   "factCheck": {
-    "supported": 29,
-    "refuted": 1,
-    "caveated": 0,
+    "supported": 22,
+    "refuted": 0,
+    "caveated": 5,
     "unsupported": 0
   },
-  "guardrailViolations": [],
-  "wordCount": 7626,
+  "guardrailViolations": [
+    "No planned feature is presented as available. Checked every mention of /priv (diagram, JS Path type, storage-roots table and block, /priv caching, events filters, private streams, Pubky Backup bullet): each carries or sits directly under the alpha / not for production / not encrypted from the operator caveat. The `e` action, Pubky Locks, mirroring, backup restore, cloud backup and two-way sync are all stated as planned or explicitly distinguished from a protocol primitive.",
+    "No missing instability caveat found: the /pub layout block, the Nexus /v0 block next to the feed snippet, 'unstable' in social-write-flow step 4, and 'app-specs are v0.x' under Stability are all present.",
+    "Public-key string usage is correct throughout: toString()/Display => `pubky<z32>` for the logged 'Your pubky' line and addressed paths; z32() for cache keys, `_pubky.<z32>` hostnames, `/storage/<z32>/` segments and `PublicKey.from(homeserverPk.z32())`. Matches the SDK README 'Key formats' section and bindings/js/src/wrappers/keys.rs at v0.18.0.",
+    "Provenance gap (accuracy, not a planned-feature violation): the `shallow` LIST gotcha is labelled 'from reading the code and the fix's regression test', but its described outcome for `(` and `[` was never executed and is wrong (the query errors). See mustFix.",
+    "Provenance gap: the Republishing prose claim that reusing a consumed PublicKey 'throws `null pointer passed to rust`' is contradicted by this run's own snippet evidence (ts-pkdns-republish probe). See mustFix.",
+    "Provenance nit: the Nexus feed caption cites execution 'on 2026-11-12' while this run's evidence is dated 2026-12-01.",
+    "Provenance nit: 'matches Synonym's public-homeserver policy of 1 GB per user with a 10 MB per-file ceiling' is sourced only from the stale ai-kit paragraph it is criticising; attribute it.",
+    "Mirrored detail that should be a link (CLAUDE.md section 4, drift-prone): the 'Unreleased on `main` after v0.18.0' list reproduces about 25 PR-level items from the compare view, including embedder-only and refactor items (#836 DataDir removal, #815 deep-link parsing, #821 startup error, #873 Debug output, #854 dependency bumps). It will be wrong at the next tag. Keep the compare link plus the app-affecting items (child grants, upload 429/408, SDK error changes, private-stream expiry, shallow fix, reverted 413) and drop the rest.",
+    "Mirrored detail that should be a link: the websites reserved first-segment list (11 names) duplicates docs/WEBSITES.md, and already differs from the v0.18.0 OpenAPI prose, which omits `account`. Link WEBSITES.md#paths-that-stay-on-the-api and keep only 'a site cannot use API route names as top-level folders'.",
+    "Mirrored detail that should be a link (section 2, language detail belongs in the sibling reference): the JS storage method enumerations (PublicStorage/SessionStorage method lists, the lock-helper list, the Client config shape) repeat what sdk-js.md and the JS README own. Keep the gotchas (stats camelCase and undefined, list address must end with `/`, no putJsonLocked, putBlob) and link the rest."
+  ],
+  "wordCount": 8645,
   "substance": {
     "ok": true,
     "reasons": []

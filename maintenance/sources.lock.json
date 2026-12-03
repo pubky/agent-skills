@@ -6,7 +6,7 @@
     "pubky-homeserver": {
       "url": "https://github.com/pubky/pubky-homeserver",
       "branch": "main",
-      "lastSeenSha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03",
+      "lastSeenSha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
       "pathsOfInterest": [
         "README.md",
         "docs/AUTH.md",
@@ -32,7 +32,7 @@
     "pubky-app-specs": {
       "url": "https://github.com/pubky/pubky-app-specs",
       "branch": "main",
-      "lastSeenSha": "86a561e8485b3a0525661c7fb52ba72f5c17b70e",
+      "lastSeenSha": "5de9d05f555418830f1fadba8a36988ed98e01bf",
       "authoritative": true,
       "pathsOfInterest": [
         "README.md",
@@ -43,7 +43,7 @@
     "pubky-nexus": {
       "url": "https://github.com/pubky/pubky-nexus",
       "branch": "main",
-      "lastSeenSha": "b0434269cbdd5122baf5190e0400900f8c3c5ed2",
+      "lastSeenSha": "9a69379ec72c72da5d31513008c0333872e167dc",
       "pathsOfInterest": [
         "README.md",
         "docker/**",
@@ -75,7 +75,7 @@
     "pubky-ring": {
       "url": "https://github.com/pubky/pubky-ring",
       "branch": "main",
-      "lastSeenSha": "f2f8c2d6d715823db4c18780ece3ce809e4fa1b3",
+      "lastSeenSha": "d8a0a6b682388d8574c3a03829918b360c63712d",
       "pathsOfInterest": [
         "README.md",
         "docs/**"
@@ -84,7 +84,7 @@
     "pubky-docker": {
       "url": "https://github.com/pubky/pubky-docker",
       "branch": "main",
-      "lastSeenSha": "bb01419b3c1443ac32b85cc42d78bd801e04e63b",
+      "lastSeenSha": "7af018f323717d33ce49ebca3e6b9d501923c594",
       "pathsOfInterest": [
         "README.md",
         "**/*.yml",
@@ -96,7 +96,7 @@
     "homegate": {
       "url": "https://github.com/pubky/homegate",
       "branch": "master",
-      "lastSeenSha": "9418e87f2bfb7036d7a72c2e95958a6a41f211fa",
+      "lastSeenSha": "5b9b9a1b8012086a7555993f6d8d3f72625ed8e4",
       "pathsOfInterest": [
         "README.md",
         "openapi.yaml",
@@ -106,7 +106,7 @@
     "pkdns": {
       "url": "https://github.com/pubky/pkdns",
       "branch": "master",
-      "lastSeenSha": "2d21258a71d725ce56eeedca104d8cc26050bf71",
+      "lastSeenSha": "bc8dc0f54793f80d62c7c9c2d82c4bdd149f9353",
       "pathsOfInterest": [
         "README.md",
         "docs/**"
@@ -115,7 +115,7 @@
     "pkarr": {
       "url": "https://github.com/pubky/pkarr",
       "branch": "main",
-      "lastSeenSha": "1fe1b2e9b013438998dd5491f6d169bb9b580d39",
+      "lastSeenSha": "5fb961a7091dddef6a6415976f3b824dfc3d1f46",
       "pathsOfInterest": [
         "README.md",
         "**/relay/**",
@@ -133,7 +133,7 @@
     "http-relay": {
       "url": "https://github.com/pubky/http-relay",
       "branch": "main",
-      "lastSeenSha": "f35c7f9d86a88f67988776cf4c768c64393a0839",
+      "lastSeenSha": "a7be0f4fe6125bda7bec6a71a979be9cf9761268",
       "pathsOfInterest": [
         "README.md",
         "DEPLOY.md",
@@ -151,7 +151,7 @@
     "pubky-noise": {
       "url": "https://github.com/pubky/pubky-noise",
       "branch": "master",
-      "lastSeenSha": "2439e9e33a2bdbd210a328abfce48e06822d4e57",
+      "lastSeenSha": "c138173796149c3d30cc2bbdb0ff5b06c3941a35",
       "pathsOfInterest": [
         "README.md"
       ]
@@ -159,7 +159,7 @@
     "paykit-rs": {
       "url": "https://github.com/pubky/paykit-rs",
       "branch": "master",
-      "lastSeenSha": "47f405e9f1efeb624078cc44386636e67654b6dd",
+      "lastSeenSha": "5320c76237ca0cbedea2efa2bbaf0d9b5260c48a",
       "pathsOfInterest": [
         "README.md"
       ]
@@ -167,7 +167,7 @@
     "homeserver-dashboard": {
       "url": "https://github.com/pubky/homeserver-dashboard",
       "branch": "main",
-      "lastSeenSha": "d0163e93675195434d51cf5faed73d6d52de7b09",
+      "lastSeenSha": "25a8ce4100f85be8afb2e868247aba0eb9b7b2c3",
       "pathsOfInterest": [
         "README.md"
       ]
@@ -175,7 +175,7 @@
     "umbrel-app-store": {
       "url": "https://github.com/pubky/umbrel-app-store",
       "branch": "master",
-      "lastSeenSha": "f0f419329d0fcd7c29f9859c1a46f59801bb17a0",
+      "lastSeenSha": "60b4a52ebb620d57cabbd9fab1ef8b9d6378b8d1",
       "pathsOfInterest": [
         "README.md",
         "**/pubky*/**"
@@ -184,7 +184,7 @@
     "pubky-app": {
       "url": "https://github.com/pubky/pubky-app",
       "branch": "dev",
-      "lastSeenSha": "292587b740610e9d7332b682e03df0feba1dfdbd",
+      "lastSeenSha": "b5630c01f5f70aef8fb6799f05ac5df3e076575e",
       "pathsOfInterest": [
         "README.md",
         "src/**",
@@ -194,7 +194,7 @@
     "pubky-explorer": {
       "url": "https://github.com/pubky/pubky-explorer",
       "branch": "main",
-      "lastSeenSha": "02bdce2ec1f45a471c0c7a75c9cd8190395ed153",
+      "lastSeenSha": "1bd73540a76a9e0b3e478aa2d48d3f55cff84589",
       "pathsOfInterest": [
         "README.md",
         "src/**"
@@ -208,7 +208,7 @@
         "*/README.md",
         "*/src/config.ts"
       ],
-      "lastSeenSha": "840fcf1bef479ca81d9aa9d2dab836fbf3872a78"
+      "lastSeenSha": "a9afa8e3d7ff713320c842b3859a957dc841f832"
     },
     "workshop": {
       "url": "https://github.com/pubky/workshop",
@@ -221,7 +221,7 @@
     "pubky-knowledge-base-v2": {
       "url": "https://github.com/pubky/pubky-knowledge-base-v2",
       "branch": "main",
-      "lastSeenSha": "827fb3ad3a2f2775946130500a390b7b2bc81a52",
+      "lastSeenSha": "9b6ee9de312d4c47efc350af37a95195964817e4",
       "rulesFile": ".ai-rules.md",
       "verifiedSnippets": true,
       "pathsOfInterest": [
@@ -244,21 +244,21 @@
       "kind": "docs",
       "url": "https://docs.rs/pubky",
       "tracksRepo": "pubky-homeserver",
-      "lastSeenSha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03"
+      "lastSeenSha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9"
     },
     "nexus-swagger": {
       "kind": "docs",
       "url": "https://nexus.pubky.app/swagger-ui/",
       "openapi": "https://nexus.pubky.app/api-docs/openapi.json",
       "tracksRepo": "pubky-nexus",
-      "lastSeenSha": "b0434269cbdd5122baf5190e0400900f8c3c5ed2"
+      "lastSeenSha": "9a69379ec72c72da5d31513008c0333872e167dc"
     },
     "npm:@synonymdev/pubky": {
       "kind": "registry",
       "url": "https://www.npmjs.com/package/@synonymdev/pubky",
       "tracksRepo": "pubky-homeserver",
       "pinnedVersion": "0.12.0",
-      "lastSeenSha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03"
+      "lastSeenSha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9"
     },
     "npm:@synonymdev/react-native-pubky": {
       "kind": "registry",
@@ -272,14 +272,14 @@
       "url": "https://www.npmjs.com/package/pubky-app-specs",
       "tracksRepo": "pubky-app-specs",
       "pinnedVersion": "0.7.0",
-      "lastSeenSha": "86a561e8485b3a0525661c7fb52ba72f5c17b70e"
+      "lastSeenSha": "5de9d05f555418830f1fadba8a36988ed98e01bf"
     },
     "crate:pubky": {
       "kind": "registry",
       "url": "https://crates.io/crates/pubky",
       "tracksRepo": "pubky-homeserver",
       "pinnedVersion": "0.12.0",
-      "lastSeenSha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03"
+      "lastSeenSha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9"
     },
     "nexus-scout": {
       "url": "https://github.com/pubky/nexus-scout",
@@ -343,8 +343,8 @@
       "linksTo": [],
       "lastGeneratedSha": {
         "pubky-ai-kit": "5654d0d272189aee00cd8e11c1ecb45dcc09a04a",
-        "pubky-knowledge-base-v2": "827fb3ad3a2f2775946130500a390b7b2bc81a52",
-        "pubky-homeserver": "8612a646b2fc0dd26cbecaf3f62366d04d381b03"
+        "pubky-knowledge-base-v2": "9b6ee9de312d4c47efc350af37a95195964817e4",
+        "pubky-homeserver": "ebc4e284b6381f4f5ca062c410beaad661bed0f9"
       }
     },
     "skills/pubky/references/auth.md": {
@@ -371,7 +371,7 @@
       "linksTo": [],
       "lastGeneratedSha": {
         "pubky-ai-kit": "5654d0d272189aee00cd8e11c1ecb45dcc09a04a",
-        "pubky-homeserver": "8612a646b2fc0dd26cbecaf3f62366d04d381b03"
+        "pubky-homeserver": "ebc4e284b6381f4f5ca062c410beaad661bed0f9"
       }
     },
     "skills/pubky/references/app-specs.md": {
@@ -398,9 +398,9 @@
       ],
       "linksTo": [],
       "lastGeneratedSha": {
-        "pubky-app-specs": "86a561e8485b3a0525661c7fb52ba72f5c17b70e",
+        "pubky-app-specs": "5de9d05f555418830f1fadba8a36988ed98e01bf",
         "pubky-ai-kit": "5654d0d272189aee00cd8e11c1ecb45dcc09a04a",
-        "npm:pubky-app-specs": "86a561e8485b3a0525661c7fb52ba72f5c17b70e"
+        "npm:pubky-app-specs": "5de9d05f555418830f1fadba8a36988ed98e01bf"
       }
     },
     "skills/pubky/references/sdk-js.md": {
@@ -436,10 +436,10 @@
         "skills/pubky/references/new-project.md"
       ],
       "lastGeneratedSha": {
-        "pubky-knowledge-base-v2": "827fb3ad3a2f2775946130500a390b7b2bc81a52",
-        "pubky-homeserver": "8612a646b2fc0dd26cbecaf3f62366d04d381b03",
+        "pubky-knowledge-base-v2": "9b6ee9de312d4c47efc350af37a95195964817e4",
+        "pubky-homeserver": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
         "pubky-ai-kit": "5654d0d272189aee00cd8e11c1ecb45dcc09a04a",
-        "npm:@synonymdev/pubky": "8612a646b2fc0dd26cbecaf3f62366d04d381b03"
+        "npm:@synonymdev/pubky": "ebc4e284b6381f4f5ca062c410beaad661bed0f9"
       }
     },
     "skills/pubky/references/sdk-rust.md": {
@@ -469,10 +469,10 @@
       ],
       "linksTo": [],
       "lastGeneratedSha": {
-        "pubky-knowledge-base-v2": "827fb3ad3a2f2775946130500a390b7b2bc81a52",
-        "pubky-homeserver": "8612a646b2fc0dd26cbecaf3f62366d04d381b03",
-        "docs.rs/pubky": "8612a646b2fc0dd26cbecaf3f62366d04d381b03",
-        "crate:pubky": "8612a646b2fc0dd26cbecaf3f62366d04d381b03"
+        "pubky-knowledge-base-v2": "9b6ee9de312d4c47efc350af37a95195964817e4",
+        "pubky-homeserver": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+        "docs.rs/pubky": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+        "crate:pubky": "ebc4e284b6381f4f5ca062c410beaad661bed0f9"
       }
     },
     "skills/pubky/references/nexus-api.md": {
@@ -498,8 +498,8 @@
       ],
       "linksTo": [],
       "lastGeneratedSha": {
-        "nexus-swagger": "b0434269cbdd5122baf5190e0400900f8c3c5ed2",
-        "pubky-nexus": "b0434269cbdd5122baf5190e0400900f8c3c5ed2",
+        "nexus-swagger": "9a69379ec72c72da5d31513008c0333872e167dc",
+        "pubky-nexus": "9a69379ec72c72da5d31513008c0333872e167dc",
         "pubky-ai-kit": "5654d0d272189aee00cd8e11c1ecb45dcc09a04a"
       }
     },
@@ -524,7 +524,7 @@
       ],
       "linksTo": [],
       "lastGeneratedSha": {
-        "pubky-homeserver": "8612a646b2fc0dd26cbecaf3f62366d04d381b03",
+        "pubky-homeserver": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
         "pubky-ai-kit": "5654d0d272189aee00cd8e11c1ecb45dcc09a04a"
       }
     },
@@ -578,12 +578,12 @@
         "skills/pubky/references/new-project.md"
       ],
       "lastGeneratedSha": {
-        "pubky-app": "292587b740610e9d7332b682e03df0feba1dfdbd",
-        "pubky-explorer": "02bdce2ec1f45a471c0c7a75c9cd8190395ed153",
+        "pubky-app": "b5630c01f5f70aef8fb6799f05ac5df3e076575e",
+        "pubky-explorer": "1bd73540a76a9e0b3e478aa2d48d3f55cff84589",
         "workshop": "b952363b519aabe7b67583f3611d43837d52cb07",
-        "pubky-knowledge-base-v2": "827fb3ad3a2f2775946130500a390b7b2bc81a52",
+        "pubky-knowledge-base-v2": "9b6ee9de312d4c47efc350af37a95195964817e4",
         "pubky-ai-kit": "5654d0d272189aee00cd8e11c1ecb45dcc09a04a",
-        "pubky-app-templates": "840fcf1bef479ca81d9aa9d2dab836fbf3872a78"
+        "pubky-app-templates": "a9afa8e3d7ff713320c842b3859a957dc841f832"
       }
     },
     "skills/pubky/references/advanced-messaging-payments.md": {
@@ -605,8 +605,8 @@
       ],
       "linksTo": [],
       "lastGeneratedSha": {
-        "pubky-noise": "2439e9e33a2bdbd210a328abfce48e06822d4e57",
-        "paykit-rs": "47f405e9f1efeb624078cc44386636e67654b6dd"
+        "pubky-noise": "c138173796149c3d30cc2bbdb0ff5b06c3941a35",
+        "paykit-rs": "5320c76237ca0cbedea2efa2bbaf0d9b5260c48a"
       }
     },
     "skills/pubky/references/shipped-vs-planned.md": {
@@ -636,8 +636,8 @@
       "linksTo": [],
       "lastGeneratedSha": {
         "pubky-ai-kit": "5654d0d272189aee00cd8e11c1ecb45dcc09a04a",
-        "pubky-homeserver": "8612a646b2fc0dd26cbecaf3f62366d04d381b03",
-        "pubky-app-specs": "86a561e8485b3a0525661c7fb52ba72f5c17b70e"
+        "pubky-homeserver": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+        "pubky-app-specs": "5de9d05f555418830f1fadba8a36988ed98e01bf"
       }
     },
     "skills/pubky/references/new-project.md": {
@@ -712,8 +712,8 @@
         "skills/pubky/references/auth.md"
       ],
       "lastGeneratedSha": {
-        "pubky-ring": "f2f8c2d6d715823db4c18780ece3ce809e4fa1b3",
-        "pubky-homeserver": "8612a646b2fc0dd26cbecaf3f62366d04d381b03"
+        "pubky-ring": "d8a0a6b682388d8574c3a03829918b360c63712d",
+        "pubky-homeserver": "ebc4e284b6381f4f5ca062c410beaad661bed0f9"
       }
     },
     "skills/pubky-mobile/references/concepts-pointer.md": {
@@ -764,10 +764,10 @@
       ],
       "linksTo": [],
       "lastGeneratedSha": {
-        "pubky-homeserver": "8612a646b2fc0dd26cbecaf3f62366d04d381b03",
-        "pubky-docker": "bb01419b3c1443ac32b85cc42d78bd801e04e63b",
-        "homeserver-dashboard": "d0163e93675195434d51cf5faed73d6d52de7b09",
-        "umbrel-app-store": "f0f419329d0fcd7c29f9859c1a46f59801bb17a0"
+        "pubky-homeserver": "ebc4e284b6381f4f5ca062c410beaad661bed0f9",
+        "pubky-docker": "7af018f323717d33ce49ebca3e6b9d501923c594",
+        "homeserver-dashboard": "25a8ce4100f85be8afb2e868247aba0eb9b7b2c3",
+        "umbrel-app-store": "60b4a52ebb620d57cabbd9fab1ef8b9d6378b8d1"
       }
     },
     "skills/pubky-infra/references/nexus-operations.md": {
@@ -785,7 +785,7 @@
       ],
       "linksTo": [],
       "lastGeneratedSha": {
-        "pubky-nexus": "b0434269cbdd5122baf5190e0400900f8c3c5ed2"
+        "pubky-nexus": "9a69379ec72c72da5d31513008c0333872e167dc"
       }
     },
     "skills/pubky-infra/references/local-stack.md": {
@@ -804,7 +804,7 @@
       ],
       "linksTo": [],
       "lastGeneratedSha": {
-        "pubky-docker": "bb01419b3c1443ac32b85cc42d78bd801e04e63b"
+        "pubky-docker": "7af018f323717d33ce49ebca3e6b9d501923c594"
       }
     },
     "skills/pubky-infra/references/signup-gating.md": {
@@ -822,7 +822,7 @@
       ],
       "linksTo": [],
       "lastGeneratedSha": {
-        "homegate": "9418e87f2bfb7036d7a72c2e95958a6a41f211fa"
+        "homegate": "5b9b9a1b8012086a7555993f6d8d3f72625ed8e4"
       }
     },
     "skills/pubky-infra/references/dns-and-relays.md": {
@@ -852,8 +852,8 @@
       ],
       "linksTo": [],
       "lastGeneratedSha": {
-        "pkdns": "2d21258a71d725ce56eeedca104d8cc26050bf71",
-        "pkarr": "1fe1b2e9b013438998dd5491f6d169bb9b580d39",
+        "pkdns": "bc8dc0f54793f80d62c7c9c2d82c4bdd149f9353",
+        "pkarr": "5fb961a7091dddef6a6415976f3b824dfc3d1f46",
         "mainline": "f362949c731158112d6e0b4b0a25ecf059bee490"
       }
     },
@@ -872,7 +872,7 @@
       ],
       "linksTo": [],
       "lastGeneratedSha": {
-        "http-relay": "f35c7f9d86a88f67988776cf4c768c64393a0839"
+        "http-relay": "a7be0f4fe6125bda7bec6a71a979be9cf9761268"
       }
     },
     "skills/pubky-infra/references/operator-cli.md": {
@@ -895,7 +895,7 @@
       "linksTo": [],
       "lastGeneratedSha": {
         "pubky-cli": "a2294fd0c1aa9e3b2451be52a3d8cbd35313923d",
-        "pubky-homeserver": "8612a646b2fc0dd26cbecaf3f62366d04d381b03"
+        "pubky-homeserver": "ebc4e284b6381f4f5ca062c410beaad661bed0f9"
       }
     }
   }

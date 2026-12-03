@@ -14,19 +14,40 @@ homeserver writes and Nexus reads. The storage calls that `PUT` and `GET` these 
 - **Use these specs only for Pubky social apps**, meaning apps that read or write `pubky.app` social data: profiles,
   posts and collections, follows, mutes, tags, bookmarks and feeds. Other apps should ignore `pubky-app-specs` and
   define their own schemas under their own `/pub/<app>/` prefix.
-- **Versions (checked 2026-11-12):** the crate and npm `latest` are both **0.8.1**, published 2026-09-24. Upstream
-  `main` is still at `86a561e` ("bump version to 0.8.1"). npm has no 0.8.0 release (0.7.0 went straight to 0.8.1). The
-  only model change in 0.8.1 is the feed layout **`cards`** (see [PubkyAppFeed](#pubkyappfeed)).
-- **Consumers:** Nexus `main` (2026-11-10) still pins `pubky-app-specs` **0.7.0** with the `openapi` feature. The latest
-  Nexus tag is v0.3.1. The pubky.app frontend uses npm **0.8.1** with `@synonymdev/pubky` 0.17.1. Readers may not know
-  the newest enum values.
+- **Versions (checked 2026-12-01):** the crate and npm `latest` are both **0.8.1**, published 2026-09-24 (tag `v0.8.1`,
+  commit `86a561e`). npm has no 0.8.0 release (0.7.0 went straight to 0.8.1). The only model change in 0.8.1 is the
+  feed layout **`cards`** (see [PubkyAppFeed](#pubkyappfeed)).
+- **One unreleased change on `main`:** upstream `main` is one commit ahead, at `5de9d05` (2026-11-26,
+  [PR #221](https://github.com/pubky/pubky-app-specs/pull/221)). It caps a tag's `uri` at 1024 characters. `main` still
+  declares version 0.8.1, and no release contains the cap (see
+  [Tag URI length cap](#tag-uri-length-cap-unreleased)).
+- **0.x is being superseded. This page documents 0.x only.**
+  - The GitHub repository was renamed to [`pubky/pubky-social-specs`](https://github.com/pubky/pubky-social-specs).
+    Old `pubky/pubky-app-specs` URLs redirect, and `main` still holds the 0.x crate.
+  - A 1.x rewrite exists only as a **prerelease**: crate and npm `pubky-social-specs` 1.0.0-rc.2 (2026-11-18), with
+    `PubkySocial*` types, the root `/pub/social/v1/`, and a migrator from `/pub/pubky.app/`. It isn't a stable
+    release, so this page doesn't document its models. **Note:** npm's `latest` dist-tag for `pubky-social-specs`
+    points at the rc, so a bare `npm install pubky-social-specs` installs 1.0.0-rc.2. Don't read that as stable.
+  - The rewrite is on the `v1` branch, and the PR that merges it into `main` (#142) is open. `blob/main` links would
+    then point at 1.x code, so links on this page are pinned to the tag `v0.8.1`, or to `5de9d05` for the tag URI cap.
+- **Consumers (checked 2026-12-01) have moved off the 0.x packages:**
+  - Nexus `main` depends on `pubky-social-specs` at a git revision (since pubky-nexus #1129, 2026-11-18). It reads
+    `/pub/pubky.app/` data through that crate's `legacy_v0` module and has a per-user `v0_to_v1` migration of its
+    index. The latest Nexus tag is still v0.3.1.
+  - pubky.app since v1.15.0 (2026-12-01; v1.15.1 followed the same day) uses `pubky-social-specs` 1.0.0-rc.2 and
+    `pubky-social-migrator` with `@synonymdev/pubky` 0.18.0, and forces a user migration. v1.14.0 (2026-11-11) was the
+    last release on `pubky-app-specs` 0.8.1.
+  - The Nexus ingest rules on this page were verified on 2026-11-12, before that migration, and some have changed
+    since (see [Paths and URIs](#paths-and-uris)). How Nexus treats new `/pub/pubky.app/` writes from a user it has
+    already migrated was **not verified**. Test against the Nexus build you target.
 - **Unstable, v0.x.** Upstream says "Rapid Development Phase ... Consider this a v0 draft". Model shapes, limits and the
-  `/pub/pubky.app/` layout can break between releases. Upstream plans to move paths to `pubky.app/v1/` at the first
-  long-term-support release. Read limits at runtime ([Validation limits](#validation-limits)) instead of hard-coding the
-  numbers on this page.
+  `/pub/pubky.app/` layout can break between releases. The 0.x README still says paths will move to `pubky.app/v1/`,
+  but the 1.x prerelease uses `/pub/social/v1/` instead. Read limits at runtime
+  ([Validation limits](#validation-limits)) instead of hard-coding the numbers on this page.
 - **All data on this page is public `/pub` data.** None of it is private or encrypted.
-- **Source of truth:** the Rust code in [`src/models/`](https://github.com/pubky/pubky-app-specs/tree/main/src/models).
-  [`SPEC.md`](https://github.com/pubky/pubky-app-specs/blob/main/SPEC.md) has drifted from the code
+- **Source of truth:** the Rust code in
+  [`src/models/`](https://github.com/pubky/pubky-app-specs/tree/v0.8.1/src/models).
+  [`SPEC.md`](https://github.com/pubky/pubky-app-specs/blob/v0.8.1/SPEC.md) has drifted from the code
   ([Doc-vs-code drift](#doc-vs-code-drift)). When they disagree, follow the Rust code.
 
 ## Paths and URIs
@@ -41,8 +62,8 @@ Constants: `PROTOCOL = "pubky://"`, `PUBLIC_PATH = "/pub/"`, `APP_PATH = "pubky.
 | `PubkyAppLastRead` | `/pub/pubky.app/last_read` | none (fixed path) | **no** |
 | `PubkyAppPost` | `/pub/pubky.app/posts/<id>` | Timestamp | yes |
 | `PubkyAppFile` | `/pub/pubky.app/files/<id>` | Timestamp | yes |
-| `PubkyAppTag` | `/pub/pubky.app/tags/<id>` | Blake3 hash | only if the target is a pubky.app post or profile |
-| `PubkyAppBookmark` | `/pub/pubky.app/bookmarks/<id>` | Blake3 hash | only if the target is a pubky.app post |
+| `PubkyAppTag` | `/pub/pubky.app/tags/<id>` | Blake3 hash | depends on the target (see the note below) |
+| `PubkyAppBookmark` | `/pub/pubky.app/bookmarks/<id>` | Blake3 hash | pubky.app post targets (verified 2026-11-12) |
 | `PubkyAppFeed` | `/pub/pubky.app/feeds/<id>` | Blake3 hash | **no** |
 | `PubkyAppBlob` | `/pub/pubky.app/blobs/<id>` | Blake3 hash (of raw bytes) | **no** |
 | `PubkyAppFollow` | `/pub/pubky.app/follows/<pubky_id>` | target user's PubkyId | yes |
@@ -50,21 +71,25 @@ Constants: `PROTOCOL = "pubky://"`, `PUBLIC_PATH = "/pub/"`, `APP_PATH = "pubky.
 
 > **Write only to the exact `meta.path` the builder returns.** The Nexus watcher re-serializes each parsed URI and
 > drops the event unless the result matches the original URI exactly. For example, `posts/<id>/extra` is a
-> "non-canonical path" and is dropped. The watcher also **ignores LastRead, Feed, Blob and Mute events** ("Mute events
-> are no longer handled by nexus"), so it never sees feeds, `last_read`, blobs or mutes. Clients read those directly
-> from the homeserver.
+> "non-canonical path" and is dropped. The watcher also **skips LastRead, Feed, Blob and Mute events**, so Nexus never
+> indexes feeds, `last_read`, blobs or mutes. Clients read those directly from the homeserver.
 
 > **An object can pass app-specs validation and still not be indexed by Nexus.** app-specs accepts any tag or bookmark
-> `uri` that passes `Url::parse`, so a tag on `https://example.com` validates and is stored. For tags stored under
-> **`/pub/pubky.app/tags/`**, Nexus `main` applies stricter rules (#1158 and #1167, 2026-11-02, not yet in a tag):
+> `uri` that passes `Url::parse`, so a tag on `https://example.com` validates and is stored. What Nexus indexes is
+> Nexus's own rule. That rule exists only on unreleased Nexus `main`, and it changed with the `pubky-social-specs`
+> migration:
 >
-> - It indexes the tag only when the target parses as a pubky.app **post** or **profile.json** URI.
-> - It indexes a bookmark only when the target is a pubky.app **post**.
-> - It rejects file events whose `src` it can't parse.
+> - **Verified 2026-11-12, before the migration** (#1158 and #1167): for tags under `/pub/pubky.app/tags/`, Nexus
+>   indexed only pubky.app **post** and **profile.json** targets, and it indexed bookmarks only on pubky.app **posts**.
+>   Every other target was classified `UnsupportedTarget` and dropped without retry. That included `https://...` and
+>   another app's resource such as `/pub/mapky/places/1`.
+> - **Nexus `main` at `9a69379e` (2026-12-01):** post and user targets are still indexed as post and user tags. A tag
+>   on a file, or on what Nexus calls a foreign resource, is now indexed as a generic `Resource` tag. A tag on a tag,
+>   or on anything else, is still `UnsupportedTarget` and never retried. File events whose `src` doesn't parse are
+>   still rejected. The bookmark rule and `https://` targets were not re-checked.
 >
-> Every other target is classified `UnsupportedTarget` and dropped without retry. That includes `https://...`, another
-> app's resource such as `/pub/mapky/places/1`, an invalid host and an unknown pubky.app resource. Don't expect them in
-> Nexus reads. Universal tags follow a different rule (see [URI helpers](#uri-helpers)).
+> Rely only on tags on pubky.app posts and profiles, and bookmarks on pubky.app posts, being indexed. Universal tags
+> follow a different rule (see [URI helpers](#uri-helpers)).
 
 ### `PubkyId`: raw z32 only
 
@@ -90,7 +115,7 @@ let pk = session.info().public_key().clone();
 let id = PubkyId::try_from(&pk.z32()).map_err(anyhow::Error::msg)?;
 ```
 
-<sub>Passed `clippy -D warnings` and was executed against a local testnet with `pubky` =0.12.0 + `pubky-app-specs` =0.8.1. It also compiles clean under `clippy -D warnings` with `pubky` 0.18.0, but was not executed there. A negative build with `PubkyId::from(...)` gave E0277. `PubkyId::try_from` is an inherent `fn(&str) -> Result<Self, String>`. `String` doesn't implement `std::error::Error`, so the snippet uses `map_err(anyhow::Error::msg)`.</sub>
+<sub>Passed `clippy -D warnings` and was executed 2026-12-01 against a local testnet with `pubky-app-specs` =0.8.1 and both `pubky` =0.12.0 and =0.18.0 (the ID equalled the signer's z32, and a `follows/<PubkyId>` PUT/GET/DELETE round-tripped). A negative build with `PubkyId::from(...)` gave E0277. `PubkyId::try_from` is an inherent `fn(&str) -> Result<Self, String>`. `String` doesn't implement `std::error::Error`, so the snippet uses `map_err(anyhow::Error::msg)`.</sub>
 
 ### URI helpers
 
@@ -111,7 +136,7 @@ let id = PubkyId::try_from(&pk.z32()).map_err(anyhow::Error::msg)?;
     - a different app (`Expected app path 'pubky.app' but got 'other.app' ...`)
     - fewer than 2 path segments (`Not enough path segments`)
     - a `follows` or `mutes` ID that is not a valid `PubkyId`
-- **Rust** ([`src/uri/`](https://github.com/pubky/pubky-app-specs/tree/main/src/uri)):
+- **Rust** ([`src/uri/`](https://github.com/pubky/pubky-app-specs/tree/v0.8.1/src/uri)):
   - `ParsedUri::try_from(&str)` returns `{ user_id: PubkyId, resource: Resource }`. `Resource` is one of `User`,
     `Post(String)`, `Follow(PubkyId)`, `Mute(PubkyId)`, `Bookmark`, `Tag`, `File`, `Blob` or `Feed` (these five take
     `String` IDs), `LastRead` or `Unknown`. `Resource::id()` returns `Option<String>`. `try_to_uri_str()` returns
@@ -127,10 +152,9 @@ let id = PubkyId::try_from(&pk.z32()).map_err(anyhow::Error::msg)?;
     `pubky://<id>/pub/<other-app>/tags/<tag_id>`, with exactly two segments after the app. Any other path outside
     `pubky.app` returns `Err("URI is not a recognized universal tag path")`. The body of a universal tag is still a
     `PubkyAppTag`, validated against its Blake3 ID.
-  - **Nexus `main` indexes universal tags more broadly than `pubky.app` tags** (since #777, 2026-04-11, not yet in a
-    tag). A tag stored under `/pub/<other-app>/tags/<id>` goes through `sync_put_resource`. Targets that aren't
-    pubky.app resources, such as `https://...` or `/pub/mapky/...`, become a generic `Resource` node, and the label is
-    indexed. The post/profile target rule applies only to tags under `/pub/pubky.app/tags/`.
+  - **Don't depend on Nexus indexing universal tags.** On 2026-11-12, Nexus `main` indexed a tag stored under
+    `/pub/<other-app>/tags/<id>` as a generic `Resource` tag (#777). At `9a69379e` (2026-12-01) it **skips** tag files
+    in another app's folder (`SkipReason::AppFolderTag`). Neither behaviour is in a Nexus release.
 
 ## Object IDs
 
@@ -205,11 +229,13 @@ Test vectors (npm 0.8.1), with `uri = postUriBuilder("user_id", "post_id")`:
     `JSON.stringify(model.toJson())` drops them, so don't treat its output as the stored body.
   - Both SDKs **omit** these fields when they are `None`: post `lock`; feed `icon` and `domain_tags`; and the collection
     envelope's `description`, `cover_image` and `layout`.
+- **`PubkyAppUser` doesn't implement `PartialEq`** (`profile == user` is E0369). Compare the serialized JSON or
+  individual fields.
 
 ## Models
 
 The field lists below are summaries. The exact definitions are in
-[`src/models/`](https://github.com/pubky/pubky-app-specs/tree/main/src/models). The limit values are for 0.8.1; read
+[`src/models/`](https://github.com/pubky/pubky-app-specs/tree/v0.8.1/src/models). The limit values are for 0.8.1; read
 them at runtime ([Validation limits](#validation-limits)).
 
 ### PubkyAppUser
@@ -239,7 +265,7 @@ let json = to_vec(&user).unwrap();
 let profile = <PubkyAppUser as Validatable>::try_from(&json, "").unwrap();
 ```
 
-<sub>Adapted from the upstream [`README.md`](https://github.com/pubky/pubky-app-specs/blob/main/README.md) Rust quick start. The only change is that upstream's `PubkyAppUser::try_from(&json, "")` is fully qualified, because the bare form is ambiguous with the prelude's `TryFrom` in edition 2021 (E0034). Passed `clippy -D warnings` with `pubky-app-specs` 0.8.1 (and alongside `pubky` 0.18.0). When run, it printed `{"name":"Alice","bio":null,"image":null,"links":null,"status":null}` and round-tripped. In library code, replace `.unwrap()` with `?` and `.map_err(anyhow::Error::msg)`. Writing `json` to `path` is a storage call; see [`./sdk-rust.md`](./sdk-rust.md).</sub>
+<sub>Adapted from the upstream [`README.md`](https://github.com/pubky/pubky-app-specs/blob/v0.8.1/README.md) Rust quick start. The only change is that upstream's `PubkyAppUser::try_from(&json, "")` is fully qualified, because the bare form is ambiguous with the prelude's `TryFrom` in edition 2021 (a negative build gave E0034). Passed `clippy -D warnings` and executed 2026-12-01 with `pubky-app-specs` 0.8.1 (also alongside `pubky` 0.18.0): it printed `{"name":"Alice","bio":null,"image":null,"links":null,"status":null}` and round-tripped. In library code, replace `.unwrap()` with `?` and `.map_err(anyhow::Error::msg)`. Writing `json` to `path` is a storage call; see [`./sdk-rust.md`](./sdk-rust.md).</sub>
 
 ### PubkyAppPost
 
@@ -270,7 +296,8 @@ let profile = <PubkyAppUser as Validatable>::try_from(&json, "").unwrap();
     before `editPost`.
 - **Validation order:**
   1. Check the ID, if one is given.
-  2. Reject the post if `content.trim()` is empty **and** `embed` is `None` **and** `attachments` is `None`.
+  2. Reject the post if `content.trim()` is empty **and** `embed` is `None` **and** `attachments` is `None`
+     (`Validation Error: Post must have content, an embed, or attachments`).
   3. Reject content that is exactly `[DELETED]` after sanitize trims it:
      `Validation Error: Content cannot be the reserved keyword '[DELETED]'`.
   4. Reject an `Unknown` kind or embed kind.
@@ -311,7 +338,7 @@ const { post, meta } = specs.createPost(
 await session.storage.putJson(meta.path, post.toJson());
 ```
 
-<sub>Adapted from upstream [`pkg/example.js`](https://github.com/pubky/pubky-app-specs/blob/main/pkg/example.js) and [`pkg/README.md`](https://github.com/pubky/pubky-app-specs/blob/main/pkg/README.md). Last executed 2026-11-12 against a local testnet with `pubky-app-specs` 0.8.1 and `@synonymdev/pubky` 0.18.0, 0.16.2 and 0.12.0, and with app-specs 0.7.0 + pubky 0.12.0. Stored body (read with `getText`): `{"attachments":null,"content":"Hello, Pubky!","embed":null,"kind":"short","parent":null}`. In TypeScript, `meta.path` is typed `string` but `putJson` expects `Path`, so write `meta.path as Path`.</sub>
+<sub>Adapted from upstream [`pkg/example.js`](https://github.com/pubky/pubky-app-specs/blob/v0.8.1/pkg/example.js) and [`pkg/README.md`](https://github.com/pubky/pubky-app-specs/blob/v0.8.1/pkg/README.md). Last executed 2026-12-01 against a local testnet with `pubky-app-specs` 0.8.1 + `@synonymdev/pubky` 0.12.0 and 0.18.0, and with app-specs 0.7.0 + pubky 0.12.0 (0.16.2 also passed on 2026-11-12). Stored body (read with `getText`): `{"attachments":null,"content":"Hello, Pubky!","embed":null,"kind":"short","parent":null}`. The inline comments were checked: `signup` resolves `undefined`, the `toString()` form makes the builder throw, and `[]` vs `null` attachments behave as stated. In TypeScript, `meta.path` is typed `string` but `putJson` expects `Path`, so write `meta.path as Path`.</sub>
 
 Replies, reposts, follow and unfollow, and edits (`session` and `specs` as above; `targetZ32` is another user's raw
 z32):
@@ -345,7 +372,7 @@ const { post: edited, meta: editedMeta } = specs.editPost(original, originalMeta
 await session.storage.putJson(editedMeta.path, edited.toJson());
 ```
 
-<sub>Last executed 2026-11-12 against a local testnet with `pubky-app-specs` 0.8.1 and `@synonymdev/pubky` 0.18.0, 0.16.2 and 0.12.0, and with app-specs 0.7.0 + pubky 0.12.0. The stored reply's `parent` equalled the original's `meta.url`. The repost was stored as `{"attachments":null,"content":"","embed":{"kind":"short","uri":...},"kind":"short","parent":null}`. After the delete, `exists()` returned false, and the edited path equalled the original path. The 2 ms waits prevent duplicate IDs from overwriting earlier posts. The calls consume `embed` and `original`, so don't reuse them.</sub>
+<sub>Last executed 2026-12-01 against a local testnet with `pubky-app-specs` 0.8.1 + `@synonymdev/pubky` 0.12.0 and 0.18.0, and with app-specs 0.7.0 + pubky 0.12.0. The three posts got distinct IDs, and the stored reply's `parent` equalled the original's `meta.url`. The repost was stored as `{"attachments":null,"content":"","embed":{"kind":"short","uri":...},"kind":"short","parent":null}`. The follow body was `{"created_at":<micros>}`; after the delete, `exists()` returned false. The edited path equalled the original path. The 2 ms waits prevent duplicate IDs from overwriting earlier posts. The calls consume `embed` and `original`, so don't reuse them.</sub>
 
 #### `lock` (optional, since 0.6.0)
 
@@ -368,7 +395,8 @@ await session.storage.putJson(editedMeta.path, edited.toJson());
   - Its schema (`LockFile`) is a contract defined by a separate Lock Server, which stores and proxies the guarded
     content.
   - The guarded content is in homeserver `/priv`, at `/priv/app.locks/content/`, and reader copies are under
-    `/priv/social/unlocked/<lockId>/`.
+    `/priv/app.pubky/v1/locks/unlocked/<lockId>/` (builds before pubky-app #3206 used `/priv/social/unlocked/`;
+    see [pubky.app locks](./reference-apps.md)).
   - pubky.app also forbids `long` and `collection` announcements. That is an app rule, not a spec rule.
   - **`/priv` is alpha and not for production.** It is access-controlled but **not encrypted**, so the homeserver
     operator can read it.
@@ -406,34 +434,94 @@ const { post, meta } = specs.createCollectionPost(
 await session.storage.putJson(meta.path, post.toJson());
 ```
 
-<sub>Last executed 2026-11-12 against a local testnet with `pubky-app-specs` 0.8.1 and `@synonymdev/pubky` 0.18.0, 0.16.2 and 0.12.0, and with app-specs 0.7.0 + pubky 0.12.0. `specs` and `session` are as in the post example. The stored post has `kind: "collection"`, and `content` holds the envelope as a JSON **string**. A `null` layout omits the key. The 5th argument, `layout`, requires 0.7.0 or later.</sub>
+<sub>Last executed 2026-12-01 against a local testnet with `pubky-app-specs` 0.8.1 + `@synonymdev/pubky` 0.12.0 and 0.18.0, and with app-specs 0.7.0 + pubky 0.12.0. `specs` and `session` are as in the post example. The stored post has `kind: "collection"`, and `content` holds the envelope as a JSON **string**. A `null` layout omits the key. The 5th argument, `layout`, requires 0.7.0 or later.</sub>
 
 ### PubkyAppTag
 
 `{ uri, label, created_at }`, with `created_at` in microseconds.
 
-- Sanitize trims and lowercases the label (`trim().to_lowercase()`) and normalizes the URI with `Url::parse`.
-- Validation:
-  - The label is **1–20 characters** and contains **no Unicode whitespace** (`char::is_whitespace`). For example,
-    `"two words"` fails with `Validation Error: Tag 'two words' contains whitespace characters`.
-  - The label also can't contain `,`, `:`, space, tab, `\n` or `\r`.
-  - `uri` must pass `Url::parse`.
-- **Nexus `main` indexes a tag stored under `/pub/pubky.app/tags/` only when it targets a pubky.app post or profile.**
-  A tag on an `https://` URL or on another app's resource is valid and stored, but Nexus drops it (see
-  [Paths and URIs](#paths-and-uris)). Universal tags under `/pub/<other-app>/tags/` follow a broader rule (see
+- **Sanitize** trims and lowercases the label (`trim().to_lowercase()`) and replaces `uri` with
+  `Url::parse(uri).to_string()`, which normalizes and percent-encodes it. A URI that doesn't parse is only trimmed. The
+  sanitized values are what is stored and what is hashed into the ID.
+- **Validation runs in this order**, and the first failure is the one reported:
+  1. The hash ID, if one is passed: `Invalid ID: expected X, found Y`.
+  2. The label. It is **1–20 characters** and contains **no Unicode whitespace** (`char::is_whitespace`). For example,
+     `"two words"` fails with `Validation Error: Tag 'two words' contains whitespace characters`. It also can't contain
+     `,`, `:`, space, tab, `\n` or `\r`.
+  3. `uri` must pass `Url::parse`; otherwise `Validation Error: Invalid URI format: <uri>`, which echoes the whole URI.
+  4. **Upstream `main` only, not in 0.8.1:** the sanitized `uri` is at most 1024 characters (see
+     [Tag URI length cap](#tag-uri-length-cap-unreleased)).
+- **Don't assume Nexus indexes every valid tag.** A tag on an `https://` URL or on another app's resource is valid and
+  stored, but only tags on pubky.app posts and profiles are reliably indexed (see [Paths and URIs](#paths-and-uris)).
+  Universal tags under `/pub/<other-app>/tags/` use the same `PubkyAppTag` body and the same validation (see
   [URI helpers](#uri-helpers)).
 - Code outside the crate can't call `sanitize_tag_label` or `validate_tag_label`. They are in a private module, aren't
-  re-exported and have no WASM export. Mirror their rules in your client's input checks instead:
+  re-exported and have no WASM export. There is no exported helper for the URI length check either. Mirror the rules
+  in your client's input checks instead:
   - Trim and lowercase the label.
   - Read `tagLabelMinLength`, `tagLabelMaxLength` and `tagInvalidChars` from the
     [validation limits](#validation-limits).
   - Reject any Unicode whitespace.
+  - Normalize the URI, then count its characters (see the snippet below).
+
+#### Tag URI length cap (unreleased)
+
+Upstream `main` (`5de9d05`, [PR #221](https://github.com/pubky/pubky-app-specs/pull/221)) caps the tag `uri` at the
+length the 1.x prerelease uses for a tag's target, so a tag that passes also migrates. **No release has the cap:**
+crate 0.8.1, npm 0.8.1 and docs.rs don't contain the check or its limit key. Source:
+[`PubkyAppTag::validate`](https://github.com/pubky/pubky-app-specs/blob/5de9d05f555418830f1fadba8a36988ed98e01bf/src/models/tag.rs#L162-L184)
+and its
+[boundary tests](https://github.com/pubky/pubky-app-specs/blob/5de9d05f555418830f1fadba8a36988ed98e01bf/src/models/tag.rs#L478-L505).
+
+- **Rule:** validation fails when `uri.chars().count() > 1024` (`VALIDATION_LIMITS.tag_uri_max_length`, JS key
+  `tagUriMaxLength`). Exactly 1024 characters passes, and 1025 fails with
+  `Validation Error: Tag URI exceeds maximum length of 1024 characters`. That message doesn't echo the URI.
+- **The check runs last.** An over-long URI that also fails to parse reports `Invalid URI format` instead, and a bad
+  label is reported before any URI problem.
+- **Gotcha: the length is counted on the sanitized URI, not on the string the caller typed.** A non-ASCII character
+  counts as its percent-encoded form: `é` is 1 character as written and 6 (`%C3%A9`) after sanitize. So
+  `"https://example.com/" + "é".repeat(512)` is 532 characters as written but is rejected. A client-side counter must
+  measure the normalized URL, not `uri.length` of the raw input.
+- **Released writers still create tags that a build with the cap rejects.** On npm 0.8.1, `createTag` accepts `https`
+  URIs of 1024, 1025 and 5000 characters, and stores the `é` example above with a 3092-character `uri`.
+  `PubkyAppTag.fromJson` accepts a 3020-character URL.
+- **Read-side impact:** the check is in `Validatable::validate`, so a build that includes it applies it on every
+  path: Rust `validate`, `<PubkyAppTag as Validatable>::try_from`, `PubkyAppObject::from_uri` and `from_resource`, JS
+  `createTag` and JS `PubkyAppTag.fromJson`, for universal tags too. A reader on such a build fails to parse an
+  already-stored tag whose sanitized URI is longer than 1024 characters. Enforce the cap when you write tags now. When
+  you read tags, skip one that fails to parse instead of aborting the whole read.
+- **Scope:** the cap is tag-only. A bookmark `uri` has no length limit, and feed `tags` are labels. The tag ID input is
+  unchanged, so the [test vectors](#hash-ids-tag-bookmark-feed-blob) still hold. A canonical pubky.app post URI is 94
+  characters, so ordinary post and profile tags are far below the cap.
+
+Pre-check in JS, with the explicit fallback that released packages need (see
+[Validation limits](#validation-limits)):
+
+```js
+import { getValidationLimits } from "pubky-app-specs";
+
+// `tagUriMaxLength` is undefined on pubky-app-specs <= 0.8.1 (the cap is only on upstream main).
+const TAG_URI_MAX = getValidationLimits().tagUriMaxLength ?? 1024;
+
+// The limit is counted on the sanitized URI (parsed + percent-encoded), not on the raw input.
+// `new URL` throws on almost every URI createTag would reject; catch it and treat a throw as "doesn't fit".
+function tagUriFits(uri) {
+  return [...new URL(uri).href].length <= TAG_URI_MAX;
+}
+```
+
+<sub>Authored for this page; there is no upstream snippet for this check. Executed 2026-12-01 on Node with npm `pubky-app-specs` 0.8.1 and 0.7.0 (limit key `undefined`, fallback 1024) and against a local build of upstream `main` `5de9d05` (limit key 1024, 29 keys), where it never returned `true` for a URI `createTag` rejected. **It is conservative, not exact:** WHATWG `URL.href` percent-encodes some characters the Rust `url` crate keeps (for example `^` in a path becomes `%5E`), so within a few characters of the cap it can return `false` for a URI `createTag` accepts (971 of 20000 boundary fuzz cases). In a 200000-URI fuzz, `href` was never shorter than the app-specs sanitized form. One corner case: a URI whose only defect is leading or trailing non-ASCII whitespace (such as U+00A0) makes `new URL` throw, but sanitize trims it and `createTag` accepts it (99 of 200000). Still handle an error from `createTag`.</sub>
+
+In Rust, `VALIDATION_LIMITS.tag_uri_max_length` **doesn't compile against crate 0.8.1**, because the field doesn't
+exist there. Until a release ships it, use a local constant of 1024 and count the characters of
+`Url::parse(uri)?.to_string()`.
 
 ### PubkyAppBookmark
 
-`{ uri, created_at }`. Validation checks the ID and that `uri` passes `Url::parse`. The ID is the Blake3 hash of
-`uri` exactly as given, so bookmarking the same URI string again writes the same path. Nexus `main` indexes a bookmark
-only when `uri` is a pubky.app post.
+`{ uri, created_at }`. Validation checks the ID and that `uri` passes `Url::parse`. There is **no length limit**: the
+tag URI cap on `main` doesn't apply to bookmarks. The ID is the Blake3 hash of `uri` exactly as given (it isn't
+normalized), so bookmarking the same URI string again writes the same path. Nexus `main` indexed a bookmark only when
+`uri` was a pubky.app post (verified 2026-11-12, before the Nexus migration).
 
 ### PubkyAppFollow and PubkyAppMute
 
@@ -454,7 +542,7 @@ A file upload is **two writes**:
    - `src` is non-empty, at most 1024 characters, and passes `Url::parse`. It is **not** URL-normalized.
    - `content_type` is parsed with `mime::Mime`, and its essence must be in `VALID_MIME_TYPES`; otherwise validation
      fails with `Validation Error: Invalid content type`. The list has 21 entries in
-     [`src/models/file.rs`](https://github.com/pubky/pubky-app-specs/blob/main/src/models/file.rs); in JS, call
+     [`src/models/file.rs`](https://github.com/pubky/pubky-app-specs/blob/v0.8.1/src/models/file.rs); in JS, call
      `getValidMimeTypes()`. Parameters are allowed and stored unchanged, so `image/png; charset=binary` is accepted.
      `image/heic` is rejected.
 
@@ -467,13 +555,12 @@ A file upload is **two writes**:
 - In JS, `blob.data` is a `Uint8Array`. Write it with `putBytes`, never as JSON.
 - Set `src` to the blob's `meta.url`. Nexus `main` rejects file events whose `src` it can't parse.
 - Released homeservers (through v0.18.0) have no hard per-request body cap to rely on: the streaming `PUT` handler
-  bypasses the 100 MiB `DefaultBodyLimit`. Unreleased `main` enforces 100 MB (`MAX_UPLOAD_BYTES`, pubky-homeserver
-  #808), which matches the blob cap; don't depend on it until a release ships it (see
+  bypasses the 100 MiB `DefaultBodyLimit`. A 100 MiB cap (`MAX_UPLOAD_BYTES`, pubky-homeserver #808) landed on `main`
+  and was reverted (#859) before any release, so `main` has no upload cap either (see
   [`./shipped-vs-planned.md`](./shipped-vs-planned.md) and [`./concepts.md`](./concepts.md)). Operators can set lower
-  quotas.
-  pubky-ai-kit claims a 10 MB default limit per request (returning 413), and says Synonym's public homeserver allows
-  1 GB per user and 10 MB per file. Those numbers conflict with the code default and are **unverified**, so handle 413
-  responses.
+  quotas. pubky-ai-kit claims a 10 MB default limit per request (returning 413), and says Synonym's public homeserver
+  allows 1 GB per user and 10 MB per file. Those numbers conflict with the code default and are **unverified**, so
+  handle 413 responses.
 
 ```js
 import { PubkySpecsBuilder } from "pubky-app-specs";
@@ -493,7 +580,7 @@ async function uploadFile(session, bytes, name, contentType) {
 }
 ```
 
-<sub>Based on the pubky-ai-kit "File Upload with Metadata" pattern and upstream `pkg/example.js`. Last executed 2026-11-12 against a local testnet with `pubky-app-specs` 0.8.1 and `@synonymdev/pubky` 0.18.0, 0.16.2 and 0.12.0, and with app-specs 0.7.0 + pubky 0.12.0. The blob bytes read back identical through `getBytes`, and the blob ID was the same 26-character ID on every run. The file JSON was `{content_type, created_at, name, size, src: pubky://.../blobs/<26-char id>}`.</sub>
+<sub>Based on the pubky-ai-kit "File Upload with Metadata" pattern and upstream `pkg/example.js`. Last executed 2026-12-01 against a local testnet with `pubky-app-specs` 0.8.1 + `@synonymdev/pubky` 0.12.0 and 0.18.0, and with app-specs 0.7.0 + pubky 0.12.0. For bytes `[1, 2]`, the blob read back identical through `getBytes`, and its ID was the test vector `PZBQ010FF079VVZPQG1RNFN6DR` on every run. The file JSON was exactly `{content_type, created_at, name, size, src: pubky://.../blobs/<26-char id>}`.</sub>
 
 ### PubkyAppFeed
 
@@ -545,7 +632,7 @@ const { feed, meta: feedMeta } = specsBuilder.createFeed({
 });
 ```
 
-<sub>Verbatim from upstream [`pkg/example.js`](https://github.com/pubky/pubky-app-specs/blob/main/pkg/example.js) at `86a561e`; `specsBuilder` is a `PubkySpecsBuilder`. Executed 2026-11-12 with `pubky-app-specs` 0.8.1 and 0.7.0, which gave the path `/pub/pubky.app/feeds/8353SVA69WR6XT78F8PWDAFK4M`. To store it, call `session.storage.putJson(feedMeta.path, feed.toJson())`.</sub>
+<sub>Verbatim from upstream [`pkg/example.js`](https://github.com/pubky/pubky-app-specs/blob/v0.8.1/pkg/example.js) at `v0.8.1` (`86a561e`; the lines are unchanged on `main` `5de9d05`); `specsBuilder` is a `PubkySpecsBuilder`. Executed 2026-12-01 with `pubky-app-specs` 0.8.1 and 0.7.0, which both gave the path `/pub/pubky.app/feeds/8353SVA69WR6XT78F8PWDAFK4M` for builder ID `8kkppkmiubfq4pxn6f73nqrhhhgkb5xyfprntc9si3np9ydbotto`. To store it, call `session.storage.putJson(feedMeta.path, feed.toJson())`.</sub>
 
 ```js
 const { feed, meta } = specs.createFeed({
@@ -559,7 +646,7 @@ const { feed, meta } = specs.createFeed({
 await session.storage.putJson(meta.path, feed.toJson());
 ```
 
-<sub>Input taken from the upstream [`pkg/test.js`](https://github.com/pubky/pubky-app-specs/blob/main/pkg/test.js) cards round-trip test. Last executed 2026-11-12 against a local testnet with `pubky-app-specs` 0.8.1 and `@synonymdev/pubky` 0.18.0, 0.16.2 and 0.12.0. Stored body: `{"created_at":<micros>,"feed":{"content":null,"layout":"cards","reach":"all","sort":"recent","tags":["rust"]},"icon":"layout-dashboard","name":"Rust posts"}`. Rebuilding the feed from the stored `json.feed` reproduces `meta.id`. On 0.7.0 the builder throws `Invalid feed layout: cards`.</sub>
+<sub>Input taken from the upstream [`pkg/test.js`](https://github.com/pubky/pubky-app-specs/blob/v0.8.1/pkg/test.js) cards round-trip test. Last executed 2026-12-01 against a local testnet with `pubky-app-specs` 0.8.1 + `@synonymdev/pubky` 0.12.0 and 0.18.0. Stored body: `{"created_at":<micros>,"feed":{"content":null,"layout":"cards","reach":"all","sort":"recent","tags":["rust"]},"icon":"layout-dashboard","name":"Rust posts"}`. Rebuilding the feed from the stored `json.feed` reproduces `meta.id`. On 0.7.0 the builder throws `Invalid feed layout: cards`.</sub>
 
 ### PubkyAppLastRead
 
@@ -572,9 +659,16 @@ await session.storage.putJson(meta.path, feed.toJson());
 
 ## Validation limits
 
-Read limits at runtime instead of copying the numbers into code. The current values are in
-[`src/limits.rs`](https://github.com/pubky/pubky-app-specs/blob/main/src/limits.rs): 28 keys in 0.8.1, unchanged since
-0.8.0. The per-model values on this page come from that file.
+Read limits at runtime instead of copying the numbers into code. The released values are in
+[`src/limits.rs`](https://github.com/pubky/pubky-app-specs/blob/v0.8.1/src/limits.rs): **28 keys in 0.8.1**, unchanged
+since 0.8.0. The per-model values on this page come from that file. Upstream `main` has 29 keys: it adds
+[`tagUriMaxLength`](https://github.com/pubky/pubky-app-specs/blob/5de9d05f555418830f1fadba8a36988ed98e01bf/src/limits.rs#L34-L37)
+= 1024, which is **unreleased**. No other value changed.
+
+> **Gotcha: a limit key that the installed package lacks turns a runtime check into a no-op.** On every release
+> through 0.8.1, `getValidationLimits().tagUriMaxLength` is `undefined`. In JS, `len > undefined` is `false`, so a
+> naive check enforces nothing. Fall back explicitly: `limits.tagUriMaxLength ?? 1024`. In Rust, the missing field is a
+> compile error instead (see [Tag URI length cap](#tag-uri-length-cap-unreleased)).
 
 - **JS:** use one of these:
   - `getValidationLimits()`, a root export that returns a copy
@@ -597,7 +691,7 @@ console.log(limits.postShortContentMaxLength);
 const copy = getValidationLimits();
 ```
 
-<sub>Verbatim from upstream [`pkg/README.md`](https://github.com/pubky/pubky-app-specs/blob/main/pkg/README.md). Executed 2026-11-12 on Node with `pubky-app-specs` 0.8.1 and 0.7.0. It printed `50` and `2000`. `getValidationLimits()` returned a copy that was deep-equal to the original but a different object, with 28 keys.</sub>
+<sub>Verbatim from upstream [`pkg/README.md`](https://github.com/pubky/pubky-app-specs/blob/v0.8.1/pkg/README.md). Executed 2026-12-01 on Node with `pubky-app-specs` 0.8.1 and 0.7.0. It printed `50` and `2000`. `getValidationLimits()` returned a copy that was deep-equal to the original but a different object, with 28 keys and no `tagUriMaxLength`.</sub>
 
 JS key names (camelCase), grouped by area:
 
@@ -606,7 +700,7 @@ JS key names (camelCase), grouped by area:
 | User | `userNameMinLength`, `userNameMaxLength`, `userBioMaxLength`, `userImageUrlMaxLength`, `userLinksMaxCount`, `userLinkTitleMaxLength`, `userLinkUrlMaxLength`, `userStatusMaxLength` |
 | Post | `postShortContentMaxLength`, `postLongContentMaxLength`, `postAttachmentsMaxCount`, `postAttachmentUrlMaxLength` (also caps `lock` and `cover_image`), `postAllowedAttachmentProtocols` |
 | Collection | `collectionContentMaxLength`, `collectionNameMinLength`, `collectionNameMaxLength`, `collectionDescriptionMaxLength`, `collectionItemsMaxCount` |
-| Tag | `tagLabelMinLength`, `tagLabelMaxLength`, `tagInvalidChars` |
+| Tag | `tagLabelMinLength`, `tagLabelMaxLength`, `tagInvalidChars`; on `main` only (unreleased): `tagUriMaxLength` |
 | File / Blob | `fileNameMinLength`, `fileNameMaxLength`, `fileSrcMaxLength`, `maxFileSizeBytes`, `maxBlobSizeBytes` |
 | Feed | `feedTagsMaxCount`, `feedIconMaxLength` |
 
@@ -614,7 +708,10 @@ JS key names (camelCase), grouped by area:
 `.length`. In client-side counters, use `[...str].length`. For example, a name made of 50 `🔥` characters is valid even
 though `name.length === 100`. `PubkyId` and Crockford checks count bytes, which gives the same result because those
 strings are ASCII. Details:
-[`docs/UNICODE_NOTES.md`](https://github.com/pubky/pubky-app-specs/blob/main/docs/UNICODE_NOTES.md).
+[`docs/UNICODE_NOTES.md`](https://github.com/pubky/pubky-app-specs/blob/v0.8.1/docs/UNICODE_NOTES.md).
+
+The unreleased tag URI cap counts the same way, but on the **sanitized** URI. That URI was pure ASCII in every probed
+case, so the unit doesn't matter there. Counting the raw input is the mistake to avoid.
 
 ## The `[DELETED]` keyword
 
@@ -646,7 +743,7 @@ in a release tag yet** (the latest is v0.3.1), and some code paths still return 
 
 ### JS: `PubkySpecsBuilder`
 
-The full API is in [`pkg/README.md`](https://github.com/pubky/pubky-app-specs/blob/main/pkg/README.md).
+The full API is in [`pkg/README.md`](https://github.com/pubky/pubky-app-specs/blob/v0.8.1/pkg/README.md).
 
 - `new PubkySpecsBuilder(z32)` throws unless you pass a raw 52-char z32 ID.
 - Each `create*` method returns `{ <model>, meta: { id, path, url } }`, where `url = "pubky://" + builderId + path`.
@@ -707,6 +804,9 @@ The Rust code is correct. Don't copy these errors from other sources.
 | SPEC.md Feed example `created_at: 1700000000` | Microseconds |
 | SPEC.md attachments: "Each must be a valid URI" | Also at most 10 entries, each at most 200 characters, with a `pubky`, `http` or `https` scheme |
 | SPEC.md Tag label: max 20 | Also at least 1 character; `,`, `:` and whitespace are not allowed |
+| [SPEC.md on `main`](https://github.com/pubky/pubky-app-specs/blob/5de9d05f555418830f1fadba8a36988ed98e01bf/SPEC.md#pubkyapptag): tag `uri` "Max length: 1024 characters" | Unreleased: 0.8.1 has no limit. The length is counted on the sanitized, percent-encoded URI, which SPEC.md doesn't say |
+| pubky-ai-kit and docs.rs 0.8.1: a tag URI only has to be a valid URI | True for releases through 0.8.1. `main` also requires at most 1024 characters after sanitize (unreleased) |
+| 0.x README: paths "will adopt the format: `pubky.app/v1/`" | The 1.x prerelease (`pubky-social-specs` 1.0.0-rc.2) uses `/pub/social/v1/` |
 | SPEC.md collection example hosts `pubky://userA/...` | Fail validation; use 52-char z32 IDs |
 | SPEC.md User name "Cannot be [DELETED]" | Rewritten to `anonymous`, not rejected |
 | README Rust quick start `PubkyAppUser::try_from(&json, "")` | E0034 in edition 2021; use `<PubkyAppUser as Validatable>::try_from` |
@@ -714,8 +814,9 @@ The Rust code is correct. Don't copy these errors from other sources.
 | `pkg/example.js` LastRead `timestamp / 1000` | Already in milliseconds; use `new Date(timestamp)` |
 | Earlier guidance: "clients match the exact `[DELETED]` string" | Also check Nexus `deleted === true` |
 | Earlier guidance: "JS `.toJson()` omits `None` fields" | `putJson` stores them as `null`; only `JSON.stringify` omits them |
-| "A tag or bookmark that validates will show up in Nexus" | Under `/pub/pubky.app/`, Nexus indexes only tags on pubky.app posts or profiles and bookmarks on pubky.app posts. Universal tags under `/pub/<other-app>/tags/` are indexed for any target |
-| "Mutes are indexed by Nexus" | Nexus `main` ignores mute events (#748); read mutes from the homeserver |
+| "A tag or bookmark that validates will show up in Nexus" | Nexus applies its own target rules, which are unreleased and changed in 2026-11 (see [Paths and URIs](#paths-and-uris)). Rely only on tags on pubky.app posts or profiles and bookmarks on pubky.app posts |
+| "Nexus indexes universal tags under `/pub/<other-app>/tags/`" | True on 2026-11-12; Nexus `main` at `9a69379e` skips them |
+| "Mutes are indexed by Nexus" | Nexus `main` skips mute events (#748); read mutes from the homeserver |
 | pubky-ai-kit: `createFeed` with 6 positional arguments; layouts without `list`/`cards`; reach without `wot`/`me`; "Attachments: Max 4" | `createFeed` takes a single object and requires `icon`; the full enum values are on this page; up to 10 attachments |
 | pubky-ai-kit placeholders `user_id`, `user_id_to_mute` | Throw in `parse_uri`, `createMute` and collection items; use real z32 IDs |
 | pubky-ai-kit tag ID `FPB0AM9S93Q3M1GFY1KV09GMQM` | Only an example path from a doc comment, not a tested vector |
@@ -723,21 +824,25 @@ The Rust code is correct. Don't copy these errors from other sources.
 
 ## Upstream references
 
-- **Rust models (source of truth):** [`src/models/`](https://github.com/pubky/pubky-app-specs/tree/main/src/models),
-  [`src/limits.rs`](https://github.com/pubky/pubky-app-specs/blob/main/src/limits.rs),
-  [`src/traits.rs`](https://github.com/pubky/pubky-app-specs/blob/main/src/traits.rs),
-  [`src/types.rs`](https://github.com/pubky/pubky-app-specs/blob/main/src/types.rs),
-  [`src/uri/`](https://github.com/pubky/pubky-app-specs/tree/main/src/uri)
-- **Spec (secondary, drifted):** [`SPEC.md`](https://github.com/pubky/pubky-app-specs/blob/main/SPEC.md)
-- **JS API:** [`pkg/README.md`](https://github.com/pubky/pubky-app-specs/blob/main/pkg/README.md),
+- **Rust models (source of truth, pinned to `v0.8.1`):**
+  [`src/models/`](https://github.com/pubky/pubky-app-specs/tree/v0.8.1/src/models),
+  [`src/limits.rs`](https://github.com/pubky/pubky-app-specs/blob/v0.8.1/src/limits.rs),
+  [`src/traits.rs`](https://github.com/pubky/pubky-app-specs/blob/v0.8.1/src/traits.rs),
+  [`src/types.rs`](https://github.com/pubky/pubky-app-specs/blob/v0.8.1/src/types.rs),
+  [`src/uri/`](https://github.com/pubky/pubky-app-specs/tree/v0.8.1/src/uri)
+- **Spec (secondary, drifted):** [`SPEC.md`](https://github.com/pubky/pubky-app-specs/blob/v0.8.1/SPEC.md)
+- **Tag URI cap (unreleased, `main` only):** [PR #221](https://github.com/pubky/pubky-app-specs/pull/221),
+  [`src/models/tag.rs` at `5de9d05`](https://github.com/pubky/pubky-app-specs/blob/5de9d05f555418830f1fadba8a36988ed98e01bf/src/models/tag.rs#L143-L184)
+- **1.x prerelease (not documented on this page):**
+  [`pubky-social-specs` v1.0.0-rc.2](https://github.com/pubky/pubky-social-specs/releases/tag/v1.0.0-rc.2)
+- **JS API:** [`pkg/README.md`](https://github.com/pubky/pubky-app-specs/blob/v0.8.1/pkg/README.md),
   [`pubky-app-specs` on npm](https://www.npmjs.com/package/pubky-app-specs)
 - **Rust API:** [docs.rs/pubky-app-specs](https://docs.rs/pubky-app-specs)
-- **Unicode:** [`docs/UNICODE_NOTES.md`](https://github.com/pubky/pubky-app-specs/blob/main/docs/UNICODE_NOTES.md)
+- **Unicode:** [`docs/UNICODE_NOTES.md`](https://github.com/pubky/pubky-app-specs/blob/v0.8.1/docs/UNICODE_NOTES.md)
 - **Nexus ingest (tag, bookmark, file and mute rules; universal tags):**
   [`nexus-watcher/src/events/`](https://github.com/pubky/pubky-nexus/tree/main/nexus-watcher/src/events)
-- **Homeserver upload cap:**
-  [`pubky-homeserver/src/constants.rs`](https://github.com/pubky/pubky-homeserver/blob/main/pubky-homeserver/src/constants.rs)
-  (`MAX_UPLOAD_BYTES`)
+- **Homeserver upload cap (reverted before release):**
+  [`85dac0b`](https://github.com/pubky/pubky-homeserver/commit/85dac0b) (#859, reverts #808)
 - **pubky.app locks (app convention):** [`docs/locks.md`](https://github.com/pubky/pubky-app/blob/dev/docs/locks.md)
 - **Concept overview (universal tags, scope):**
   [KB: pubky-app-specs](https://github.com/pubky/pubky-knowledge-base-v2/blob/main/src/content/docs/pubky-app-specs.md)

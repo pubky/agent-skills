@@ -2,15 +2,15 @@
   "path": "skills/pubky/references/sdk-js.md",
   "role": "normal",
   "accept": true,
-  "generatedAt": "2026-11-12T08:25:14.580Z",
+  "generatedAt": "2026-12-02T15:16:35.688Z",
   "sourcesUsed": [
     {
       "repo": "pubky-knowledge-base-v2",
-      "sha": "827fb3ad3a2f2775946130500a390b7b2bc81a52"
+      "sha": "9b6ee9de312d4c47efc350af37a95195964817e4"
     },
     {
       "repo": "pubky-homeserver",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03"
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9"
     },
     {
       "repo": "pubky-ai-kit",
@@ -18,7 +18,7 @@
     },
     {
       "repo": "npm:@synonymdev/pubky",
-      "sha": "8612a646b2fc0dd26cbecaf3f62366d04d381b03"
+      "sha": "ebc4e284b6381f4f5ca062c410beaad661bed0f9"
     }
   ],
   "provenance": [
@@ -30,11 +30,32 @@
       "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/bindings/js/pkg/README.md"
     },
     {
+      "anchor": "#javascript--wasm-client-synonymdevpubky",
+      "repo": "npm/@synonymdev/pubky",
+      "path": "registry dist-tags and versions",
+      "sha": "0.18.0",
+      "url": "https://registry.npmjs.org/@synonymdev/pubky"
+    },
+    {
+      "anchor": "#javascript--wasm-client-synonymdevpubky",
+      "repo": "pubky/pubky-knowledge-base-v2",
+      "path": "snippets/js/tsconfig.json",
+      "sha": "9b6ee9de312d",
+      "url": "https://github.com/pubky/pubky-knowledge-base-v2/blob/9b6ee9de312d/snippets/js/tsconfig.json"
+    },
+    {
       "anchor": "#install-and-runtime",
       "repo": "pubky/pubky-homeserver",
       "path": "examples/javascript",
       "sha": "v0.18.0",
       "url": "https://github.com/pubky/pubky-homeserver/tree/v0.18.0/examples/javascript"
+    },
+    {
+      "anchor": "#install-and-runtime",
+      "repo": "npm/@synonymdev/pubky",
+      "path": "pubky.d.ts",
+      "sha": "0.18.0",
+      "url": "https://unpkg.com/@synonymdev/pubky@0.18.0/pubky.d.ts"
     },
     {
       "anchor": "#the-facade",
@@ -51,11 +72,32 @@
       "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/bindings/js/src/client/constructor.rs"
     },
     {
+      "anchor": "#wasm-needs-pkarr-relays",
+      "repo": "pubky/pubky-knowledge-base-v2",
+      "path": "snippets/js/src/developer-guide.ts",
+      "sha": "9b6ee9de312d",
+      "url": "https://github.com/pubky/pubky-knowledge-base-v2/blob/9b6ee9de312d/snippets/js/src/developer-guide.ts#L66-L76"
+    },
+    {
+      "anchor": "#wasm-needs-pkarr-relays",
+      "repo": "pubky/pkarr",
+      "path": "pkarr/src/lib.rs",
+      "sha": "v9.0.0",
+      "url": "https://github.com/pubky/pkarr/blob/v9.0.0/pkarr/src/lib.rs"
+    },
+    {
       "anchor": "#quick-start-testnet-end-to-end",
       "repo": "pubky/pubky-knowledge-base-v2",
       "path": "snippets/js/src/developer-guide.ts",
-      "sha": "main",
-      "url": "https://github.com/pubky/pubky-knowledge-base-v2/blob/main/snippets/js/src/developer-guide.ts"
+      "sha": "9b6ee9de312d",
+      "url": "https://github.com/pubky/pubky-knowledge-base-v2/blob/9b6ee9de312d/snippets/js/src/developer-guide.ts#L3-L50"
+    },
+    {
+      "anchor": "#quick-start-testnet-end-to-end",
+      "repo": "pubky/pubky-homeserver",
+      "path": "examples/javascript/6-check-testnet.mjs",
+      "sha": "v0.18.0",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/examples/javascript/6-check-testnet.mjs"
     },
     {
       "anchor": "#sign-up-and-sign-in",
@@ -65,6 +107,20 @@
       "url": "https://unpkg.com/@synonymdev/pubky@0.18.0/pubky.d.ts"
     },
     {
+      "anchor": "#sign-up-and-sign-in",
+      "repo": "pubky/pubky-homeserver",
+      "path": "pubky-homeserver/openapi-client.yml",
+      "sha": "v0.18.0",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-homeserver/openapi-client.yml"
+    },
+    {
+      "anchor": "#sign-up-and-sign-in",
+      "repo": "pubky/pubky-homeserver",
+      "path": "release notes v0.18.0",
+      "sha": "v0.18.0",
+      "url": "https://github.com/pubky/pubky-homeserver/releases/tag/v0.18.0"
+    },
+    {
       "anchor": "#session",
       "repo": "npm/@synonymdev/pubky",
       "path": "pubky.d.ts",
@@ -72,11 +128,32 @@
       "url": "https://unpkg.com/@synonymdev/pubky@0.18.0/pubky.d.ts"
     },
     {
+      "anchor": "#session",
+      "repo": "pubky/pubky-homeserver",
+      "path": "pubky-sdk/bindings/js/pkg/README.md",
+      "sha": "v0.18.0",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/bindings/js/pkg/README.md#signer--session"
+    },
+    {
       "anchor": "#storage-operations",
       "repo": "pubky/pubky-homeserver",
-      "path": "pubky-sdk/bindings/js/src/actors/storage/session.rs",
+      "path": "pubky-sdk/bindings/js/pkg/README.md",
       "sha": "v0.18.0",
-      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/bindings/js/src/actors/storage/session.rs"
+      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/bindings/js/pkg/README.md#sessionstorage-readwrite"
+    },
+    {
+      "anchor": "#storage-operations",
+      "repo": "pubky/pubky-homeserver",
+      "path": "pubky-homeserver/openapi-client.yml",
+      "sha": "v0.18.0",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-homeserver/openapi-client.yml"
+    },
+    {
+      "anchor": "#storage-operations",
+      "repo": "pubky/pubky-homeserver",
+      "path": "examples/javascript/3-storage.mjs",
+      "sha": "v0.18.0",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/examples/javascript/3-storage.mjs"
     },
     {
       "anchor": "#paths-and-addresses",
@@ -84,6 +161,20 @@
       "path": "release notes v0.18.0",
       "sha": "v0.18.0",
       "url": "https://github.com/pubky/pubky-homeserver/releases/tag/v0.18.0"
+    },
+    {
+      "anchor": "#paths-and-addresses",
+      "repo": "pubky/pubky-homeserver",
+      "path": "docs/PRIVATE_STORAGE.md",
+      "sha": "v0.18.0",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/docs/PRIVATE_STORAGE.md"
+    },
+    {
+      "anchor": "#paths-and-addresses",
+      "repo": "npm/@synonymdev/pubky",
+      "path": "pubky.d.ts",
+      "sha": "0.18.0",
+      "url": "https://unpkg.com/@synonymdev/pubky@0.18.0/pubky.d.ts"
     },
     {
       "anchor": "#metadata-exists-and-stats",
@@ -101,6 +192,13 @@
     },
     {
       "anchor": "#listing-and-pagination",
+      "repo": "npm/@synonymdev/pubky",
+      "path": "pubky.d.ts",
+      "sha": "0.18.0",
+      "url": "https://unpkg.com/@synonymdev/pubky@0.18.0/pubky.d.ts"
+    },
+    {
+      "anchor": "#listing-and-pagination",
       "repo": "pubky/pubky-homeserver",
       "path": "pubky-homeserver/src/constants.rs",
       "sha": "v0.18.0",
@@ -110,8 +208,8 @@
       "anchor": "#listing-and-pagination",
       "repo": "pubky/pubky-ai-kit",
       "path": "pubky-dev-context.md",
-      "sha": "main",
-      "url": "https://github.com/pubky/pubky-ai-kit/blob/main/pubky-dev-context.md"
+      "sha": "5654d0d272189aee00cd8e11c1ecb45dcc09a04a",
+      "url": "https://github.com/pubky/pubky-ai-kit/blob/5654d0d27218/pubky-dev-context.md"
     },
     {
       "anchor": "#error-handling",
@@ -126,6 +224,27 @@
       "path": "pubky-homeserver/openapi-client.yml",
       "sha": "v0.18.0",
       "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-homeserver/openapi-client.yml"
+    },
+    {
+      "anchor": "#error-handling",
+      "repo": "pubky/pubky-homeserver",
+      "path": "pubky-homeserver/src/client_server/middleware/rate_limiter/request_rate_limit.rs",
+      "sha": "v0.18.0",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-homeserver/src/client_server/middleware/rate_limiter/request_rate_limit.rs"
+    },
+    {
+      "anchor": "#error-handling",
+      "repo": "pubky/pubky-homeserver",
+      "path": "release notes v0.15.0",
+      "sha": "v0.15.0",
+      "url": "https://github.com/pubky/pubky-homeserver/releases/tag/v0.15.0"
+    },
+    {
+      "anchor": "#error-handling",
+      "repo": "pubky/pubky-homeserver",
+      "path": "pubky-sdk/bindings/js/pkg/README.md",
+      "sha": "v0.18.0",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/v0.18.0/pubky-sdk/bindings/js/pkg/README.md#errors"
     },
     {
       "anchor": "#error-handling",
@@ -150,9 +269,38 @@
     },
     {
       "anchor": "#raw-fetch-resolvepubky",
-      "repo": "pubky/agent-skills",
-      "path": "skills/pubky/references/concepts.md",
-      "sha": "038f17cf708cf6e488e4b02c5b53a941375de41c"
+      "repo": "npm/@synonymdev/pubky",
+      "path": "pubky.d.ts",
+      "sha": "0.18.0",
+      "url": "https://unpkg.com/@synonymdev/pubky@0.18.0/pubky.d.ts"
+    },
+    {
+      "anchor": "#unreleased-on-main",
+      "repo": "pubky/pubky-homeserver",
+      "path": "pubky-sdk/bindings/js/src/js_error.rs",
+      "sha": "ebc4e284b638",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b638/pubky-sdk/bindings/js/src/js_error.rs"
+    },
+    {
+      "anchor": "#unreleased-on-main",
+      "repo": "pubky/pubky-homeserver",
+      "path": "pubky-sdk/bindings/js/src/pubky.rs",
+      "sha": "ebc4e284b638",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b638/pubky-sdk/bindings/js/src/pubky.rs"
+    },
+    {
+      "anchor": "#unreleased-on-main",
+      "repo": "pubky/pubky-homeserver",
+      "path": "pubky-sdk/bindings/js/pkg/README.md",
+      "sha": "ebc4e284b638",
+      "url": "https://github.com/pubky/pubky-homeserver/blob/ebc4e284b638/pubky-sdk/bindings/js/pkg/README.md#errors"
+    },
+    {
+      "anchor": "#unreleased-on-main",
+      "repo": "pubky/pubky-homeserver",
+      "path": "compare v0.18.0...main",
+      "sha": "ebc4e284b638",
+      "url": "https://github.com/pubky/pubky-homeserver/compare/v0.18.0...main"
     }
   ],
   "snippet": {
@@ -163,13 +311,20 @@
     "failing": []
   },
   "factCheck": {
-    "supported": 26,
-    "refuted": 1,
+    "supported": 32,
+    "refuted": 0,
     "caveated": 6,
     "unsupported": 0
   },
-  "guardrailViolations": [],
-  "wordCount": 4055,
+  "guardrailViolations": [
+    "No shipped-vs-planned violation found. /priv carries the explicit \"ALPHA, not for production, and not encrypted from the operator\" caveat with links to shipped-vs-planned.md and PRIVATE_STORAGE.md; the Storage table flags it as alpha; scoped encryption keys are stated not to be an encrypted-storage primitive; the /pub layout is marked \"not stabilized\"; the page says every API is unstable (pre-1.0). It makes no mirroring, backup, cloud-sync or Nexus claims.",
+    "Wrong provenance: status-table row \"429 | Rate limited by the operator (per the v0.15.0 release notes)\". The v0.15.0 notes describe storage-backend throttling (#662), not operator limits. Operator limits come from v0.18.0 `[[drive.rate_limits]]` (config.sample.toml and request_rate_limit.rs).",
+    "Availability misstated in the other direction (released behaviour listed as main-only): in \"Unreleased on main > Homeserver\", the rows \"Operator rate limits in OpenAPI (#832)\" and \"PUT 403 ... write-path policy\" sit under \"None of this is in npm 0.18.0\" and \"changes what storage calls can return\". Both behaviours already ship in the v0.18.0 homeserver; only the OpenAPI text (and, for #832, path matching) is new.",
+    "Stale provenance: the Snippet provenance note attributes every Verified result to a testnet built from main 8612a64. This run's testnet was built from ebc4e28, and the Verified items were re-executed against it on 2026-12-01.",
+    "Advisory, no change required (CLAUDE.md §4, mirrored detail): the \"Unreleased on main\" SDK table names about 12 unreleased methods and options from a moving branch (the redirect-flow and child-grant names). They are accurate at ebc4e28 but will drift. Keep them as a name-only recognition list beside the compare link, as the draft does, and do not add signatures. The released-surface detail (list signature, error unions, config shape) is short, gotcha-focused and linked to the .d.ts, so it is acceptable.",
+    "Public-key string usage checked and correct throughout: toString() gives pubky<z32> for display (the quick-start log line), z32() gives raw z32 for `pubky${pk.z32()}/pub/...` addresses and `_pubky.<z32>` hostnames, and PublicKey.from accepts raw z32 or pubky<z32> and rejects pubky:// with InvalidInput (runtime-verified)."
+  ],
+  "wordCount": 5133,
   "substance": {
     "ok": true,
     "reasons": []

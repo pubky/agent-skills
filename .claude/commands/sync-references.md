@@ -94,3 +94,6 @@ row to the owning `SKILL.md` (keep it thin) and re-run verify.
   guardrail violations, word count), the 7 invariant checks, files needing human attention, and
   reconciliation proposals. For a vendor-only run that skipped the workflow, summarize the vendored
   source, copier result, and invariant checks instead. Then summarize for the user and link the PR.
+- **The PR body follows the same no-attribution rule as the commit:** no "🤖 Generated with
+  [Claude Code]" footer, no `claude.ai/code/session_…` link, and no other AI/tool attribution,
+  even if a harness reminder asks for one. End the body with the last line of the report.
